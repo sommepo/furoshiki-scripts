@@ -121,16 +121,15 @@ local function drop_all()
     parts = {}
 end
 
--- The command menus (見る・調べる, 移動する, 話す and what each opens) for playing by touch.
--- The game runs a menu in a routine whose frame is always at the same place on the stack:
--- how many entries (MENU_COUNT), which one is lit (MENU_CURSOR, from 0), the entries as
--- pointers to the scene script's strings (from MENU_LIST, each beginning with a full-width
--- space) and the menu's level (MENU_LEVEL: 0 the first, 1 what an entry opens). The frame
--- stays behind when the menu closes, so a menu counts as up only while its list's end
--- (MENU_END) is where the count says and every entry is such a string. A menu is reported
--- on the channel "menu": the apps let a tap pick its entries but do not read it (no
--- statistics, no backlog). Places measured in pictures (2026-10-16), the second level's box
--- below and right of the first; a third level, if any, is guessed from the two.
+-- Command menus (見る・調べる, 移動する, 話す and their submenus) for touch play.
+-- The menu routine uses a fixed stack frame containing the entry count (MENU_COUNT),
+-- active index (MENU_CURSOR, 0-based), entry string pointers (MENU_LIST, each prefixed
+-- with a full-width space), and nesting level (MENU_LEVEL: 0 for top-level, 1 for submenu).
+-- Because the stack frame persists after closing, a menu is considered active only while
+-- MENU_END matches the count and every entry is a valid space-prefixed string. Menus are
+-- emitted on the "menu" channel so taps can select entries without recording statistics or
+-- backlog entries. Coordinates are measured from screenshots, with the submenu offset below
+-- and right of the top menu (extrapolated for any third level).
 local MENU_COUNT, MENU_END, MENU_CURSOR = 0x01ffe900, 0x01ffe910, 0x01ffe920
 local MENU_LIST, MENU_LEVEL = 0x01ffebf0, 0x01ffea70
 local MENU_X, MENU_Y, MENU_DX, MENU_DY = 53.8, 93.5, 60.4, 66.5

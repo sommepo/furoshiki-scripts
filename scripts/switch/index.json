@@ -3,6 +3,21 @@
   "system": "switch",
   "scripts": [
     {
+      "id": "010012A017F18000",
+      "title": "魔法使いの夜 (Witch on the Holy Night)",
+      "reads": "Narration and dialogue, with furigana",
+      "version": "Base game (version 1.0.0)",
+      "api": 1,
+      "file": "010012A017F18000.lua",
+      "size": 13464,
+      "sha256": "db23de366fb88c15e3ab0236395c6aaa5e94929b66fce8753f1fc7a17bc63818",
+      "names": {
+        "file": "names-mahoutsukai-no-yoru.zip",
+        "size": 4360,
+        "sha256": "064f9ebfce06761c88adfca281488c93717b8ba3b15eafd2b182443750aecb9b"
+      }
+    },
+    {
       "id": "01001AB0140F2000",
       "title": "ニューダンガンロンパV3 みんなのコロシアイ新学期 超高校級の決定版 (Danganronpa V3: Killing Harmony Anniversary Edition)",
       "reads": "Dialogue and narration (no speaker names)",

@@ -4,12 +4,11 @@
 -- reader: version AWIJ (Japan)
 -- reader: touch game
 --
--- Wish Room: Tenshi no Kioku (Cing, 2007; Hotel Dusk: Room 215 elsewhere), the Japanese cartridge.
--- Held like a book, as the game was made (the user, 2026-11-15: "as designed"): the picture is
--- the DS's own, unturned ("nds.rotation" none), and the console (the Thor) is held on its side, the
--- upper screen on the left, the lower on the right; choose 右利き at the first question. The
--- places below are measured in a page as it is read, 192 wide and 256 high, and handed over in
--- each screen's own picture, 256 wide and 192 high (`unturn`).
+-- Wish Room: Tenshi no Kioku (Cing, 2007; Hotel Dusk: Room 215), Japanese release.
+-- Played book-style in native unrotated DS orientation ("nds.rotation" = "none"), with the
+-- handheld turned sideways (upper screen on the left, lower on the right; select 右利き at the
+-- initial handedness prompt). Text positions below are measured in rotated page coordinates
+-- (192x256) and converted back to native 256x192 screen coordinates by `unturn`.
 --
 -- The game keeps the message being shown in one object of its message engine (its first word,
 -- 0x020F3704, the class), which a word of the engine's (CURRENT) points at while the window is

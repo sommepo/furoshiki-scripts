@@ -1,6 +1,6 @@
 # Nintendo Switch
 
-15 games. Made by tools/build-lists.py from the scripts' header lines.
+16 games. Made by tools/build-lists.py from the scripts' header lines.
 
 | Folder | Title | ID | What is read |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | [dragon-quest-iii-hd-2d](dragon-quest-iii-hd-2d/) | ドラゴンクエストIII そして伝説へ… (DRAGON QUEST III HD-2D Remake) | [01003E601E324000](dragon-quest-iii-hd-2d/01003E601E324000.lua) | Dialogue, battle text, and system messages |
 | [great-ace-attorney-chronicles](great-ace-attorney-chronicles/) | 大逆転裁判1&2 -成歩堂龍ノ介の冒險と覺悟- (The Great Ace Attorney Chronicles) | [0100D7F00FB1A000](great-ace-attorney-chronicles/0100D7F00FB1A000.lua) | Dialogue, testimony, choices, and court record |
 | [mahou-shoujo-no-majo-saiban](mahou-shoujo-no-majo-saiban/) | 魔法少女ノ魔女裁判 (Magical Girl Witch Trials) | [0100D20026E02000](mahou-shoujo-no-majo-saiban/0100D20026E02000.lua) | Dialogue, speakers, and furigana |
+| [mahoutsukai-no-yoru](mahoutsukai-no-yoru/) | 魔法使いの夜 (Witch on the Holy Night) | [010012A017F18000](mahoutsukai-no-yoru/010012A017F18000.lua) | Narration and dialogue, with furigana |
 | [muv-luv](muv-luv/) | マブラヴ (Muv-Luv Remastered) | [0100F3F01D6EE000](muv-luv/0100F3F01D6EE000.lua) | Dialogue, narration, speakers, and choices |
 | [phoenix-wright-ace-attorney-trilogy](phoenix-wright-ace-attorney-trilogy/) | 逆転裁判123 成歩堂セレクション (Phoenix Wright: Ace Attorney Trilogy) | [0100CB000A142000](phoenix-wright-ace-attorney-trilogy/0100CB000A142000.lua) | Dialogue (all three games) |
 | [star-ocean-2r](star-ocean-2r/) | スターオーシャン セカンドストーリーR (STAR OCEAN THE SECOND STORY R) | [010065301A2E0000](star-ocean-2r/010065301A2E0000.lua) | Dialogue, speakers, choices, captions, system messages, and party chat |

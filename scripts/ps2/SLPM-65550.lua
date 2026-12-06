@@ -4,10 +4,10 @@
 -- reader: version SLPM-65550, disc version 1.02
 -- reader: touch press
 -- reader: buttons start square up down circle cross
--- Touch play's buttons (found in the harness, 2026-10-16): START at the title (○ does nothing
--- there), up and down for the title's and the menu's lists, ○ to choose (a tap on the picture
--- is ○ too, but a button is sure), × back out; □ the system menu
--- (save, load), △ the message history, SELECT nothing.
+-- Touch controls: START confirms on the title screen (○ does nothing there), Up/Down navigate
+-- title and menu lists, ○ confirms (tapping the screen also sends ○, but the button is
+-- explicit), × cancels, □ opens the system menu (save/load), △ opens message history,
+-- and SELECT is unused.
 --
 -- Remember11 -the age of infinity- (KID, PS2, 2004), SLPM-65550. Program B33522CD.
 --

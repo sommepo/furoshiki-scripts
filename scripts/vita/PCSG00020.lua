@@ -1,4 +1,4 @@
--- reader: api 2
+-- reader: api 1
 -- reader: title 極限脱出ADV 善人シボウデス (Zero Escape: Virtue's Last Reward)
 -- reader: reads Dialogue and speakers
 -- reader: version PCSG00020, 1.00
@@ -94,8 +94,21 @@ local function parse_dialogue(raw)
     return table.concat(chars), cells
 end
 
-local last_key = nil
-local layout_up = false
+local function box_visible()
+    return (mem.u8(BOX_VIS) or 0) ~= 0
+end
+
+-- The line last sent to the program (and its cells), and the line whose layout is up now. They
+-- are kept apart because the layout is taken down while the box is hidden: when the box comes
+-- back with the same line, that line is laid out again, and not sent twice.
+local emitted_key = nil
+local emitted_cells = nil
+local shown_key = nil
+
+local function lay_out()
+    reader.layout("message", { space = { 960, 544 }, glyphs = emitted_cells })
+    shown_key = emitted_key
+end
 
 reader.hook(reader.base + 0xDE345, function(regs)
     local ptr = regs.r6
@@ -108,17 +121,23 @@ reader.hook(reader.base + 0xDE345, function(regs)
 
     local speaker = read_speaker()
     local key = (speaker or "") .. "\0" .. line
-    if key == last_key then return end
-    last_key = key
+    if key == shown_key then return end
 
-    reader.emit{ text = line, speaker = speaker, window = "message" }
-    reader.layout("message", { space = { 960, 544 }, glyphs = cells })
-    layout_up = true
+    if key ~= emitted_key then
+        emitted_key = key
+        reader.emit{ text = line, speaker = speaker, window = "message" }
+    end
+    emitted_cells = cells
+    if box_visible() then lay_out() end
 end)
 
 reader.on_frame(function()
-    if layout_up and (mem.u8(BOX_VIS) or 0) == 0 then
+    local visible = box_visible()
+    if shown_key ~= nil and not visible then
         reader.layout("message", nil)
-        layout_up = false
+        shown_key = nil
+    elseif shown_key == nil and visible and emitted_cells ~= nil then
+        -- The box is back (or has just opened) with the last line: it is laid out again.
+        lay_out()
     end
 end)

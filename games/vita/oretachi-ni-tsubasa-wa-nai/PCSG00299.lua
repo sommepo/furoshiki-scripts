@@ -1,5 +1,5 @@
 -- reader: no hooks
--- reader: api 2
+-- reader: api 1
 -- reader: title 俺たちに翼はない (Oretachi ni Tsubasa wa Nai)
 -- reader: reads Dialogue and speakers
 -- reader: version PCSG00299, 1.00
@@ -163,6 +163,8 @@ end
 
 local shown_key = nil
 local emitted_key = nil
+-- The text that has stayed the same for `stood` frames in a row; it is shown at SHOWN_FRAMES.
+local steady_key = nil
 local stood = 0
 
 local function withdraw()
@@ -170,6 +172,7 @@ local function withdraw()
         reader.layout("message", nil)
         shown_key = nil
     end
+    steady_key = nil
     stood = 0
 end
 
@@ -202,6 +205,10 @@ reader.on_frame(function()
     local key = (speaker or "") .. "\0" .. raw
     if key == shown_key then return end
 
+    if key ~= steady_key then
+        steady_key = key
+        stood = 0
+    end
     stood = stood + 1
     if stood < SHOWN_FRAMES then return end
     stood = 0

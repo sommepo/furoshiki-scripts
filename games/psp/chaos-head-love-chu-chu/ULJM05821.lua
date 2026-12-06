@@ -40,9 +40,9 @@ local function read_list(address)
     for n = 0, MOST - 1 do
         local at = n * RECORD
         local b0, b1 = raw:byte(at + 1), raw:byte(at + 2)
-        -- The list's end: a line only if it has a character. On a real PSP (Adrenaline on a
-        -- Vita, 2026-10-26) a fresh list ends its first line with %K %O and then the FFFF it
-        -- was filled with, and no %P.
+        -- End of list sentinel (0xFFFF): treat as a valid line only if at least one character was
+        -- read. On real PSP hardware (including Adrenaline on Vita), a fresh list terminates its
+        -- first line with %K %O followed immediately by 0xFFFF, with no %P.
         if b0 == 0xff and b1 == 0xff then
             for _, t in ipairs(tokens) do
                 if t.sjis then return { key = table.concat(codes), tokens = tokens, raw = raw } end
@@ -61,9 +61,9 @@ local function read_list(address)
             codes[#codes + 1] = token.sjis
         end
         tokens[#tokens + 1] = token
-        -- %P ends a line in PPSSPP; on a real PSP a line ends %K %O and %P never comes, so a
-        -- shorter line was read with an older line's rest. Both are taken (the same lines in
-        -- PPSSPP's harness either way).
+        -- %P terminates lines in PPSSPP, whereas real PSP hardware ends lines with %K %O and omits
+        -- %P (which otherwise causes trailing data from a previous longer line to leak in). Stop on
+        -- either command.
         if token.command == "P" or token.command == "O" then
             return { key = table.concat(codes), tokens = tokens, raw = raw }
         end

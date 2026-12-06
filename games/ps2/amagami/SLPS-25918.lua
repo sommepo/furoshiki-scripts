@@ -4,10 +4,10 @@
 -- reader: version SLPS-25918
 -- reader: touch press
 -- reader: buttons start triangle up down circle cross
--- Touch play's buttons (found in the harness, 2026-10-16): START at the title (○ does nothing
--- there), up and down for the title's and the menu's lists, ○ to choose (a tap on the picture
--- is ○ too, but a button is sure), × back out; △ the menu, × held
--- skips, L1 the backlog, SELECT the help screen, START auto (its help screen).
+-- Touch controls: START confirms on the title screen (○ does nothing there) and toggles auto
+-- mode, Up/Down navigate title and menu lists, ○ confirms (tapping the screen also sends ○,
+-- but the button is explicit), × cancels (or skips when held), △ opens the menu, L1 opens
+-- the backlog, and SELECT opens the help screen.
 --
 -- アマガミ (Enterbrain, PS2, 2009), SLPS-25918. Program D72C9E2A.
 --

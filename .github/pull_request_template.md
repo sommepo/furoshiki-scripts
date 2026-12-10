@@ -18,6 +18,14 @@ without them is not merged. -->
 ```
 ```
 
+### Recording
+
+<!-- Asked for, not yet required: a short recording beside the script
+(`<ID>.opening.rec`, docs/recordings.md), so that later changes can be checked without the game. -->
+
+- [ ] A recording is included, and `python tools/replay.py` says `same` for it.
+- [ ] No recording. Why:
+
 ### Where the text is on screen
 
 - [ ] The script gives `reader.layout` for every window it reads, and each character's cell

@@ -6,7 +6,8 @@
     python tools/build-lists.py --check  # says what in scripts/ is out of date, writes nothing
 
 games/<console>/<game>/ holds a game's scripts (<ID>.lua), the data files they ask for and its
-names dictionary. Furoshiki wants each console's files side by side with the list, named by ID
+names dictionary; engines/<console>/<name>/ holds an engine script (engine-<name>.lua), which reads
+every game of its engine that has no script of its own (docs/engine-scripts.md). Furoshiki wants each console's files side by side with the list, named by ID
 (scripts/<console>/<ID>.lua, index.json), so scripts/ is a copy of games/ in that form. CI writes
 it after every merge; never edit it by hand.
 """
@@ -29,10 +30,17 @@ def wanted():
         files = {}
         for game in sorted(p for p in console.iterdir() if p.is_dir()):
             for path in sorted(p for p in game.iterdir() if p.is_file()):
-                if path.name.endswith(".md"):
+                # Notes, and recordings that test a script (docs/recordings.md): not installed.
+                if path.name.endswith((".md", ".rec")):
                     continue
                 if path.name in files and files[path.name] != path.read_bytes():
                     problems.append(f"games/{console.name}/*/{path.name}: in two game folders")
+                files[path.name] = path.read_bytes()
+        # The console's engine scripts, engines/<console>/<name>/engine-<name>.lua, go beside
+        # its games' scripts: the apps look for both in one folder.
+        engines = ROOT / "engines" / console.name
+        for engine in sorted(p for p in engines.iterdir() if p.is_dir()) if engines.is_dir() else []:
+            for path in sorted(engine.glob("engine-*.lua")):
                 files[path.name] = path.read_bytes()
         made, left_out = index.make(files, console.name)
         for game, missing in left_out:

@@ -1,0 +1,320 @@
+furoshiki-recording 1
+game HDR-0072
+script HDR-0072.lua
+cpu 2 0 ffffffff
+module 8c010000 ff0000 94AC613E main
+load 5778
+f 5778
+r 8c1d726c 4 c03ad48c
+r 8cd43b34 4 8098d68c
+r 8cd43b38 4 aa98d68c
+r 8cd43b2c 4 +4
+r 8cd69880 42 82a0816381638ea995aa82cd242492e98d918a438c528fad88d1814591e5905f88ea985982c582b78142
+r 8cd698aa 1 00
+t {"channel":"dialogue","speaker":"","text":"あ……自分は\n帝国海軍少尉・大神一郎です。","id":"cd9caafe78ab980c:2362873984","window":"message"}
+l 799c7433e0416083 21 message
+r 8c1f7c0c 4 +4
+r 8c1f7ad8 4 +4
+f 5783
+r 8cd43b34 4 00b1d98c
+r 8cd43b38 4 02b1d98c
+r 8cd43b2c 4 01000000
+c message
+f 5789
+r 8cd43b38 4 04b1d98c
+f 5795
+r 8cd43b38 4 06b1d98c
+f 5801
+r 8cd43b38 4 08b1d98c
+f 5807
+r 8cd43b38 4 0ab1d98c
+f 5813
+r 8cd43b38 4 0cb1d98c
+f 5819
+r 8cd43b38 4 0eb1d98c
+f 5825
+r 8cd43b38 4 10b1d98c
+f 5831
+r 8cd43b38 4 12b1d98c
+f 5837
+r 8cd43b38 4 14b1d98c
+f 5843
+r 8cd43b38 4 16b1d98c
+f 5849
+r 8cd43b38 4 18b1d98c
+f 5855
+r 8cd43b38 4 1cb1d98c
+f 5861
+r 8cd43b38 4 1eb1d98c
+f 5867
+r 8cd43b38 4 20b1d98c
+f 5873
+r 8cd43b38 4 22b1d98c
+f 5879
+r 8cd43b38 4 24b1d98c
+f 5885
+r 8cd43b38 4 26b1d98c
+f 5891
+r 8cd43b38 4 28b1d98c
+f 5897
+r 8cd43b38 4 2ab1d98c
+f 5903
+r 8cd43b38 4 2cb1d98c
+f 5909
+r 8cd43b38 4 2eb1d98c
+f 5915
+r 8cd43b38 4 30b1d98c
+f 5921
+r 8cd43b38 4 34b1d98c
+f 5927
+r 8cd43b38 4 36b1d98c
+f 5933
+r 8cd43b38 4 38b1d98c
+f 5939
+r 8cd43b38 4 3ab1d98c
+f 5943
+r 8cd43b38 4 4ab1d98c
+r 8cd43b2c 4 +4
+r 8cd9b100 74 82b582a982b58163816382a082c882bd82cc82e682a482c824248ee182a28f9790ab82aa91e088f582c682cd81638163242490b392bc8cbe82c182c481418bc182ab82dc82b582bd8142
+r 8cd9b14a 1 00
+t {"channel":"dialogue","speaker":"","text":"しかし……あなたのような\n若い女性が隊員とは……\n正直言って、驚きました。","id":"2f96c0e0166a508c:2363076864","window":"message"}
+l 3741f88c4b274ea8 37 message
+f 6103
+r 8cd43b34 4 +4
+c message
+f 6141
+r 8cd43b34 4 204ed48c
+r 8cd43b38 4 204ed48c
+r 8cd43b2c 4 01000000
+f 6146
+r 8cd43b38 4 224ed48c
+f 6158
+r 8cd43b38 4 244ed48c
+f 6164
+r 8cd43b38 4 264ed48c
+f 6179
+r 8cd43b38 4 284ed48c
+f 6185
+r 8cd43b38 4 2a4ed48c
+f 6191
+r 8cd43b38 4 2c4ed48c
+f 6200
+r 8cd43b38 4 2e4ed48c
+f 6206
+r 8cd43b38 4 304ed48c
+f 6218
+r 8cd43b38 4 324ed48c
+f 6230
+r 8cd43b38 4 344ed48c
+r 8cd43b2c 4 +4
+r 8cd44e20 20 978a82e882c982c882e882dc82b982f182a98148
+r 8cd44e34 1 00
+t {"channel":"dialogue","speaker":"","text":"頼りになりませんか？","id":"96e5fdf69dc8a32d:2362723872","window":"message"}
+l 2e2e586c34e52306 10 message
+f 6263
+r 8cd43b34 4 +4
+c message
+f 6298
+r 8cd43b34 4 c0c4d78c
+r 8cd43b38 4 c2c4d78c
+r 8cd43b2c 4 01000000
+f 6304
+r 8cd43b38 4 c4c4d78c
+f 6310
+r 8cd43b38 4 c6c4d78c
+f 6316
+r 8cd43b38 4 c8c4d78c
+f 6322
+r 8cd43b38 4 cac4d78c
+f 6328
+r 8cd43b38 4 ccc4d78c
+f 6334
+r 8cd43b38 4 cec4d78c
+f 6340
+r 8cd43b38 4 d0c4d78c
+f 6346
+r 8cd43b38 4 d4c4d78c
+f 6352
+r 8cd43b38 4 d6c4d78c
+f 6358
+r 8cd43b38 4 d8c4d78c
+f 6364
+r 8cd43b38 4 dac4d78c
+f 6370
+r 8cd43b38 4 dcc4d78c
+f 6376
+r 8cd43b38 4 dec4d78c
+f 6382
+r 8cd43b38 4 e0c4d78c
+f 6388
+r 8cd43b38 4 e2c4d78c
+f 6394
+r 8cd43b38 4 e4c4d78c
+f 6400
+r 8cd43b38 4 e6c4d78c
+f 6406
+r 8cd43b38 4 e8c4d78c
+f 6412
+r 8cd43b38 4 eac4d78c
+r 8cd43b2c 4 +4
+r 8cd7c4c0 42 82a0814182a2814182a282a681638163242482bb82a482c582cd82c882a282f182c582b782aa81638163
+r 8cd7c4ea 1 00
+t {"channel":"dialogue","speaker":"","text":"あ、い、いえ……\nそうではないんですが……","id":"abde260beaca0d0b:2362950848","window":"message"}
+l 106e3681f6b92002 21 message
+f 6423
+r 8cd43b34 4 60aed98c
+r 8cd43b38 4 62aed98c
+r 8cd43b2c 4 01000000
+c message
+f 6429
+r 8cd43b38 4 64aed98c
+f 6435
+r 8cd43b38 4 66aed98c
+f 6441
+r 8cd43b38 4 68aed98c
+f 6447
+r 8cd43b38 4 6aaed98c
+f 6453
+r 8cd43b38 4 6caed98c
+f 6459
+r 8cd43b38 4 6eaed98c
+f 6465
+r 8cd43b38 4 70aed98c
+f 6471
+r 8cd43b38 4 72aed98c
+f 6477
+r 8cd43b38 4 74aed98c
+f 6483
+r 8cd43b38 4 76aed98c
+f 6489
+r 8cd43b38 4 7aaed98c
+f 6495
+r 8cd43b38 4 7caed98c
+f 6501
+r 8cd43b38 4 7eaed98c
+f 6507
+r 8cd43b38 4 80aed98c
+f 6513
+r 8cd43b38 4 82aed98c
+f 6519
+r 8cd43b38 4 84aed98c
+f 6525
+r 8cd43b38 4 86aed98c
+f 6531
+r 8cd43b38 4 88aed98c
+f 6537
+r 8cd43b38 4 8aaed98c
+f 6543
+r 8cd43b38 4 8caed98c
+f 6549
+r 8cd43b38 4 8eaed98c
+f 6555
+r 8cd43b38 4 90aed98c
+f 6561
+r 8cd43b38 4 94aed98c
+f 6567
+r 8cd43b38 4 96aed98c
+f 6573
+r 8cd43b38 4 98aed98c
+f 6579
+r 8cd43b38 4 9aaed98c
+f 6583
+r 8cd43b38 4 aaaed98c
+r 8cd43b2c 4 +4
+r 8cd9ae60 74 81698163816394e996a7959491e082be82af82c981412424814082b182f182c88f9790ab91e088f582aa82a282c482e02424814082a882a982b582ad82cd82c882a282a981638163816a
+r 8cd9aeaa 1 00
+t {"channel":"dialogue","speaker":"","text":"（……秘密部隊だけに、\n　こんな女性隊員がいても\n　おかしくはないか……）","id":"76132e3473cf60f2:2363076192","window":"message"}
+l c08762f5ce10ea72 37 message
+f 6743
+r 8cd43b34 4 +4
+c message
+f 6778
+r 8cd43b34 4 8098d68c
+r 8cd43b38 4 8098d68c
+r 8cd43b2c 4 01000000
+f 6784
+r 8cd43b38 4 8298d68c
+f 6802
+r 8cd43b38 4 8498d68c
+f 6853
+r 8cd43b38 4 8698d68c
+f 6859
+r 8cd43b38 4 8898d68c
+f 6865
+r 8cd43b38 4 8a98d68c
+f 6904
+r 8cd43b38 4 a898d68c
+r 8cd43b2c 4 +4
+r 8cd69880 40 8163816382b382a08141242491e592e98d918c808fea82c982dc82a282e882dc82b582e582a48142
+r 8cd698a8 1 00
+t {"channel":"dialogue","speaker":"","text":"……さあ、\n大帝国劇場にまいりましょう。","id":"a7ab99f6368f2870:2362873984","window":"message"}
+l 60c09e46f4a476ae 20 message
+f 7064
+r 8cd43b34 4 +4
+c message
+f 7099
+r 8cd43b34 4 40e3d78c
+r 8cd43b38 4 42e3d78c
+r 8cd43b2c 4 01000000
+f 7105
+r 8cd43b38 4 44e3d78c
+f 7111
+r 8cd43b38 4 46e3d78c
+f 7117
+r 8cd43b38 4 48e3d78c
+f 7123
+r 8cd43b38 4 4ae3d78c
+f 7129
+r 8cd43b38 4 4ce3d78c
+f 7135
+r 8cd43b38 4 4ee3d78c
+f 7141
+r 8cd43b38 4 50e3d78c
+f 7147
+r 8cd43b38 4 52e3d78c
+f 7153
+r 8cd43b38 4 54e3d78c
+f 7159
+r 8cd43b38 4 56e3d78c
+r 8cd43b2c 4 +4
+r 8cd7e340 22 82a682c181418c808fea8163816382c582b782a981ac
+r 8cd7e356 1 00
+t {"channel":"dialogue","speaker":"","text":"えっ、劇場……ですか⁉","id":"f86b04b4d1d7b545:2362958656","window":"message"}
+l d23db9fa25281100 11 message
+f 7224
+r 8cd43b34 4 +4
+c message
+f 7225
+r 8c1f7c0c 4 02000000
+f 7247
+r 8c1f7ad8 4 60aed98c
+r 8cd9aec4 4 +4
+r 8c1f7ae0 100 8ea995aa82cd944396b1928682c582b78149+82
+r 8c1f7b44 100 82bb82ea82e682e88c4e82cc8e9682aa926d82e882bd82a282c88142+72
+t {"channel":"choice","speaker":"","text":"自分は任務中です！\nそれより君の事が知りたいな。","id":"choice:c5e1e005ba6d6f0a","window":"choice"}
+l 9834b6c84ebaf048 24 choice
+f 7478
+r 8c1f7ad8 4 +4
+c choice
+f 7513
+r 8cd43b34 4 c0abd98c
+r 8cd43b38 4 c2abd98c
+r 8cd43b2c 4 01000000
+f 7519
+r 8cd43b38 4 c4abd98c
+f 7525
+r 8cd43b38 4 c6abd98c
+f 7531
+r 8cd43b38 4 c8abd98c
+f 7537
+r 8cd43b38 4 caabd98c
+f 7543
+r 8cd43b38 4 ccabd98c
+f 7544
+r 8cd43b38 4 04acd98c
+r 8cd43b2c 4 +4
+r 8cd9abc0 68 8ea995aa82cd944396b1928682c582b7814924248e63944f82c882aa82e78ec58b8f8ca995a882f082b582c482a282e924248371837d82cd82a082e882dc82b982f18142
+r 8cd9ac04 1 00
+t {"channel":"dialogue","speaker":"","text":"自分は任務中です！\n残念ながら芝居見物をしている\nヒマはありません。","id":"c7a679934e65d1d8:2363075520","window":"message"}
+l 5414d0505bb15747 34 message
+end 7703

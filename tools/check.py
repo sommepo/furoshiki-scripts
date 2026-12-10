@@ -10,6 +10,9 @@ What it holds a script to (README.md, "Rules for a script"):
   name in lower case with hyphens (silent-hill-2, steins-gate), the ID the game's own as
   Furoshiki shows it (capitals, digits and hyphens), and no ID in two folders;
 - it begins with its `-- reader: title`, `reads` and `version` lines;
+- an engine script is engines/<console>/<name>/engine-<name>.lua, says `-- reader: engine <name>`,
+  what it reads, and which games it fits (`modules` or `games`); a game's script that asks for
+  one (`-- reader: uses <name>`) needs it to be there (docs/engine-scripts.md);
 - it is UTF-8 and smaller than 256 KB;
 - nothing else is in a game's folder but the names dictionary (names-*.zip), a notes page
   (README.md) and data files a script asks for with reader.data(), each under 256 KB; a
@@ -38,6 +41,8 @@ NO_LAYOUT = re.compile(r"^--\s*reader:\s*no layout\b", re.M)
 API = re.compile(r"^--\s*reader:\s*api\s+(\d+)", re.M)
 CALLBACK = re.compile(r"reader\.(?:on_frame|hook)\s*\(")
 WRITES = re.compile(r"mem\.w(?:8|16|32|64)\s*\(")
+# A recording of what a script read in one play session, replayed as its test (docs/recordings.md).
+RECORDING = re.compile(r"^[A-Za-z0-9-]+\.[a-z0-9-]+\.rec$")
 LOCAL_FUNCTION = re.compile(r"\blocal\s+function\s+([A-Za-z_]\w*)")
 
 
@@ -96,6 +101,55 @@ def names_problem(zip_path, ids):
                 f"({', '.join(sorted(ids))}): leave it out, the maintainer makes it after the merge")
     return None
 LIMIT = 256 * 1024
+ENGINE = re.compile(r"^engine-([a-z0-9][a-z0-9-]*)\.lua$")
+
+
+def engine_problems(luac):
+    """engines/<console>/<name>/engine-<name>.lua: the scripts that read every game of an engine.
+    Returns (problems, warnings, {console: names}, how many)."""
+    problems, warnings, found, count = [], [], {}, 0
+    top = ROOT / "engines"
+    for console in sorted(top.iterdir()) if top.is_dir() else []:
+        if not console.is_dir() or console.name not in CONSOLES:
+            problems.append(f"engines/{console.name}: not a console ({', '.join(sorted(CONSOLES))})")
+            continue
+        for engine in sorted(console.iterdir()):
+            here = f"engines/{console.name}/{engine.name}"
+            if not engine.is_dir() or not SLUG.match(engine.name):
+                problems.append(f"{here}: an engine script goes in engines/{console.name}/<name>/, the name in lower case with hyphens")
+                continue
+            script = engine / f"engine-{engine.name}.lua"
+            for path in sorted(engine.iterdir()):
+                if path.name not in (script.name, "README.md") and not RECORDING.match(path.name):
+                    problems.append(f"{here}/{path.name}: only engine-{engine.name}.lua, README.md and recordings belong here")
+            if not script.is_file():
+                problems.append(f"{here}: no engine-{engine.name}.lua in it")
+                continue
+            where = f"{here}/{script.name}"
+            data = script.read_bytes()
+            if len(data) > LIMIT:
+                problems.append(f"{where}: larger than 256 KB")
+            try:
+                source = data.decode("utf-8")
+            except UnicodeDecodeError:
+                problems.append(f"{where}: not UTF-8")
+                continue
+            said = header(source)
+            if said.get("engine") != engine.name:
+                problems.append(f"{where}: its `-- reader: engine` line must say {engine.name}")
+            if not said.get("reads"):
+                problems.append(f"{where}: no `-- reader: reads ...` line among its first comments")
+            if not said.get("modules") and not said.get("games"):
+                problems.append(f"{where}: says which games it fits with neither `-- reader: modules A B` "
+                                "(the modules a game must have) nor `-- reader: games ID ID`")
+            problems.extend(f"{where}: {problem}" for problem in reading_problems(source, console.name))
+            if luac:
+                run = subprocess.run([luac, "-p", str(script)], capture_output=True, text=True)
+                if run.returncode != 0:
+                    problems.append(f"{where}: {run.stderr.strip()}")
+            found.setdefault(console.name, set()).add(engine.name)
+            count += 1
+    return problems, warnings, found, count
 
 
 def header(source):
@@ -120,9 +174,7 @@ def main():
     if args.lua and not luac:
         print(f"no {args.lua}", file=sys.stderr)
         return 2
-    problems = []
-    warnings = []
-    scripts = 0
+    problems, warnings, engines, scripts = engine_problems(luac)
     seen = {}
     for console in sorted((ROOT / "games").iterdir()):
         if not console.is_dir():
@@ -166,8 +218,15 @@ def main():
                     warnings.append((where, "never says where its text is on screen (reader.layout), so the "
                                      "words cannot be pointed at on the game's picture; give a layout, or "
                                      "say why there is none in a `-- reader: no layout <why>` line"))
-                problems.extend(f"{where}: {problem}" for problem in reading_problems(source, console.name))
-                warnings.extend((where, warning) for warning in reading_warnings(source))
+                uses = said.get("uses")
+                if uses and uses not in engines.get(console.name, ()):
+                    problems.append(f"{where}: asks for the engine script {uses} (`-- reader: uses`), "
+                                    f"which is not in engines/{console.name}/")
+                elif not uses:
+                    # A game's file that asks for an engine script may hold nothing but its title:
+                    # the engine script does the reading.
+                    problems.extend(f"{where}: {problem}" for problem in reading_problems(source, console.name))
+                    warnings.extend((where, warning) for warning in reading_warnings(source))
                 wanted.update(f"{game_id}.{name}" for name in DATA.findall(source))
                 scripts += 1
                 if luac:
@@ -185,7 +244,7 @@ def main():
                     problem = names_problem(path, {p.stem for p in game.glob("*.lua")})
                     if problem:
                         problems.append(f"{where}: {problem}")
-                elif name.endswith(".lua") or name == "README.md":
+                elif name.endswith(".lua") or name == "README.md" or RECORDING.match(name):
                     continue
                 elif name not in wanted:
                     problems.append(f"{where}: no script here asks for it (reader.data)")

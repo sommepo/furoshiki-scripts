@@ -97,6 +97,12 @@ second or two after each press: `--times N --gap MS` presses several times.
 
 ## 3. Find the text in memory
 
+`python tools/draft.py line "<the line on screen>"` does the steps below by itself for the
+usual case (a line the game keeps as plain text behind a pointer): run it for five or six
+lines in a row, then `python tools/draft.py write` writes a first script to finish by hand.
+It prints what it found and what it could not; when it finds no pointer that holds for every
+line, go on by hand as below.
+
 Take three to six characters of the line on screen (kanji and kana, no punctuation):
 
 ```sh
@@ -189,6 +195,18 @@ python tools/agent.py watch 30                                 # each line as it
 Fix and `try` again until it holds. Read as far into the game as is reasonable (at least
 the first scenes), and note what you could not reach.
 
+When it reads, make a recording of a short stretch (a minute, ten lines or so, with a choice if
+one is near): a small text file of what the script read from the game and the lines it
+produced, kept beside the script. Later a change to the script, or to Furoshiki, is checked
+against it with no game: [docs/recordings.md](docs/recordings.md).
+
+```sh
+python tools/agent.py send "record <full path>/games/<console>/<game>/<ID>.opening.rec"
+python tools/agent.py press east --times 10 --gap 2500
+python tools/agent.py send "record stop"
+python tools/replay.py            # every recording here, replayed
+```
+
 ## 6. Check and offer it
 
 ```sh
@@ -244,5 +262,9 @@ description so the tooling keeps improving.
 | `docs/engines.md` | Common VN/JRPG engines, control codes and reference scripts |
 | `docs/findings.md` | Reusable cross-console workflow tips, memory-search techniques and traps |
 | `tools/agent.py` | Drives Furoshiki while a script is written (`--help`) |
+| `tools/draft.py` | From lines on screen to a first script: finds each in memory and what points at it |
+| `tools/replay.py` | Replays every recording (`*.rec`) through its script with no game |
+| `engines/<console>/<name>/engine-<name>.lua` | Engine scripts: one script for every game of an engine ([docs/engine-scripts.md](docs/engine-scripts.md)) |
+| `docs/recordings.md` | Recordings: how to make one, what is in it, how they are replayed |
 | `tools/check.py` | What CI checks on every pull request |
 | `tools/build-lists.py` | Writes the lists (CI, after a merge) |

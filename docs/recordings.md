@@ -65,10 +65,11 @@ One line a recording:
 - `the script now reads N time(s) from places the recording does not have`: the script reads
   other memory than when the recording was made. Make the recording again with the game.
 
-The replay is done by `reader-replay`, a small program built with Furoshiki
-(`home/tools/build-desktop.sh reader-replay` in its source tree). `tools/replay.py` looks for
-it in the environment variable `FUROSHIKI_REPLAY`, on the `PATH`, and in a Furoshiki source
-tree beside this repository.
+The replay is done by `furoshiki-replay`, a small program in Furoshiki's folder from version
+0.7 on (in the source tree it is built by `home/tools/build-desktop.sh reader-replay`).
+`tools/replay.py` looks for it in the environment variable `FUROSHIKI_REPLAY`, on the `PATH`,
+in the folder `python tools/agent.py setup` was told, and in a Furoshiki source tree beside
+this repository.
 
 ## What is in the file
 

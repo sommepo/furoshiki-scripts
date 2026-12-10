@@ -4,15 +4,14 @@
 -- reader: version SLPM-65550, disc version 1.02
 -- reader: touch press
 -- reader: buttons start square up down circle cross
--- Touch controls: START confirms on the title screen (○ does nothing there), Up/Down navigate
--- title and menu lists, ○ confirms (tapping the screen also sends ○, but the button is
--- explicit), × cancels, □ opens the system menu (save/load), △ opens message history,
--- and SELECT is unused.
+-- Touch controls: START on the title screen (○ is ignored there), Up/Down for title and menu
+-- lists, ○ to confirm (a dedicated button avoids accidental taps), × to cancel, □ for the system
+-- menu (save/load), and △ for message history (SELECT is unused).
 --
 -- Remember11 -the age of infinity- (KID, PS2, 2004), SLPM-65550. Program B33522CD.
 --
 -- Script text is Shift-JIS with %-commands. When a message starts, the game copies the text
--- without commands to a buffer and fills a table with one entry per character: offset from
+-- without most commands to a buffer (a coloured word's %TSnnn and %TE stay in it) and fills a table with one entry per character: offset from
 -- the window's left edge, glyph columns, visibility. Rows are not numbered: a row starts
 -- where a character's offset does not increase.
 
@@ -23,7 +22,12 @@ if reader.build_id ~= BUILD then
 end
 
 -- Addresses (the program loads at its link address).
-local SCRIPT_AT = 0x00afcf78   -- where the script is being carried out
+local SCRIPT_AT = 0x00afcf78   -- where the script is being carried out: just past the current
+                               -- message's command. A message's command is 10 bytes: 0x0073,
+                               -- its text's offset from the script's start (u16), the message's
+                               -- number (u16), 0xffff, 0. A blank line on the page is a command
+                               -- of its own before the message, its number 0xffff and its text "%N"
+local SCRIPT = 0x00afd744      -- pointer to the start of the loaded script
 local TEXT = 0x00afcf80        -- the message's text, commands taken out, ends with a zero
 local WINDOW = 0x00b0d8f8      -- the text window in the picture: left, top, width, height
 local COUNT = 0x00b0d92c       -- how many characters the message has
@@ -60,12 +64,16 @@ local function is_lead(b)
     return (b >= 0x81 and b <= 0x9f) or (b >= 0xe0 and b <= 0xfc)
 end
 
--- The characters of a text as the game counts them: { text, bytes }.
+-- The characters of a text as the game counts them. The commands left in the text (%TS005,
+-- %TE around a coloured word) have no entries in the table and are left out.
 local function characters(raw)
     local out, at = {}, 1
     while at <= #raw do
         local b = raw:byte(at)
-        if is_lead(b) and at < #raw then
+        local command = b == 0x25 and raw:match("^%%%u%u?%d*", at)
+        if command then
+            at = at + #command
+        elseif is_lead(b) and at < #raw then
             out[#out + 1] = text.sjis(raw:sub(at, at + 1))
             at = at + 2
         else
@@ -76,10 +84,31 @@ local function characters(raw)
     return out
 end
 
+-- How many blank lines the script puts on the page just before the message whose command
+-- ends at `at` (the commands that are only "%N").
+local function blank_lines_before(at)
+    local script = mem.u32(SCRIPT)
+    if not script or not at or at < 20 then return 0 end
+    local message = mem.read(at - 10, 10)
+    if not message or #message < 10 or string.unpack("<I2", message) ~= 0x73 then return 0 end
+    local blanks, command = 0, at - 20
+    while blanks < 8 do
+        local bytes = mem.read(command, 10)
+        if not bytes or #bytes < 10 then break end
+        local code, offset, number, tail = string.unpack("<I2I2i4I2", bytes)
+        if code ~= 0x73 or number ~= -1 or tail ~= 0 then break end
+        if mem.read(script + offset, 3) ~= "%N\0" then break end
+        blanks = blanks + 1
+        command = command - 10
+    end
+    return blanks
+end
+
 local shown_raw      -- the text of the message that was reported, as bytes
 local shown_at       -- where the script was when it was
 local reported = 0   -- how many characters of it were reported
 local parts = 0
+local blank_rows = 0 -- blank lines on the page so far: the table has no entries for them
 local complete_since
 local windows = {}
 
@@ -91,6 +120,7 @@ end
 local function reset()
     withdraw()
     shown_raw, shown_at, reported, parts, complete_since = nil, nil, 0, 0, nil
+    blank_rows = 0
 end
 
 -- A choice's answers as one event, one answer per line. The game keeps no character table
@@ -217,7 +247,9 @@ reader.on_frame(function(frame)
     elseif base == 0 then
         withdraw()
         parts = 0
+        blank_rows = 0
     end
+    if page and first == 1 then blank_rows = blank_rows + blank_lines_before(at) end
 
     -- The speaker's name precedes 「 in the same text, with 」 at the end. The game draws the
     -- name in its own box above the text, so rows are counted after it.
@@ -249,7 +281,8 @@ reader.on_frame(function(frame)
         before = x
         if entry - base >= first then
             -- Two columns are left empty on either side of a glyph.
-            cells[#cells + 1] = { left + x + from - 2, top + row * pitch, math.max(to - from, 0) + 4, HEIGHT }
+            local shown_row = page and row + blank_rows or row
+            cells[#cells + 1] = { left + x + from - 2, top + shown_row * pitch, math.max(to - from, 0) + 4, HEIGHT }
         end
     end
 

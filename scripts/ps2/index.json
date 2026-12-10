@@ -91,8 +91,8 @@
       "version": "SLPM-65550, disc version 1.02",
       "api": 1,
       "file": "SLPM-65550.lua",
-      "size": 11537,
-      "sha256": "ae6ae76bc16608f0117a1e0d74f3bb6c4193f5add1858350c394ddcadea5808a",
+      "size": 13416,
+      "sha256": "bbffc3657a2553456ae11323f64e54f550fab856beff71ada558ee68bab99242",
       "names": {
         "file": "names-remember-11.zip",
         "size": 4248,
@@ -202,12 +202,27 @@
       "version": "SLPM-66512, disc version 1.03",
       "api": 1,
       "file": "SLPM-66512.lua",
-      "size": 7081,
-      "sha256": "a1482b7b9e5850d63ab085deb02b97f62e0fba6050ead8eb8ff71c270623b6aa",
+      "size": 8223,
+      "sha256": "51d13391747e2b2f5a2bbe579e81ede6d2a9c104024dc930412f99904f983206",
       "names": {
         "file": "names-fate-stay-night-realta-nua.zip",
-        "size": 7853,
-        "sha256": "57d62203a58ae458726ea3c0a2087763acde8e4d23ea6c1305f9e573eeeb1051"
+        "size": 7858,
+        "sha256": "5f3184184a7155c4547740b0d6f2515ed565af3c51412f4d26f8c458da8e345c"
+      }
+    },
+    {
+      "id": "SLPM-66513",
+      "title": "Fate/stay night [Realta Nua]",
+      "reads": "Dialogue, narration, and furigana",
+      "version": "SLPM-66513",
+      "api": 1,
+      "file": "SLPM-66513.lua",
+      "size": 8177,
+      "sha256": "b08cedffc7fb76f01c18574ebd4ba6b8ee5fac4cfcd0d687ff7048f7a461869c",
+      "names": {
+        "file": "names-fate-stay-night-realta-nua.zip",
+        "size": 7858,
+        "sha256": "5f3184184a7155c4547740b0d6f2515ed565af3c51412f4d26f8c458da8e345c"
       }
     },
     {

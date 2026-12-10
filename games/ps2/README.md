@@ -11,7 +11,7 @@
 | [dragon-quest-v](dragon-quest-v/) | ドラゴンクエストV 天空の花嫁 | [SLPM-65555](dragon-quest-v/SLPM-65555.lua) | Dialogue and narration |
 | [eve-burst-error-plus](eve-burst-error-plus/) | EVE burst error PLUS | [SLPM-65320](eve-burst-error-plus/SLPM-65320.lua) | Dialogue and narration |
 | [ever17](ever17/) | Ever17 -the out of infinity- Premium Edition | [SLPM-65421](ever17/SLPM-65421.lua) | Dialogue, narration, speakers, and choices |
-| [fate-stay-night-realta-nua](fate-stay-night-realta-nua/) | Fate/stay night [Realta Nua] (Extra Edition) | [SLPM-66512](fate-stay-night-realta-nua/SLPM-66512.lua) | Dialogue, narration, and furigana |
+| [fate-stay-night-realta-nua](fate-stay-night-realta-nua/) | Fate/stay night [Realta Nua] (Extra Edition) | [SLPM-66512](fate-stay-night-realta-nua/SLPM-66512.lua), [SLPM-66513](fate-stay-night-realta-nua/SLPM-66513.lua) | Dialogue, narration, and furigana |
 | [final-fantasy-x](final-fantasy-x/) | ファイナルファンタジーX インターナショナル | [SLPS-25088](final-fantasy-x/SLPS-25088.lua) | Dialogue, speakers, subtitles, notices, and choices |
 | [higurashi-matsuri-kakera-asobi](higurashi-matsuri-kakera-asobi/) | ひぐらしのなく頃に祭 カケラ遊び (Higurashi no Naku Koro ni Matsuri: Kakera Asobi) | [SLPM-66913](higurashi-matsuri-kakera-asobi/SLPM-66913.lua) | Dialogue, narration, speakers, and furigana |
 | [kanon](kanon/) | Kanon | [SLPS-20121](kanon/SLPS-20121.lua) | Dialogue, narration, speakers, and choices |

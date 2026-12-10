@@ -6,7 +6,8 @@
 -- reader: buttons start square up down circle cross
 --
 -- Fate/stay night [Realta Nua] (Kadokawa Shoten / Type-Moon, PS2, 2007), SLPM-66512.
--- Extra Edition (disc version 1.03). Program build ID F6C5993B.
+-- Extra Edition (disc version 1.03). Program build ID F6C5993B. SLPM-66513 runs the
+-- same program and has a copy of this script under its own serial.
 --
 -- The game runs on a custom PlayStation 2 port of the KAG3 / Kirikiri visual novel engine.
 -- The text is rendered into a fullscreen novel-mode (NVL) message window.
@@ -27,23 +28,29 @@
 --
 -- Layout geometry (640x448 screen space):
 --   NVL window bounding box: { 36, 20, 568, 408 }.
---   Text start: LEFT = 52, TOP = 30. Glyph width = 18, height = 20. Line pitch = 32.
---   Max row capacity: ROW_FULL = 29 fullwidth characters.
+--   A row's first cell starts at LEFT = 32 (a leading full-width space takes a cell).
+--   The size command %sN scales the text: a full-width glyph advances 22 * N, and a
+--   row break (%n) moves down 22 * N + LINE_GAP with the size in effect at the break
+--   (blank lines are often %s0.818%n, the opening's pages %s0.9). Glyphs at size 1.0
+--   stand lower in their row than at 0.9 (SIZE_DROP per unit of size). All measured
+--   in pictures at sizes 0.818, 0.9 and 1.0.
+--   The game breaks rows itself with %n; RIGHT is only a fallback for an unbroken row.
 --   Character glyph positions are computed dynamically as lines accumulate on the page.
 --
 -- Control sequences:
---   Font scale (%s0.9, %s0.818), colors (%ch[r,g,b,a...]), indents (%i0), line waits (%l3,0)
---   are stripped from the reported dialogue text.
+--   Font scale (%s0.9, %s0.818), colors (%ch[r,g,b,a...]) and indents (%i0) are stripped
+--   from the reported text. %lN,M draws a dash N glyphs long (「%l3,0問おう): it is
+--   reported as N ― characters, each with its cell.
 
 local BUILD = "F6C5993B"
 if reader.build_id ~= BUILD then
-    error("this profile is for Fate/stay night [Realta Nua] SLPM-66512 (program " .. BUILD ..
+    error("this profile is for Fate/stay night [Realta Nua] (program " .. BUILD ..
           "), the game is " .. tostring(reader.build_id))
 end
 
 local CHECK_INSN = 0x0012E0F4
 if mem.u32(CHECK_INSN) ~= 0x3C0F0033 then
-    error("this profile is for Fate/stay night [Realta Nua] SLPM-66512 (different executable)", 0)
+    error("this profile is for Fate/stay night [Realta Nua] (program " .. BUILD .. "), not this executable", 0)
 end
 
 -- Addresses in game RAM
@@ -56,20 +63,22 @@ local SHOWN_FRAMES = 4
 -- Layout coordinates in 640x448 screen space
 local SPACE = { 640, 448 }
 local BOX = { 36, 20, 568, 408 }
-local LEFT = 52
-local TOP = 30
-local GLYPH_W = 18
+local LEFT = 32
+local TOP = 29.5
+local GLYPH_W = 22
 local GLYPH_H = 20
-local LINE_PITCH = 32
-local ROW_FULL = 29
+local LINE_GAP = 11.6
+local SIZE_DROP = 59
+local RIGHT = 604
 
 local reported = nil
 local pending = nil
 local since = nil
 local line_idx = 0
 local windows = {}
-local current_row = 0
-local current_col = 0
+local current_y = 0
+local current_x = 0
+local size = 1.0
 
 local function withdraw()
     for w in pairs(windows) do
@@ -78,8 +87,9 @@ local function withdraw()
     windows = {}
     reported = nil
     line_idx = 0
-    current_row = 0
-    current_col = 0
+    current_y = 0
+    current_x = 0
+    size = 1.0
 end
 
 reader.on_state_loaded(function()
@@ -95,16 +105,15 @@ local function parse_kag_text(raw)
     local len = #raw
 
     local function add_char_cell(ch)
-        if current_col >= ROW_FULL then
-            current_row = current_row + 1
-            current_col = 0
-        end
         local is_half = #ch == 1
-        local w = is_half and (GLYPH_W / 2) or GLYPH_W
-        local x = math.floor(LEFT + current_col * GLYPH_W)
-        local y = TOP + current_row * LINE_PITCH
-        cells[#cells + 1] = { x, y, w, GLYPH_H }
-        current_col = current_col + (is_half and 0.5 or 1)
+        local w = (is_half and GLYPH_W / 2 or GLYPH_W) * size
+        if current_x > 0 and LEFT + current_x + w > RIGHT then
+            current_y = current_y + GLYPH_W * size + LINE_GAP
+            current_x = 0
+        end
+        local y = TOP + current_y + (size - 0.9) * SIZE_DROP
+        cells[#cells + 1] = { LEFT + current_x, y, w, GLYPH_H * size / 0.9 }
+        current_x = current_x + w
     end
 
     while at <= len do
@@ -132,12 +141,22 @@ local function parse_kag_text(raw)
                     b:add("\n")
                     cells[#cells + 1] = false
                 end
-                current_row = current_row + 1
-                current_col = 0
+                current_y = current_y + GLYPH_W * size + LINE_GAP
+                current_x = 0
                 at = at + 2
             elseif rest:sub(1, 3) == "%ch" then
                 local close = rest:find("]", 4, true)
                 at = at + (close or 3)
+            elseif rest:match("^%%l%d+") then
+                local tag = rest:match("^%%l%d+[%d,]*")
+                local n = tonumber(rest:match("^%%l(%d+)"))
+                b:add(string.rep("―", n))
+                for _ = 1, n do add_char_cell("―") end
+                at = at + #tag
+            elseif rest:match("^%%s[%d.]+") then
+                local tag = rest:match("^%%s[%d.]+")
+                size = tonumber(tag:sub(3)) or 1.0
+                at = at + #tag
             else
                 local tag = rest:match("^%%[a-zA-Z0-9.,]+")
                 if tag then

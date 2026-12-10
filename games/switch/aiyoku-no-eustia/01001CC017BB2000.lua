@@ -113,9 +113,32 @@ local function scale()
     return (w and w > 0) and w / 1280 or 1
 end
 
--- One cell per code point of `text` (false for a row break), on the window's grid.
-local function cells_of(text)
+-- One cell per code point of `text` (false for a row break), on the window's grid, or for text
+-- drawn elsewhere on the game's own glyph places `at` (1280x720 units) where there is one for
+-- each code point, else on the window's grid begun where that text begins.
+local function cells_of(text, at)
     local k = scale()
+    if at and at.glyphs then
+        local glyphs, n = {}, 0
+        for _, c in utf8.codes(text) do
+            if c ~= 10 then n = n + 1 end
+        end
+        if n == #at.glyphs then
+            local i = 0
+            for _, c in utf8.codes(text) do
+                if c == 10 then
+                    glyphs[#glyphs + 1] = false
+                else
+                    i = i + 1
+                    local g = at.glyphs[i]
+                    glyphs[#glyphs + 1] = { g[1] * k, g[2] * k, g[3] * k, g[4] * k }
+                end
+            end
+            return glyphs
+        end
+    end
+    local x0, y0 = GRID.x, GRID.y
+    if at then x0, y0 = at[1], at[2] end
     local glyphs = {}
     local row, col = 0, 0
     local indent = 0
@@ -131,7 +154,7 @@ local function cells_of(text)
                 row, col = row + 1, indent
             end
             glyphs[#glyphs + 1] = {
-                (GRID.x + col * GRID.w) * k, (GRID.y + row * GRID.pitch) * k,
+                (x0 + col * GRID.w) * k, (y0 + row * GRID.pitch) * k,
                 GRID.w * k, GRID.h * k,
             }
             col = col + 1
@@ -158,24 +181,63 @@ local SLOT_COUNT = 26
 local TEXT_VTABLE = 0x5B8FF8
 local TEXT_SHOWN = 0x16D
 -- Where the object's text begins, in the game's own 1920x1080 units: the message window's text is
--- at WINDOW_AT; other text (the opening's lines in the middle of a black screen) is elsewhere and
--- is read without places, the grid being the window's.
+-- at WINDOW_AT; other text (the opening's lines in the middle of a black screen) begins elsewhere,
+-- and is placed on its own glyphs' places.
 local TEXT_X, TEXT_Y = 0x48, 0x4C
 local WINDOW_AT = { 0x1E3, 0x348 }
+-- The object's glyphs: a vector of pointers (begin, end) at GLYPHS; in each glyph its left and
+-- top at TEXT_X and TEXT_Y and its size (a square) at GLYPH_SIZE, 1920x1080 units. The opening
+-- draws its brush font larger than these places: about OPENING_WIDEN as wide about the line's
+-- middle and OPENING_DOWN lower (measured in pictures of the game).
+local GLYPHS = 0xE0
+local GLYPH_SIZE = 0x60
+local OPENING_WIDEN = 1.2
+local OPENING_DOWN = 19
 
--- Whether a text object is up, and whether that is the message window's.
+-- The glyph places of a text object, in 1280x720 units; nil where they cannot be read.
+local function glyph_places(o)
+    local first, last = mem.u64(o + GLYPHS), mem.u64(o + GLYPHS + 8)
+    if not first or not last or last <= first or last - first > 8 * 400 then return nil end
+    local raw = {}
+    local left, right = math.huge, -math.huge
+    for g = first, last - 8, 8 do
+        local glyph = mem.u64(g)
+        if not glyph or glyph == 0 then return nil end
+        local x, y, size = mem.u32(glyph + TEXT_X), mem.u32(glyph + TEXT_Y), mem.u32(glyph + GLYPH_SIZE)
+        if not x or not y or not size or x >= 1920 or y >= 1080 or size == 0 or size > 200 then
+            return nil
+        end
+        raw[#raw + 1] = { x, y, size }
+        left, right = math.min(left, x), math.max(right, x + size)
+    end
+    local middle = (left + right) / 2
+    local places = {}
+    for _, r in ipairs(raw) do
+        local size = r[3] * OPENING_WIDEN
+        local x = middle + (r[1] - middle) * OPENING_WIDEN
+        places[#places + 1] = { x / 1.5, (r[2] + OPENING_DOWN) / 1.5, size / 1.5, size / 1.5 }
+    end
+    return places
+end
+
+-- Whether a text object is up, whether that is the message window's, and where the text of one
+-- that is not begins (1280x720 units).
 local function window_shown()
-    local shown = false
+    local shown, at = false, nil
     for i = 0, SLOT_COUNT - 1 do
         local o = mem.u64(base + SLOTS + i * 8)
         if o and o ~= 0 and mem.u64(o) == base + TEXT_VTABLE and mem.u8(o + TEXT_SHOWN) == 1 then
-            if mem.u32(o + TEXT_X) == WINDOW_AT[1] and mem.u32(o + TEXT_Y) == WINDOW_AT[2] then
-                return true, true
+            local x, y = mem.u32(o + TEXT_X), mem.u32(o + TEXT_Y)
+            if x == WINDOW_AT[1] and y == WINDOW_AT[2] then
+                return true, true, nil
             end
             shown = true
+            if x and y and x < 1920 and y < 1080 then
+                at = { x / 1.5, y / 1.5, glyphs = glyph_places(o) }
+            end
         end
     end
-    return shown, false
+    return shown, false, at
 end
 
 ---------------------------------------------------------------------------------------------
@@ -189,7 +251,8 @@ local placed = {}     -- window -> its layout is up
 local hidden_for = 0  -- frames the window has been away
 
 local function place(window, glyphs)
-    reader.layout(window, { space = { reader.picture() }, box = window == "message" and box() or nil,
+    local in_box = window == "message" and not (page and page.at)
+    reader.layout(window, { space = { reader.picture() }, box = in_box and box() or nil,
                             glyphs = glyphs })
     placed[window] = true
 end
@@ -211,7 +274,7 @@ reader.hook(base + AT_PAGE, function(cpu)
     speaker = nil
 end)
 
-local function emit_page(p, in_window)
+local function emit_page(p, in_window, at)
     unplace("message")
     page = nil
     local text, ruby, voice = decode(p.raw)
@@ -220,8 +283,8 @@ local function emit_page(p, in_window)
         text = text, speaker = p.speaker, ruby = ruby, window = "message",
         meta = voice and { voice = voice } or nil,
     }
-    if in_window then
-        page = { glyphs = cells_of(text) }
+    if in_window or at then
+        page = { glyphs = cells_of(text, not in_window and at or nil), at = not in_window and at or nil }
         place("message", page.glyphs)
     end
 end
@@ -264,7 +327,7 @@ end)
 ---------------------------------------------------------------------------------------------
 
 reader.on_frame(function(frame)
-    local shown, in_window = window_shown()
+    local shown, in_window, at = window_shown()
     hidden_for = shown and 0 or hidden_for + 1
     if not shown and hidden_for < HIDDEN_FOR then
         return
@@ -282,7 +345,7 @@ reader.on_frame(function(frame)
         local p = pending
         pending = nil
         if answers and answers.emitted then unplace("choice"); answers = nil end
-        emit_page(p, in_window)
+        emit_page(p, in_window, at)
     end
     if choosing then
         reader.emit{ text = table.concat(answers.list, "\n"), channel = "choice", window = "choice" }
@@ -290,6 +353,6 @@ reader.on_frame(function(frame)
         answers.glyphs = choice_cells(answers.list)
     end
     -- Put back what a hidden window took away.
-    if page and in_window and not placed.message then place("message", page.glyphs) end
+    if page and (in_window or page.at) and not placed.message then place("message", page.glyphs) end
     if answers and answers.emitted and not placed.choice then place("choice", answers.glyphs) end
 end)

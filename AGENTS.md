@@ -191,6 +191,18 @@ python tools/agent.py watch 30                                 # each line as it
   line with a speaker and the answers of a choice: `python tools/agent.py status --all` lists
   the text on screen with each cell, and a picture taken at the same moment shows whether they
   match.
+- **Look up a word split across two rows.** Point at its first character in the picture.
+  Check the whole word appears in the popup and the highlight follows both rows. Check
+  furigana after the wrap and make sure separate answers stay separate. If no example
+  comes up, replay a made-up split such as 学 at the end of one row and 校 on the next,
+  and say which test you ran.
+  - A visual wrap only moves the next glyph to a new row. Keep 学校 together in one
+    `reader.emit`, with one cell per character. Adding `\n` stops lookup at 学. Omit its
+    `false` cell too, and count ruby offsets in the joined text.
+  - Keep genuine paragraph breaks and separate choices. Prefer the game's own wrap
+    marker. If it uses one code for both, check examples of full rows, blank lines and
+    indents before deciding which to join. If the word arrives in separate events,
+    check when the script emits each part. Removing a newline cannot join two events.
 
 Fix and `try` again until it holds. Read as far into the game as is reasonable (at least
 the first scenes), and note what you could not reach.

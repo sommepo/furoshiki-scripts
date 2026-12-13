@@ -104,7 +104,24 @@ local function parse_kag_text(raw)
     local at = 1
     local len = #raw
 
+    -- A single %n can split a word. Move the pen immediately, but wait for
+    -- the next visible text to distinguish a wrap from a paragraph break.
+    local breaks = 0
+    local last
+    local function flush_breaks(next_text)
+        if breaks == 0 then return end
+        if breaks > 1 or not next_text or next_text:match("^%s") or
+           next_text:sub(1, 3) == "　" or string.find("。！？」』", last, 1, true) then
+            for _ = 1, breaks do
+                b:add("\n")
+                cells[#cells + 1] = false
+            end
+        end
+        breaks = 0
+    end
+
     local function add_char_cell(ch)
+        last = ch
         local is_half = #ch == 1
         local w = (is_half and GLYPH_W / 2 or GLYPH_W) * size
         if current_x > 0 and LEFT + current_x + w > RIGHT then
@@ -127,6 +144,7 @@ local function parse_kag_text(raw)
                     if sep then
                         local base = inside:sub(1, sep - 1)
                         local ruby = inside:sub(sep + 2)
+                        flush_breaks(base)
                         b:add_ruby(base, ruby)
                         for ch in base:gmatch("[\1-\127\194-\244][\128-\191]*") do
                             add_char_cell(ch)
@@ -138,8 +156,7 @@ local function parse_kag_text(raw)
                 end
             elseif rest:sub(1, 2) == "%n" then
                 if b:length() > 0 then
-                    b:add("\n")
-                    cells[#cells + 1] = false
+                    breaks = breaks + 1
                 end
                 current_y = current_y + GLYPH_W * size + LINE_GAP
                 current_x = 0
@@ -150,6 +167,7 @@ local function parse_kag_text(raw)
             elseif rest:match("^%%l%d+") then
                 local tag = rest:match("^%%l%d+[%d,]*")
                 local n = tonumber(rest:match("^%%l(%d+)"))
+                flush_breaks("―")
                 b:add(string.rep("―", n))
                 for _ = 1, n do add_char_cell("―") end
                 at = at + #tag
@@ -168,6 +186,7 @@ local function parse_kag_text(raw)
         else
             local next_pct = rest:find("%", 1, true)
             local chunk = next_pct and rest:sub(1, next_pct - 1) or rest
+            flush_breaks(chunk)
             b:add(chunk)
             for ch in chunk:gmatch("[\1-\127\194-\244][\128-\191]*") do
                 add_char_cell(ch)
@@ -175,6 +194,7 @@ local function parse_kag_text(raw)
             at = at + #chunk
         end
     end
+    flush_breaks(nil)
     return b, cells
 end
 

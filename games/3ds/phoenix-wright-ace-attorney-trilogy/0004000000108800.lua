@@ -75,12 +75,12 @@ local function read_current_page()
         return nil, nil
     end
 
-    local lines = {}
+    local chars = {}
+    local previous_row
     local cells = {}
 
     for line_idx = 0, 2 do
         local line_base = STATE_ADDR + 0x0E0 + line_idx * 0x200
-        local line_chars = {}
         for c_idx = 0, 31 do
             local slot = line_base + c_idx * 16
             local code = mem.u16(slot) or 0
@@ -90,20 +90,21 @@ local function read_current_page()
             local x_rel = mem.u16(slot + 6) or (c_idx * 17)
             local x = X_START + x_rel
             local y = Y_START + line_idx * LINE_PITCH
+            -- Slots are arranged by screen row. A word can continue on
+            -- the next row, with each glyph still at its own slot.
+            if c_idx == 0 and previous_row and (line_idx > previous_row + 1 or
+               ch == "　" or string.find("。！？」』", chars[#chars], 1, true)) then
+                chars[#chars + 1] = "\n"
+                cells[#cells + 1] = false
+            end
+            previous_row = line_idx
+            chars[#chars + 1] = ch
             cells[#cells + 1] = { x, y, GLYPH_W, GLYPH_H }
-            line_chars[#line_chars + 1] = ch
-        end
-        if #line_chars > 0 then
-            lines[#lines + 1] = table.concat(line_chars, "")
-            cells[#cells + 1] = false
         end
     end
 
-    if #lines == 0 then return nil, nil end
-    if cells[#cells] == false then
-        cells[#cells] = nil
-    end
-    return table.concat(lines, "\n"), cells
+    if #chars == 0 then return nil, nil end
+    return table.concat(chars), cells
 end
 
 reader.on_frame(function()

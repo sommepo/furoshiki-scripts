@@ -151,11 +151,14 @@ end
 -- Lines of laid-out characters into text and cells (on the picture); `keep` picks lines.
 local function piece(chars, wx, wy, height, keep)
     local text, cells, line, prev_line = {}, {}, 0, nil
+    local wrapped = false
     for _, c in ipairs(chars) do
         if c.ch == "\n" then
+            -- ASK counts physical rows even when a word spans two of them.
             line = line + 1
+            wrapped = c.wrap
         elseif c.y >= 0 and c.y + 12 <= height and (not keep or keep(line)) then
-            if prev_line and line ~= prev_line then
+            if prev_line and line ~= prev_line and (not wrapped or line > prev_line + 1) then
                 text[#text + 1] = "\n"; cells[#cells + 1] = false
             end
             text[#text + 1] = c.ch

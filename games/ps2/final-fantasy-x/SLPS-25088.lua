@@ -301,7 +301,12 @@ local function report(i, raw, whole, rect)
         if line.answer then
             answers[#answers + 1] = { line = line, row = n - 1 }
         else
-            if #cells > 0 then
+            -- A single row advance can fall inside a word. Keep breaks at
+            -- sentence ends, blank rows and boundaries with the answers.
+            local prev = lines[n - 1]
+            local last = prev and prev.chars[#prev.chars]
+            if #cells > 0 and (not last or prev.answer or #line.chars == 0 or
+                string.find("。！？」』", last.text, 1, true)) then
                 b:add("\n")
                 cells[#cells + 1] = false
             end

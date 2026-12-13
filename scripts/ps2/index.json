@@ -328,8 +328,8 @@
       "version": "SLPS-25088",
       "api": 1,
       "file": "SLPS-25088.lua",
-      "size": 16459,
-      "sha256": "777a06cf31d7d3de60aeb80742fd768c92317958c4077d1087becf807cb51fcc",
+      "size": 16824,
+      "sha256": "b6502826f5cafe47c72ffe2c872d0f5597d830c2b3e185d0ef9d3eb2d3dd8588",
       "data": [
         {
           "file": "SLPS-25088.charset",

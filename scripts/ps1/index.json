@@ -216,8 +216,8 @@
       "version": "SLPS-00700 (boot program 61B5B75A)",
       "api": 1,
       "file": "SLPS-00700.lua",
-      "size": 10619,
-      "sha256": "f4e861727d2c8d0d13a06bac9d3ca29214621abca78ef467d11311add4bb8477",
+      "size": 10792,
+      "sha256": "e42075baf4f5db9560476f65301a050e853966121f41bc3fc4c8cfc7012ad38c",
       "data": [
         {
           "file": "SLPS-00700.charset",
@@ -238,8 +238,8 @@
       "version": "SLPS-00701 (boot program 61B5B75A)",
       "api": 1,
       "file": "SLPS-00701.lua",
-      "size": 10619,
-      "sha256": "6508c50df29c8b09eb557ccb8ec45b52851fbe62fdfe9beb75cdd7325ece1f76",
+      "size": 10792,
+      "sha256": "6fa5fb03b5c16c206ba188b381222c17a3d3a614b4977f6e09e8d04a9394635f",
       "data": [
         {
           "file": "SLPS-00701.charset",
@@ -260,8 +260,8 @@
       "version": "SLPS-00702 (boot program 61B5B75A)",
       "api": 1,
       "file": "SLPS-00702.lua",
-      "size": 10619,
-      "sha256": "940cf9467fd6c011cd37b5cd3e3617e49fe729c526daff0964913156fd26b6a4",
+      "size": 10792,
+      "sha256": "fe4f75abe163e86de927487950319b55741a2be5dbc1866315ac1296bd39a916",
       "data": [
         {
           "file": "SLPS-00702.charset",

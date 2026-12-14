@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "system": "bgi",
+  "scripts": [
+    {
+      "id": "SUBARASHIKIHIBI10TH",
+      "title": "素晴らしき日々～不連続存在～",
+      "reads": "Dialogue, speakers and narration",
+      "version": "BGI.exe 1.659.2 (10th Anniversary, Japan)",
+      "api": 1,
+      "file": "SUBARASHIKIHIBI10TH.lua",
+      "size": 6198,
+      "sha256": "0889645be3a80a08275c2c08491bf43a0e0565bb8ee6e232648b10788cbecedd",
+      "names": {
+        "file": "names-subahibi.zip",
+        "size": 8050,
+        "sha256": "68119dcb24cbb2e1f15adf9a07e7ab74c174f73ecc748367c61bae31dde83679"
+      }
+    }
+  ]
+}

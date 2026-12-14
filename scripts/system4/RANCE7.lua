@@ -1,0 +1,12 @@
+-- reader: no hooks
+-- reader: console system4
+-- reader: title 戦国ランス
+-- reader: reads Dialogue, speakers and narration
+-- reader: version 戦国ランス.ain (Japan)
+-- reader: uses system4-sact2
+--
+-- Sengoku Rance (AliceSoft, 2006), the Japanese release, played in xsystem4's core. Its files are
+-- named in Japanese, so the core takes its ID from System40.ini's registry name (AS35Rance7).
+-- Read by the script of its engine era, engine-system4-sact2.lua. This file gives the game its
+-- title and is where anything of Sengoku Rance's own would go: it runs after the engine script,
+-- in the same Lua state.

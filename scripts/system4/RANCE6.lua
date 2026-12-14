@@ -1,0 +1,11 @@
+-- reader: no hooks
+-- reader: console system4
+-- reader: title Rance VI -ゼス崩壊-
+-- reader: reads Dialogue, speakers and narration
+-- reader: version Rance6.ain (Japan)
+-- reader: uses system4-sact2
+--
+-- Rance VI -ゼス崩壊- (AliceSoft, 2004), the Japanese release, played in xsystem4's core.
+-- Read by the script of its engine era, engine-system4-sact2.lua, which was written with this
+-- game. This file gives the game its title and is where anything of Rance VI's own would go:
+-- it runs after the engine script, in the same Lua state.

@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "system": "system4",
+  "scripts": [
+    {
+      "id": "RANCE01",
+      "title": "ランス01",
+      "reads": "Dialogue, speakers and narration",
+      "version": "Rance01.ain (Japan)",
+      "api": 1,
+      "file": "RANCE01.lua",
+      "size": 4929,
+      "sha256": "a53a1a1406a3f52ff68dd53e00fb07d0364e9644a1fc450d75e43a32201790c4",
+      "names": {
+        "file": "names-rance-01.zip",
+        "size": 6339,
+        "sha256": "e3f73fd92bf8cf050fc5da05831c8757901aecaafa093607bb1a0efb0171a498"
+      }
+    },
+    {
+      "id": "RANCE02",
+      "title": "ランス02",
+      "reads": "Dialogue, speakers and narration",
+      "version": "ランス０２.ain 1.01 (Japan, Rance 35th Anniversary Box)",
+      "api": 1,
+      "file": "RANCE02.lua",
+      "size": 4589,
+      "sha256": "bd01515c695b05a33f48dca2881c9ad25d128edd561633d5b5fa60b30236638d",
+      "names": {
+        "file": "names-rance-02.zip",
+        "size": 5345,
+        "sha256": "ac215d882597402804f516d9381a21f5cf95d173d0d97e65f1555db4686ba0ba"
+      }
+    },
+    {
+      "id": "RANCE6",
+      "title": "Rance VI -ゼス崩壊-",
+      "reads": "Dialogue, speakers and narration",
+      "version": "Rance6.ain (Japan)",
+      "api": 1,
+      "file": "RANCE6.lua",
+      "size": 552,
+      "sha256": "241d6b5dea2f98bfd0d3c90bacd2753e5d256531097dbfdc1a58cd3ee9a3d849",
+      "names": {
+        "file": "names-rance-vi.zip",
+        "size": 12807,
+        "sha256": "4785e45da0f2e42d2af6ddb5166d7b3ba91d528f0fdf57b0544f43363015566c"
+      }
+    },
+    {
+      "id": "RANCE7",
+      "title": "戦国ランス",
+      "reads": "Dialogue, speakers and narration",
+      "version": "戦国ランス.ain (Japan)",
+      "api": 1,
+      "file": "RANCE7.lua",
+      "size": 623,
+      "sha256": "a6b3639015fb029f9c9ec68c9114a07931d05e9201957914f06870378d1f23ba",
+      "names": {
+        "file": "names-sengoku-rance.zip",
+        "size": 16511,
+        "sha256": "e7d2c2350530206e1c793f8f0c553d059e3a719782da0d4e359e6ca503098670"
+      }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "system4-sact2",
+      "reads": "Dialogue, speakers and narration",
+      "api": 1,
+      "file": "engine-system4-sact2.lua",
+      "size": 8063,
+      "sha256": "7ad7847437a76badd79b44e36c748c4d9ddad9afe5a0629b97e3be967b67f0ec",
+      "modules": [
+        "SACT2",
+        "MsgLogManager"
+      ]
+    }
+  ]
+}

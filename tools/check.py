@@ -30,8 +30,11 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONSOLES = {"ps1", "ps2", "psp", "dreamcast", "3ds", "nds", "vita", "switch"}
+CONSOLES = {"ps1", "ps2", "psp", "dreamcast", "3ds", "nds", "vita", "switch", "system4", "bgi"}
 NAME = re.compile(r"^((?=[A-Z-]*[0-9])[A-Z0-9][A-Z0-9-]{3,15}|[A-Z]{4})\.lua$")
+# A PC engine game's name (system4, bgi): capitals, digits and underscores, four to 32.
+ENGINE_GAME = re.compile(r"^([A-Z0-9][A-Z0-9_]{3,31})\.lua$")
+ENGINE_CONSOLES = {"system4", "bgi"}
 HEADER = re.compile(r"^--\s*reader:\s*(\S+)\s+(.*?)\s*$")
 DATA = re.compile(r"""reader\.data\(\s*["']([A-Za-z0-9_.-]+)["']\s*\)""")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -195,7 +198,7 @@ def main():
             wanted = set()
             for path in sorted(game.glob("*.lua")):
                 where = f"{here}/{path.name}"
-                if not NAME.match(path.name):
+                if not (ENGINE_GAME if console.name in ENGINE_CONSOLES else NAME).match(path.name):
                     problems.append(f"{where}: name it after the game's ID, e.g. ULJM05887.lua")
                     continue
                 game_id = path.name[:-4]
@@ -214,7 +217,8 @@ def main():
                 for key in ("title", "reads", "version"):
                     if not said.get(key):
                         problems.append(f"{where}: no `-- reader: {key} ...` line among its first comments")
-                if not LAYOUT.search(source) and not NO_LAYOUT.search(source):
+                # A script that uses an engine script is placed by that script's layout.
+                if not LAYOUT.search(source) and not NO_LAYOUT.search(source) and not said.get("uses"):
                     warnings.append((where, "never says where its text is on screen (reader.layout), so the "
                                      "words cannot be pointed at on the game's picture; give a layout, or "
                                      "say why there is none in a `-- reader: no layout <why>` line"))

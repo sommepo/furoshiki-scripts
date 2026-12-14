@@ -43,6 +43,9 @@ from pathlib import Path
 
 FORMAT = 1
 NAME = re.compile(r"^((?=[A-Z-]*[0-9])[A-Z0-9][A-Z0-9-]{3,15}|[A-Z]{4})\.lua$")
+# A PC engine game's name (system4, bgi): capitals, digits and underscores, four to 32.
+ENGINE_GAME = re.compile(r"^([A-Z0-9][A-Z0-9_]{3,31})\.lua$")
+ENGINE_CONSOLES = {"system4", "bgi"}
 HEADER = re.compile(r"^--\s*reader:\s*(\S+)\s+(.*?)\s*$")
 DATA = re.compile(r"""reader\.data\(\s*["']([A-Za-z0-9_.-]+)["']\s*\)""")
 NAMES = re.compile(r"^names-[a-z0-9][a-z0-9-]*\.zip$")
@@ -92,7 +95,7 @@ def make(files, system):
     scripts, left_out = [], []
     names = names_scopes(files)
     for name in sorted(files):
-        match = NAME.match(name)
+        match = (ENGINE_GAME if system in ENGINE_CONSOLES else NAME).match(name)
         if not match:
             continue
         game = match.group(1)

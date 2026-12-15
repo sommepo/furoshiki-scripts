@@ -213,6 +213,11 @@ reader.on_frame(function(frame)
     if raw == shown_raw and at == shown_at then return end
 
     local chars = characters(raw)
+    -- A text of commands only (a blank line's %N) has no characters of its own to read.
+    if #chars == 0 then
+        complete_since = nil
+        return
+    end
     -- On the page the message's entries are the table's last ones.
     local page = (mem.u32(PAGE) or 0) & 0x100 ~= 0
     local base = page and count - #chars or 0

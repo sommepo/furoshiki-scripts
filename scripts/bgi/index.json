@@ -3,19 +3,47 @@
   "system": "bgi",
   "scripts": [
     {
+      "id": "SAKURANOUTA",
+      "title": "サクラノ詩－櫻の森の上を舞う－",
+      "reads": "Dialogue, speakers and narration",
+      "version": "BGI.exe 1.614.1 (the disc, without the 1.00 update)",
+      "api": 1,
+      "file": "SAKURANOUTA.lua",
+      "size": 505,
+      "sha256": "3cdde11231b77be3f146bf81ec256e43bf84b57beeaaa34f8bd207fb4d6b6f20",
+      "names": {
+        "file": "names-sakura-no-uta.zip",
+        "size": 9233,
+        "sha256": "725d5299e321c99b39b31c0b12faca54f70ce23b92b7eddd9a45c1ac046fa775"
+      }
+    },
+    {
       "id": "SUBARASHIKIHIBI10TH",
       "title": "素晴らしき日々～不連続存在～",
       "reads": "Dialogue, speakers and narration",
       "version": "BGI.exe 1.659.2 (10th Anniversary, Japan)",
       "api": 1,
       "file": "SUBARASHIKIHIBI10TH.lua",
-      "size": 6198,
-      "sha256": "0889645be3a80a08275c2c08491bf43a0e0565bb8ee6e232648b10788cbecedd",
+      "size": 566,
+      "sha256": "6edc19e1236452e23dbe8a3483c9a1e9406a45e43c1bccb9a210c5c9d1924353",
       "names": {
         "file": "names-subahibi.zip",
         "size": 8050,
         "sha256": "68119dcb24cbb2e1f15adf9a07e7ab74c174f73ecc748367c61bae31dde83679"
       }
+    }
+  ],
+  "engines": [
+    {
+      "engine": "bgi",
+      "reads": "Dialogue, speakers and narration",
+      "api": 1,
+      "file": "engine-bgi.lua",
+      "size": 7804,
+      "sha256": "44722975863c2a363b7558aa836d28e842077602586225f4d1884107de55d89d",
+      "modules": [
+        "BGI"
+      ]
     }
   ]
 }

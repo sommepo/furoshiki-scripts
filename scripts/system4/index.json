@@ -69,8 +69,8 @@
       "reads": "Dialogue, speakers and narration",
       "api": 1,
       "file": "engine-system4-sact2.lua",
-      "size": 8063,
-      "sha256": "7ad7847437a76badd79b44e36c748c4d9ddad9afe5a0629b97e3be967b67f0ec",
+      "size": 9022,
+      "sha256": "2bb352cdf1e3c5bc0cd331384856db14ca37b5b77428d0e140a86ce0dba32124",
       "modules": [
         "SACT2",
         "MsgLogManager"

@@ -116,7 +116,11 @@ end
 -- One cell per code point of `text` (false for a row break), on the window's grid, or for text
 -- drawn elsewhere on the game's own glyph places `at` (1280x720 units) where there is one for
 -- each code point, else on the window's grid begun where that text begins.
-local function cells_of(text, at)
+-- A word with a reading (`ruby`: the builder's spans, { first, length, reading }, counted in code
+-- points from 0) takes the cells its reading needs, half a cell a kana, when that is more than
+-- its own: the game centres the word in them, and the text after it starts after them
+-- (峻厳 with しゅんげん takes three cells).
+local function cells_of(text, at, ruby)
     local k = scale()
     if at and at.glyphs then
         local glyphs, n = {}, 0
@@ -139,26 +143,58 @@ local function cells_of(text, at)
     end
     local x0, y0 = GRID.x, GRID.y
     if at then x0, y0 = at[1], at[2] end
+    -- The words whose reading is wider than they are, by the code point they start at.
+    local wide = {}
+    for _, span in ipairs(ruby or {}) do
+        local first, length, reading = span[1], span[2], span[3]
+        local cells = math.ceil((utf8.len(reading) or 0) / 2)
+        if length > 0 and cells > length then wide[first] = { length = length, cells = cells } end
+    end
     local glyphs = {}
     local row, col = 0, 0
     local indent = 0
     local first = true
+    local word = nil    -- the wide word being placed: { left, cells } and how many characters remain
+    local index = 0     -- the code point's place in `text`, from 0
     for _, c in utf8.codes(text) do
         if c == 10 then
             glyphs[#glyphs + 1] = false
             row, col = row + 1, indent
+            word = nil
         else
             if first and OPENERS[c] then indent = 1 end
             first = false
-            if col >= GRID.columns and not NO_START[c] then
+            local starts = wide[index]
+            if starts then
+                -- The whole word goes to the next row when its cells do not fit on this one.
+                if col > indent and col + starts.cells > GRID.columns then
+                    row, col = row + 1, indent
+                end
+                word = { left = col + (starts.cells - starts.length) / 2, remaining = starts.length,
+                         after = col + starts.cells, at = 0 }
+            elseif not word and col >= GRID.columns and not NO_START[c] then
                 row, col = row + 1, indent
             end
+            local x = col
+            if word then
+                x = word.left + word.at
+                word.at = word.at + 1
+            end
             glyphs[#glyphs + 1] = {
-                (x0 + col * GRID.w) * k, (y0 + row * GRID.pitch) * k,
+                (x0 + x * GRID.w) * k, (y0 + row * GRID.pitch) * k,
                 GRID.w * k, GRID.h * k,
             }
-            col = col + 1
+            if word then
+                word.remaining = word.remaining - 1
+                if word.remaining == 0 then
+                    col = word.after
+                    word = nil
+                end
+            else
+                col = col + 1
+            end
         end
+        index = index + 1
     end
     return glyphs
 end
@@ -284,7 +320,7 @@ local function emit_page(p, in_window, at)
         meta = voice and { voice = voice } or nil,
     }
     if in_window or at then
-        page = { glyphs = cells_of(text, not in_window and at or nil), at = not in_window and at or nil }
+        page = { glyphs = cells_of(text, not in_window and at or nil, ruby), at = not in_window and at or nil }
         place("message", page.glyphs)
     end
 end

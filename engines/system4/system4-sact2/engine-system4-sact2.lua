@@ -107,6 +107,19 @@ local function emit()
     page.emitted = true
 end
 
+-- Whether the rows typed so far begin with the speaker's name, whole or still being typed.
+-- Rance VI types the name as the message's first row; Sengoku Rance draws it on another sprite.
+local function name_first()
+    local first_y, row = page.chars[1].box[2], {}
+    for _, c in ipairs(page.chars) do
+        if c.box[2] ~= first_y then break end
+        row[#row + 1] = c.text
+    end
+    local typed = table.concat(row)
+    local plain, marked = page.speaker, "【" .. page.speaker .. "】"
+    return plain:sub(1, #typed) == typed or marked:sub(1, #typed) == typed
+end
+
 local function close_page()
     if page then
         emit()
@@ -117,14 +130,14 @@ end
 
 local function page_whole()
     close_page()
-    local speaker, need = nil, 0
+    local speaker, need, body = nil, 0, 0
     for i, line in ipairs(lines) do
         local name = i == 1 and line:match("^【(.+)】$")
-        if name then speaker = name end
+        if name then speaker = name else body = body + length(line) end
         need = need + length(line)
     end
     if need > 0 then
-        page = { speaker = speaker, need = need, chars = {}, emitted = false }
+        page = { speaker = speaker, need = need, body = body, chars = {}, emitted = false }
     end
     lines = {}
 end
@@ -149,7 +162,13 @@ local function event(kind, part, value, box, text)
         if part == page.sprite then
             page.chars[#page.chars + 1] = { text = text, box = box }
             page.last_frame = reader.frame()
-            if #page.chars >= page.need then emit() end
+            if #page.chars >= page.need then
+                emit()
+            elseif page.speaker and #page.chars >= page.body and not name_first() then
+                -- The name is not typed here, so the speech alone is the whole page. Without
+                -- this the page waited for the settle time and could not be looked up at once.
+                emit()
+            end
         end
     elseif kind == SPRITE_CLEAR and page and part == page.sprite and #page.chars > 0 then
         close_page()

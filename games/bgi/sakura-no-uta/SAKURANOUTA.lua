@@ -1,0 +1,10 @@
+-- reader: no hooks
+-- reader: console bgi
+-- reader: title サクラノ詩－櫻の森の上を舞う－
+-- reader: reads Dialogue, speakers and narration
+-- reader: version BGI.exe 1.614.1 (the disc, without the 1.00 update)
+-- reader: uses bgi
+--
+-- Sakura no Uta -Sakura no Mori no Ue o Mau- (Makura, 2015), played in the OpenBGI core. Read by
+-- the engine's script, engine-bgi.lua, with nothing of its own. Saving needs the core's patch
+-- bgi-gfree-null.patch (openbgi/AGENTS.md, "Sakura no Uta").

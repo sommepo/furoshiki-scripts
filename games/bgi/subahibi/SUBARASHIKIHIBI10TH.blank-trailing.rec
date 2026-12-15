@@ -1,6 +1,7 @@
 furoshiki-recording 1
 game SUBARASHIKIHIBI10TH
-script SUBARASHIKIHIBI10TH.lua
+script engine-bgi.lua
+game-script SUBARASHIKIHIBI10TH.lua
 cpu 1 0 ffffffff
 load 1
 f 1

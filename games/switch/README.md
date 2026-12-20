@@ -17,6 +17,6 @@
 | [steins-gate](steins-gate/) | STEINS;GATE ELITE | [0100F160092D2000](steins-gate/0100F160092D2000.lua) | Dialogue, narration, speakers, furigana, and phone emails |
 | [super-mario-rpg](super-mario-rpg/) | スーパーマリオRPG (Super Mario RPG) | [0100BC0018138000](super-mario-rpg/0100BC0018138000.lua) | Field and battle dialogue, speakers, furigana, choices, and cutscene subtitles |
 | [the-house-in-fata-morgana](the-house-in-fata-morgana/) | ファタモルガーナの館 -DREAMS OF THE REVENANTS EDITION- (The House in Fata Morgana) | [0100BE40138B8000](the-house-in-fata-morgana/0100BE40138B8000.lua) | Dialogue, narration, furigana, and choices |
-| [the-hundred-line](the-hundred-line/) | HUNDRED LINE -最終防衛学園- (The Hundred Line -Last Defense Academy-) | [0100D9D021782000](the-hundred-line/0100D9D021782000.lua) | Dialogue, narration, and speakers |
+| [the-hundred-line](the-hundred-line/) | HUNDRED LINE -最終防衛学園- (The Hundred Line -Last Defense Academy-) | [0100D9D021782000](the-hundred-line/0100D9D021782000.lua) | Dialogue, narration, speakers, and subtitles |
 | [tokyo-xanadu](tokyo-xanadu/) | 東京ザナドゥ eX+ for Nintendo Switch (Tokyo Xanadu eX+) | [010080C01AA22000](tokyo-xanadu/010080C01AA22000.lua) | Dialogue, speakers, furigana, and party chatter (active voice) |
 | [xenoblade-chronicles-2](xenoblade-chronicles-2/) | ゼノブレイド2 (Xenoblade Chronicles 2) | [0100F3400332C000](xenoblade-chronicles-2/0100F3400332C000.lua) | Cutscene subtitles, field dialogue, speakers, furigana, and choices |

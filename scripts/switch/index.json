@@ -185,12 +185,12 @@
     {
       "id": "0100D9D021782000",
       "title": "HUNDRED LINE -最終防衛学園- (The Hundred Line -Last Defense Academy-)",
-      "reads": "Dialogue, narration, and speakers",
+      "reads": "Dialogue, narration, speakers, and subtitles",
       "version": "Version 1.0.0 (the base game)",
       "api": 1,
       "file": "0100D9D021782000.lua",
-      "size": 12157,
-      "sha256": "1f544d513b018f2e21227c66327bf10500d2a00dd2cbc421c81c1dd7d3b95613",
+      "size": 16801,
+      "sha256": "d07948cd69a73c5c687cdc82dc36e80123dec5551cd200022fadc37b7e86eb49",
       "names": {
         "file": "names-the-hundred-line.zip",
         "size": 5690,

@@ -1,6 +1,6 @@
 # PlayStation 2
 
-21 games. Made by tools/build-lists.py from the scripts' header lines.
+22 games. Made by tools/build-lists.py from the scripts' header lines.
 
 | Folder | Title | ID | What is read |
 | --- | --- | --- | --- |
@@ -24,4 +24,5 @@
 | [shadow-hearts](shadow-hearts/) | シャドウハーツ | [SLPS-25041](shadow-hearts/SLPS-25041.lua) | Dialogue, narration, and speakers |
 | [shin-megami-tensei-nocturne](shin-megami-tensei-nocturne/) | 真・女神転生III NOCTURNE マニアクス | [SLPM-65462](shin-megami-tensei-nocturne/SLPM-65462.lua) | Dialogue and narration |
 | [silent-hill-2](silent-hill-2/) | サイレントヒル2 | [SLPM-65051](silent-hill-2/SLPM-65051.lua) | Dialogue and inspection text |
+| [super-robot-taisen-og](super-robot-taisen-og/) | スーパーロボット大戦OG ORIGINAL GENERATIONS (Super Robot Taisen: Original Generations) | [SLPS-25733](super-robot-taisen-og/SLPS-25733.lua) | Dialogue, narration, speakers, battle lines, mission objectives and the glossary |
 | [utawarerumono](utawarerumono/) | うたわれるもの 散りゆく者への子守唄 | [SLPS-25679](utawarerumono/SLPS-25679.lua) | Dialogue, narration, and speakers |

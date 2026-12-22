@@ -18,6 +18,43 @@
       }
     },
     {
+      "id": "PCSG00146",
+      "title": "STEINS;GATE 比翼恋理のだーりん (Steins;Gate: My Darling's Embrace)",
+      "reads": "Dialogue, narration, speakers, furigana, the phone's mails and the replies they offer",
+      "version": "PCSG00146, 1.00",
+      "api": 1,
+      "file": "PCSG00146.lua",
+      "size": 16040,
+      "sha256": "2362e89567ab8d4749a531c6f8e93615171e277565d00f0be4aa71957c5c3c84",
+      "data": [
+        {
+          "file": "PCSG00146.charset",
+          "size": 10159,
+          "sha256": "a284566e7473921538ba13a4d6f4a356f3f3d62ab4b63bf78eec860d42bf6316"
+        }
+      ],
+      "names": {
+        "file": "names-steins-gate-hiyoku-renri.zip",
+        "size": 6178,
+        "sha256": "46bf4cdb07dd82d72efb04cb2b4d94857d9c4e1f20d99b01620d18fbeb6e7bdf"
+      }
+    },
+    {
+      "id": "PCSG00202",
+      "title": "ダンガンロンパ１・２ Reload (Danganronpa 1-2 Reload)",
+      "reads": "Dialogue, narration, investigation talk, class trial talk, speakers, and choices in both games",
+      "version": "PCSG00202, 1.00",
+      "api": 2,
+      "file": "PCSG00202.lua",
+      "size": 14663,
+      "sha256": "57701e1340590b38c51b910288186a4b5b08d2e1a14f369a581c2d2a416378a0",
+      "names": {
+        "file": "names-danganronpa-1-2-reload.zip",
+        "size": 17168,
+        "sha256": "43556187f6d6c358a38fa3aced580a4148ce10809ed45e256151799d38b9a8f9"
+      }
+    },
+    {
       "id": "PCSG00249",
       "title": "WHITE ALBUM 2 幸せの向こう側 (White Album 2)",
       "reads": "Dialogue (ADV and NVL), speakers, furigana, and choices",
@@ -30,6 +67,28 @@
         "file": "names-white-album-2.zip",
         "size": 8702,
         "sha256": "f61b955cc4b4d3811ec6ff4302851d7362f91d42b1e4e2d4b1ee27d35a2536f2"
+      }
+    },
+    {
+      "id": "PCSG00250",
+      "title": "STEINS;GATE 線形拘束のフェノグラム (Steins;Gate: Linear Bounded Phenogram)",
+      "reads": "Dialogue, narration, speakers, furigana, phone calls, mails and the replies they offer",
+      "version": "PCSG00250, 1.00",
+      "api": 1,
+      "file": "PCSG00250.lua",
+      "size": 18083,
+      "sha256": "c3873810491863cde3c97eb509f6cb777c5b52d296881647c95b115f0d2c23ac",
+      "data": [
+        {
+          "file": "PCSG00250.charset",
+          "size": 10454,
+          "sha256": "3e90d8343a11718136b6ddcb0cadbfdef5b9cd94ff261be08794f5751182e8d3"
+        }
+      ],
+      "names": {
+        "file": "names-steins-gate-phenogram.zip",
+        "size": 8085,
+        "sha256": "baae55db3dad134fd61afdb01b3d9f4ebf45998a5cbabdc818c1cbfa6596bdd6"
       }
     },
     {
@@ -48,6 +107,36 @@
       }
     },
     {
+      "id": "PCSG00414",
+      "title": "Rewrite",
+      "reads": "Dialogue, narration, speakers, choices, and the Memory pages",
+      "version": "PCSG00414, 1.00",
+      "api": 1,
+      "file": "PCSG00414.lua",
+      "size": 12435,
+      "sha256": "320334b94759a604d019471ed954d6ca098946a629f3390410c12b51df21a84b",
+      "names": {
+        "file": "names-rewrite.zip",
+        "size": 9020,
+        "sha256": "effca9ce9f20c333c9ab9013c0fdcb0b7a47e2b6770219e0b009493290de227f"
+      }
+    },
+    {
+      "id": "PCSG00434",
+      "title": "CHAOS;HEAD NOAH",
+      "reads": "Dialogue, narration, furigana and the chat room",
+      "version": "PCSG00434, 1.00",
+      "api": 1,
+      "file": "PCSG00434.lua",
+      "size": 22500,
+      "sha256": "8b309c2ebbc1649eef0a8a32b9185e5ebf1b45406fb1039ee5a5cdc1953c9a3b",
+      "names": {
+        "file": "names-chaos-head-noah.zip",
+        "size": 7265,
+        "sha256": "53fba2924a67c917ebb325526b3b26847d913c3b89980c524b0d36ba0ff1ab39"
+      }
+    },
+    {
       "id": "PCSG00488",
       "title": "英雄伝説 空の軌跡 FC Evolution (The Legend of Heroes: Trails in the Sky, Vita)",
       "reads": "Story and field dialogue, speakers, and furigana",
@@ -60,6 +149,65 @@
         "file": "names-sora-no-kiseki-fc.zip",
         "size": 14377,
         "sha256": "92fc1ac3147aee80bafb21a17e8bb2261030a6d903d1f7fd9bb2619bab9ac65f"
+      }
+    },
+    {
+      "id": "PCSG00555",
+      "title": "CHAOS;CHILD",
+      "reads": "Dialogue, narration, speakers, furigana, full pages and TIPS, and the notes on the map when the character table has their words",
+      "version": "PCSG00555, 1.00",
+      "api": 1,
+      "file": "PCSG00555.lua",
+      "size": 23878,
+      "sha256": "08cb0f199c2af92ff01efddc46e2446b066fcfa0f9d0f352713ab272794d8775",
+      "data": [
+        {
+          "file": "PCSG00555.charset",
+          "size": 28647,
+          "sha256": "5be95621523bc33762eb8b1714a0b0dcbb40b596f4345b905118ab9fca63d142"
+        }
+      ],
+      "names": {
+        "file": "names-chaos-child.zip",
+        "size": 8475,
+        "sha256": "17cd956213f75d37a32c0425c8b575234907a982738ffe5bc461d2baf1bb9649"
+      }
+    },
+    {
+      "id": "PCSG00673",
+      "title": "STEINS;GATE 0",
+      "reads": "Dialogue, narration, speakers, furigana, full pages, RINE messages and the replies they offer, TIPS",
+      "version": "PCSG00673, 1.00",
+      "api": 1,
+      "file": "PCSG00673.lua",
+      "size": 24894,
+      "sha256": "1cd5607f7f2e4f41ed2c8274a7643b1924dbc8e2d18a2201236a231588c4725c",
+      "data": [
+        {
+          "file": "PCSG00673.charset",
+          "size": 28645,
+          "sha256": "af7495abc9f4c91b2b2f11feb7a46d5e19fbd036f633d6dfad2fbc405c97f842"
+        }
+      ],
+      "names": {
+        "file": "names-steins-gate-0.zip",
+        "size": 10800,
+        "sha256": "a52c691964f011af0f60e5ff92821ec8831f739b94c74b05e4267f5c10911d65"
+      }
+    },
+    {
+      "id": "PCSG01015",
+      "title": "時計仕掛けのレイライン -陽炎に彷徨う魔女- (Tokeijikake no Ley Line: Kagerou ni Samayou Majo)",
+      "reads": "Dialogue, narration, speakers, furigana, and choices",
+      "version": "PCSG01015, 1.00",
+      "api": 1,
+      "file": "PCSG01015.lua",
+      "size": 21533,
+      "sha256": "f855bf21509c6a6b93c0d12948e68e2fbdaa074897816b6abf314148b08eb6a1",
+      "names": {
+        "file": "names-tokeijikake-no-ley-line.zip",
+        "size": 9765,
+        "sha256": "485cb987c709f8fbc2db3a3046969fe4b5b08b88ece925c8dab3380c09810fdc"
       }
     }
   ]

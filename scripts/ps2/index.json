@@ -374,6 +374,21 @@
       }
     },
     {
+      "id": "SLPS-25733",
+      "title": "スーパーロボット大戦OG ORIGINAL GENERATIONS (Super Robot Taisen: Original Generations)",
+      "reads": "Dialogue, narration, speakers, battle lines, mission objectives and the glossary",
+      "version": "SLPS-25733, disc version 1.04",
+      "api": 1,
+      "file": "SLPS-25733.lua",
+      "size": 17834,
+      "sha256": "bd282d3b8e8025a0757d1903f47d219721165354bf9fdb012800a5741927d6cf",
+      "names": {
+        "file": "names-super-robot-taisen-og.zip",
+        "size": 30662,
+        "sha256": "f0d37a7255761e2337f83e5be4e351a80b9b90204503bd82646593f5629a97a1"
+      }
+    },
+    {
       "id": "SLPS-25918",
       "title": "アマガミ",
       "reads": "Dialogue, furigana, and choices",

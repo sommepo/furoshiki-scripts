@@ -1,0 +1,145 @@
+furoshiki-recording 1
+game SLPS-25733
+script SLPS-25733.lua
+cpu 4 0 1ffffff
+module 0 2000000 81BF0DFE main
+load 0
+f 1
+r 72f6c4 4 +4
+r 72f6d4 4 +4
+r 72f6e4 4 +4
+r 72f6f4 4 +4
+r 72f704 4 +4
+r 72f714 4 +4
+r 72f724 4 +4
+r 72f734 4 +4
+r 72f744 4 +4
+r 72f754 4 +4
+r 72f764 4 +4
+r 72f774 4 +4
+r 72f784 4 +4
+r 72f794 4 +4
+r 72f7a4 4 +4
+r 72f7b4 4 +4
+r 72f7c4 4 +4
+r 72f7d4 4 +4
+r 72f7e4 4 +4
+r 72f7f4 4 +4
+r 72f804 4 +4
+r 72f814 4 +4
+r 72f824 4 +4
+r 72f834 4 +4
+r 72f844 4 +4
+r 72f854 4 +4
+r 72f864 4 +4
+r 72f874 4 +4
+r 72f884 4 +4
+r 72f894 4 +4
+r 72f8a4 4 +4
+r 72f8b4 4 +4
+r 604750 4 +4
+r 6070e4 4 +4
+r 7321e8 4 +4
+f 2
+r 72f6c4 4 8029e300
+r e32980 4 a0a95700
+r e329bc 4 01000000
+r e329c4 4 01000000
+r e33ed0 4 +4
+r 735c28 4 01000000
+r e34fa0 128 90e690b6817596be93fa82cc899391ab82cd81418977914f82cc+102
+r e35020 128 81403c8e9e8c7691e43e82c98f5782dc82e982b182c68142+104
+r e350a0 128 814082a895d9939682f0965982ea82e982c882e68176+106
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"先生","text":"「明日の遠足は、駅前の時計台に集まること。\nお弁当を忘れるなよ」","id":"talk:e5e82c2a4f90b23d","window":"talk"}
+l b0ad36dc42be4a78 32 talk
+f 6
+f 7
+r e329bc 4 +4
+c talk
+f 8
+f 9
+f 10
+r e329bc 4 01000000
+f 11
+f 12
+f 13
+l b0ad36dc42be4a78 32 talk
+f 14
+f 15
+r 72f6c4 4 8029e300
+r e32980 4 a0a95700
+r e329bc 4 01000000
+r e329c4 4 01000000
+r e33ed0 4 +4
+r 735c28 4 02000000
+r e34fa0 128 8148814881488169816381638da182cc82cd8141817596b28176+102
+r e35020 128 814082be82c182bd82cc82a98148816a+112
+r e350a0 128 +128
+c talk
+f 16
+f 17
+f 18
+t {"channel":"dialogue","speaker":"？？？","text":"（……今のは、「夢」だったのか？）","id":"talk:0453bbfdf858b498","window":"talk"}
+l 07690e9f845d336a 17 talk
+f 19
+f 20
+r 72f6c4 4 8029e300
+r e32980 4 a0a95700
+r e329bc 4 01000000
+r e329c4 4 +4
+r e33ed0 4 +4
+r 735c28 4 03000000
+r e34fa0 128 81408977914f82c982cd81758e9e8c7691e4817682c682a282a4+102
+r e35020 128 81408cc382a2938382aa82a082e98142+112
+r e350a0 128 +128
+c talk
+f 21
+f 22
+f 23
+t {"channel":"dialogue","speaker":"","text":"駅前には「時計台」という古い塔がある。","id":"talk:e29925220f66ae1f","window":"talk"}
+l 1121c3be6779acd4 19 talk
+f 24
+f 25
+r 72f6c4 4 8029e300
+r e32980 4 a0a95700
+r e329bc 4 01000000
+r e329c4 4 +4
+r e33ed0 4 +4
+r 735c28 4 04000000
+r e34fa0 128 90e690b6817582cd82a28176+116
+r e35020 128 +128
+r e350a0 128 +128
+c talk
+f 26
+f 27
+f 28
+t {"channel":"dialogue","speaker":"先生","text":"「はい」","id":"talk:e5354d73097defb7","window":"talk"}
+l f3673ee3d1b751e1 4 talk
+f 29
+f 30
+r 72f6c4 4 8029e300
+r e32980 4 a0a95700
+r e329bc 4 01000000
+r e329c4 4 +4
+r e33ed0 4 +4
+r 735c28 4 05000000
+r e34fa0 128 90e690b6817582cd82a28176+116
+r e35020 128 +128
+r e350a0 128 +128
+c talk
+f 31
+f 32
+f 33
+t {"channel":"dialogue","speaker":"先生","text":"「はい」","id":"talk:3ea825e530cb197e","window":"talk"}
+l f3673ee3d1b751e1 4 talk
+f 34
+f 35
+r 72f6c4 4 +4
+c talk
+f 36
+f 37
+f 38
+end 38

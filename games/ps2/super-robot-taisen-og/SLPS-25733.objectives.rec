@@ -1,0 +1,87 @@
+furoshiki-recording 1
+game SLPS-25733
+script SLPS-25733.lua
+cpu 4 0 1ffffff
+module 0 2000000 81BF0DFE main
+load 0
+f 1
+r 72f6c4 4 +4
+r 72f6d4 4 +4
+r 72f6e4 4 +4
+r 72f6f4 4 +4
+r 72f704 4 +4
+r 72f714 4 +4
+r 72f724 4 +4
+r 72f734 4 +4
+r 72f744 4 +4
+r 72f754 4 +4
+r 72f764 4 +4
+r 72f774 4 +4
+r 72f784 4 +4
+r 72f794 4 +4
+r 72f7a4 4 +4
+r 72f7b4 4 +4
+r 72f7c4 4 +4
+r 72f7d4 4 +4
+r 72f7e4 4 +4
+r 72f7f4 4 +4
+r 72f804 4 +4
+r 72f814 4 +4
+r 72f824 4 +4
+r 72f834 4 +4
+r 72f844 4 +4
+r 72f854 4 +4
+r 72f864 4 +4
+r 72f874 4 +4
+r 72f884 4 +4
+r 72f894 4 +4
+r 72f8a4 4 +4
+r 72f8b4 4 +4
+r 604750 4 +4
+r 6070e4 4 +4
+r 7321e8 4 +4
+f 2
+r 72f6d4 4 80afe300
+r e3af80 4 f0c25700
+r e3afbc 4 01000000
+r e3b3e0 128 8250814481408f6891e882cc92f18f6f8142+110
+r e3b460 128 825181448140917c8f9c82cc8aae97b98142+110
+r e3b4e0 128 +128
+r e3b560 128 82508144814090e690b682cc939e92858142+110
+r e3b5e0 128 +128
+r e3b660 128 +128
+r e3b6e0 128 814596b382b58142+120
+r e3b760 128 +128
+r e3b7e0 128 +128
+r e3b8ea 64 95fa89db8ce382cc82bb82a482b6+50
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"","text":"放課後のそうじ\n勝利条件\n１．　宿題の提出。\n２．　掃除の完了。\n敗北条件\n１．　先生の到着。\n熟練度獲得条件\n・無し。","id":"objectives:20d9e54ec3b3a3f2","window":"objectives"}
+l fb58c81b15ac8b8d 60 objectives
+f 6
+f 7
+r 72f6d4 4 +4
+c objectives
+f 8
+f 9
+f 10
+r 72f6d4 4 80afe300
+f 11
+f 12
+f 13
+l fb58c81b15ac8b8d 60 objectives
+f 14
+f 15
+r e3b6e0 128 8145825295aa88c893e082c98f4982ed82e782b982e98142+104
+r e3b760 128 +128
+r e3b7e0 128 +128
+c objectives
+f 16
+f 17
+f 18
+t {"channel":"dialogue","speaker":"","text":"放課後のそうじ\n勝利条件\n１．　宿題の提出。\n２．　掃除の完了。\n敗北条件\n１．　先生の到着。\n熟練度獲得条件\n・３分以内に終わらせる。","id":"objectives:9ae0d71a3833cab1","window":"objectives"}
+l 6768d40a664cd726 68 objectives
+f 19
+f 20
+end 20

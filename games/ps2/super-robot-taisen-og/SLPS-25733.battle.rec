@@ -1,0 +1,101 @@
+furoshiki-recording 1
+game SLPS-25733
+script SLPS-25733.lua
+cpu 4 0 1ffffff
+module 0 2000000 81BF0DFE main
+load 0
+f 1
+r 72f6c4 4 +4
+r 72f6d4 4 +4
+r 72f6e4 4 +4
+r 72f6f4 4 +4
+r 72f704 4 +4
+r 72f714 4 +4
+r 72f724 4 +4
+r 72f734 4 +4
+r 72f744 4 +4
+r 72f754 4 +4
+r 72f764 4 +4
+r 72f774 4 +4
+r 72f784 4 +4
+r 72f794 4 +4
+r 72f7a4 4 +4
+r 72f7b4 4 +4
+r 72f7c4 4 +4
+r 72f7d4 4 +4
+r 72f7e4 4 +4
+r 72f7f4 4 +4
+r 72f804 4 +4
+r 72f814 4 +4
+r 72f824 4 +4
+r 72f834 4 +4
+r 72f844 4 +4
+r 72f854 4 +4
+r 72f864 4 +4
+r 72f874 4 +4
+r 72f884 4 +4
+r 72f894 4 +4
+r 72f8a4 4 +4
+r 72f8b4 4 +4
+r 604750 4 +4
+r 6070e4 4 +4
+r 7321e8 4 +4
+f 2
+r 604750 4 01000000
+r 6070e4 4 01000000
+r 6864dc 4 +4
+r 6864e4 4 +4
+f 3
+f 4
+f 5
+f 6
+r ba0000 64 90e690b6+60
+r 1700000 256 8175984c89ba82cd81632f8140919682e782c882a282b182c68149817676+226
+r 6864dc 4 0000ba00
+r 6864e4 4 00007001
+f 7
+f 8
+f 9
+t {"channel":"dialogue","speaker":"先生","text":"「廊下は…\n走らないこと！」","id":"battle:71e956467f592ea0","window":"battle"}
+l 8ac3c4a54defc34b 14 battle
+f 10
+f 11
+r ba0100 64 90b6936b+60
+r 1700100 256 817582cd814182cd82a28149817676+241
+r 6864dc 4 0001ba00
+r 6864e4 4 00017001
+c battle
+f 12
+f 13
+f 14
+t {"channel":"dialogue","speaker":"生徒","text":"「は、はい！」","id":"battle:5f1313b84d36fcfd","window":"battle"}
+l 068bacf82a0a4d24 7 battle
+f 15
+f 16
+r 604750 4 +4
+c battle
+f 17
+f 18
+f 19
+f 20
+f 21
+r 604750 4 01000000
+r 6864dc 4 +4
+r 6864e4 4 +4
+f 22
+f 23
+f 24
+r 6864dc 4 0001ba00
+r 6864e4 4 00017001
+f 25
+f 26
+f 27
+t {"channel":"dialogue","speaker":"生徒","text":"「は、はい！」","id":"battle:5f5ce83a8e6d0c4f","window":"battle"}
+l 068bacf82a0a4d24 7 battle
+f 28
+f 29
+r 604750 4 +4
+c battle
+f 30
+f 31
+end 31

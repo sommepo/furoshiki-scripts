@@ -1,0 +1,44 @@
+furoshiki-recording 1
+game SLPM-55203
+script SLPM-55203.lua
+cpu 4 0 1ffffff
+module 0 2000000 72ACBFBB main
+load 0
+f 1
+r 4136f0 4 00000000
+r 412800 4 00000000
+r 410fb4 4 01000000
+r 49dcb0 256 247491be985924642453303230a2b5cad6b3a48da193fad3b2b293568b4382bea1a3+222
+r 410ee8 4 00010001
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"太郎","text":"「おはよう、今日もいい天気だ。」","id":"9fd951d062b9e3bd","window":"message"}
+l bcd7eef6a2802271 16 message
+f 6
+r 4136f0 4 01000000
+c message
+f 7
+r 4136f0 4 00000000
+l bcd7eef6a2802271 16 message
+f 8
+r 410fb4 4 00000000
+c message
+f 9
+r 410fb4 4 01000000
+l bcd7eef6a2802271 16 message
+f 10
+r 49dcb0 256 8358834c836283769286c98d73a1+242
+r 410ee8 4 40010001
+f 11
+f 12
+r 49dcb0 256 92a9c98cf582aa918bb6d78db7bc8d9ed1a1+238
+r 410ee8 4 80010001
+f 13
+f 14
+f 15
+f 16
+t {"channel":"dialogue","speaker":"","text":"朝の光が窓から差し込む。","id":"e848244e1d41d2ea","window":"message"}
+l 845fe9e36202b414 12 message
+end 16

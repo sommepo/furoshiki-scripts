@@ -1,0 +1,19 @@
+furoshiki-recording 1
+game SLPM-55203
+script SLPM-55203.lua
+cpu 4 0 1ffffff
+module 0 2000000 72ACBFBB main
+load 0
+f 1
+r 4136f0 4 00000000
+r 412800 4 00000000
+r 410fb4 4 01000000
+r 49dcb0 256 a2b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c78a778d5acd8d73b8a1a3+222
+r 410ee8 4 00020001
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"","text":"「あいうえおかきくけこさしすせそたちつてとなにぬ学校へ行く。」","id":"62741522b05f12cb","window":"message"}
+l c60c92d292970f8d 31 message
+end 5

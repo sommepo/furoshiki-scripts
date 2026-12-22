@@ -1,0 +1,35 @@
+furoshiki-recording 1
+game SLPM-66611
+script SLPM-66611.lua
+cpu 4 0 1ffffff
+module 0 2000000 42E05BAF main
+load 0
+r 22661e 2 0000
+r 58e6f8 4 +4
+f 1
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 82c782b182d68d7382b182a482a98142+584
+r 2ffcfc 4 40006000
+r 2ff484 2 ffff
+t {"channel":"dialogue","speaker":"","text":"どこへ行こうか。","id":"6291520:d11b22e5bc71b59a","window":"message"}
+l cc324119333839b0 8 message
+f 2
+r 2ffa10 4 10000000
+r 2ffa08 2 0300
+r 2ff6e8 100 8e5282d6+96
+r 2ff74c 100 8a4382d6+96
+r 2ff7b0 100 92ac82d6+96
+r 599e7e 2 ffff
+c message
+t {"channel":"choice","speaker":"","text":"山へ\n海へ\n町へ","id":"choice:1f3cfb8cf3ae73f1","window":"choice"}
+l 32b6b11998741ca2 8 choice
+f 3
+r 599e7e 2 0200
+f 4
+r 599e7e 2 0000
+f 5
+r 2ffa10 4 +4
+c choice
+end 5

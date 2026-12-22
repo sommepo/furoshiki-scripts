@@ -1,0 +1,55 @@
+furoshiki-recording 1
+game SLPM-66231
+script SLPM-66231.lua
+cpu 4 0 1ffffff
+module 0 2000000 01F9811F main
+load 0
+f 1
+r 3fe740 4 00+3
+r 1d77a8 4 01+3
+r 3c5884 4 05+3
+r 1d7704 4 01+3
+r 3c5880 4 02+3
+r 3c5888 4 01+3
+f 4
+r 3bf6f8 4 0180+2
+r 3bf6fc 4 3f07+2
+r 3bf700 4 0280+2
+r 3bf704 4 0980+2
+r 3bf708 4 5207+2
+r 3bf70c 4 0a80+2
+r 3bf710 4 8701+2
+r 3bf714 4 8201+2
+r 3bf718 4 0b80+2
+r 3bf71c 4 0080+2
+r 3bf720 4 1e02+2
+r 3bf724 4 0380+2
+r 3c0758 4 2802+2
+r 3c075c 4 00+3
+r 3c0768 4 18+3
+r 3c07d0 4 00+3
+r 3c07d4 4 18+3
+r 3c07e0 4 18+3
+r 1d7a30 4 00+3
+t {"channel":"dialogue","speaker":"山","text":"花子","ruby":[[0,1,"はな"]],"id":"f8298f43befc21ff","window":"message"}
+l 45cf0bc51a5fc6db 2 message
+f 5
+r 1d7a30 4 02+3
+r 3ca9f8 4 02+3
+r 1b33950 4 000040+1
+r 400000 1 87
+r 400001 1 3f
+r 400002 1 ff
+r 400003 1 00
+r 1b33954 4 000140+1
+r 400100 1 87
+r 400101 1 a6
+r 400102 1 ff
+r 400103 1 00
+r 1b088c4 4 00+3
+t {"channel":"choice","speaker":"","text":"山\n川","id":"bbd248f30189d476","window":"choice"}
+l e82dd9990682e936 3 choice
+f 6
+r 1d7a30 4 00+3
+c choice
+end 6

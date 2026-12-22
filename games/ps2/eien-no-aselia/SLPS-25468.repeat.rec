@@ -1,0 +1,137 @@
+furoshiki-recording 1
+game SLPS-25468
+script SLPS-25468.lua
+cpu 4 0 1ffffff
+module 0 2000000 14D7297B main
+load 0
+f 1
+r ecf820 4 604e1300
+r ecf824 4 00052b01
+r f137a2 2 0100
+r ecf848 4 48621400
+r ecf84c 4 f0ed8201
+r 182f14c 2 0000
+r 12b0774 4 01000000
+r 12b190c 2 6801
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+r 12b077c 4 +4
+r 12b0780 4 +4
+r 182edfe 2 b004
+r dcb0e4 4 005002c6
+r 182f164 2 0000
+r 182f13e 2 0000
+r 12c1944 4 50292b01
+f 2
+r dcb0e4 4 00502286
+r 182f13e 2 0000
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+f 4
+r dcb0e4 4 005002c6
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+r 182f13e 2 0100
+r 182f006 2 0500
+r 182f008 10 82db82bd82db82bd8142
+r 182f14c 2 0300
+r 12c1944 4 b0292b01
+f 5
+f 6
+t {"channel":"dialogue","speaker":"","text":"ぽたぽた。","id":"faddbb0a13882c02:1060","window":"message"}
+l 2bd1837a9131037b 5 message
+f 7
+f 8
+f 9
+r 182f14c 2 0000
+f 10
+f 11
+f 12
+r dcb0e4 4 00502286
+r 182f13e 2 0000
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+c message
+f 14
+r dcb0e4 4 005002c6
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+r 182f13e 2 0100
+r 182f006 2 0500
+r 182f008 10 82db82bd82db82bd8142
+r 182f14c 2 0300
+r 12c1944 4 102a2b01
+f 15
+f 16
+t {"channel":"dialogue","speaker":"","text":"ぽたぽた。","id":"faddbb0a13882c02:10c0","window":"message"}
+l 2bd1837a9131037b 5 message
+f 17
+f 18
+f 19
+r 182f14c 2 0000
+f 20
+f 21
+f 22
+r dcb0e4 4 00502286
+r 182f13e 2 0000
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+c message
+f 24
+r dcb0e4 4 005002c6
+r 12b0778 4 01000000
+r 12b1834 2 0200
+r 12b090c 2 0a00
+r 182f13e 2 0100
+r 182f006 2 0800
+r 182f008 16 8175894a82e082e882c582b782cb8176
+r 182f14c 2 0300
+r 12c1944 4 702a2b01
+f 25
+f 26
+t {"channel":"dialogue","speaker":"夏小鳥","text":"「雨もりですね」","id":"efceec1f56a8de26:1120","window":"message"}
+l ba1936d864521f67 8 message
+f 27
+f 28
+f 29
+r 182f14c 2 0000
+f 30
+f 31
+f 32
+r dcb0e4 4 00502286
+r 182f13e 2 0000
+r 12b0778 4 +4
+r 12b1834 2 0200
+r 12b090c 2 0000
+c message
+f 34
+r dcb0e4 4 005002c6
+r 12b0778 4 01000000
+r 12b1834 2 0200
+r 12b090c 2 7600
+r 182f13e 2 0100
+r 182f006 2 0800
+r 182f008 16 8175894a82e082e882c582b782cb8176
+r 182f14c 2 0300
+r 12c1944 4 d02a2b01
+f 35
+f 36
+t {"channel":"dialogue","speaker":"依存","text":"「雨もりですね」","id":"efceec1f56a8de26:1180","window":"message"}
+l ba1936d864521f67 8 message
+f 37
+f 38
+f 39
+r 182f14c 2 0000
+f 40
+f 41
+f 42
+f 43
+f 44
+f 45
+end 45

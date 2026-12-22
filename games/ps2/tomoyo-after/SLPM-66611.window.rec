@@ -1,0 +1,36 @@
+furoshiki-recording 1
+game SLPM-66611
+script SLPM-66611.lua
+cpu 4 0 1ffffff
+module 0 2000000 42E05BAF main
+load 0
+r 22661e 2 0000
+r 58e6f8 4 +4
+f 1
+r 2ffa10 4 05050000
+f 2
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 8da192a982cd90b082ea82bd8142+586
+r 2ffcfc 4 80006000
+r 2ff484 2 ffff
+t {"channel":"dialogue","speaker":"","text":"今朝は晴れた。","id":"6291584:1788ccd6bd29d1b9","window":"message"}
+l 64bf8ac3ae7e038b 7 message
+f 3
+f 4
+r 58e6f8 4 01000000
+c message
+f 5
+r 58e6f8 4 +4
+l 64bf8ac3ae7e038b 7 message
+f 6
+r 22eedc 4 +4
+c message
+f 7
+r 22eedc 4 01000000
+r 22661e 2 0100
+f 8
+r 22661e 2 0000
+l 64bf8ac3ae7e038b 7 message
+end 8

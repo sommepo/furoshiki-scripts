@@ -1,0 +1,57 @@
+furoshiki-recording 1
+game SLPM-66165
+script SLPM-66165.lua
+cpu 4 0 1ffffff
+module 0 2000000 D1B6EB1D main
+load 0
+f 1
+r 2b3124 4 00000000
+r 2b3334 4 00000000
+r 2b3238 4 01000000
+r 1ea6860 256 6d817582a882cd82e682a481418da193fa82e082a282a293568b4382be82cb8142817664+220
+r 2b314c 4 0010ed00
+r ed1000 2 2500
+r ed1008 256 6e89d48e716d817582a882cd82e682a481418da193fa82e082a282a293568b4382be82cb81428176+216
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"花子","text":"「おはよう、今日もいい天気だね。」","id":"e7530893e3474dac","window":"message"}
+l a17c1ff4e4ea354d 17 message
+f 6
+r 2b3124 4 01000000
+c message
+f 7
+r 2b3124 4 00000000
+l a17c1ff4e4ea354d 17 message
+f 8
+r 2b3124 4 02000000
+c message
+f 9
+r 2b3124 4 03000000
+f 10
+r 2b3124 4 00000000
+l a17c1ff4e4ea354d 17 message
+f 11
+r 1ea6860 256 6d967b939682be82e68142817664+242
+r 2b314c 4 0011ed00
+r ed1100 2 2500
+r ed1108 256 967b939682be82e681428176+244
+f 12
+f 13
+f 14
+f 15
+t {"channel":"dialogue","speaker":"花子","text":"本当だよ。」","id":"9529abd3ec9eb333","window":"message"}
+l 671370a8a9623744 6 message
+f 16
+r 1ea6860 256 6d959782aa90c382a982c9908182ab94b282af82bd814264+232
+r 2b314c 4 0012ed00
+r ed1200 2 2500
+r ed1208 256 6e6d959782aa90c382a982c9908182ab94b282af82bd8142+232
+f 17
+f 18
+f 19
+f 20
+t {"channel":"dialogue","speaker":"","text":"風が静かに吹き抜けた。","id":"7d5e971f362e5858","window":"message"}
+l 06045964ef444f2e 11 message
+end 20

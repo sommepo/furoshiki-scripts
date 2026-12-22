@@ -1,0 +1,28 @@
+furoshiki-recording 1
+game SLPM-55203
+script SLPM-55203.lua
+cpu 4 0 1ffffff
+module 0 2000000 72ACBFBB main
+load 0
+f 1
+r 4136f0 4 00000000
+r 412800 4 02000000
+r 4129e4 256 894582cc93b982d6906982de24648db682cc93b982d6906982de+230
+r 41281c 4 00000000
+r 4129c4 4 00002a43
+t {"channel":"choice","speaker":"","text":"右の道へ進む\n左の道へ進む","id":"choice:05332f8fec2309a0","window":"choice"}
+l 0e92f916bc596724 13 choice
+f 2
+r 41281c 4 01000000
+f 3
+r 4136f0 4 01000000
+c choice
+f 4
+r 4136f0 4 00000000
+t {"channel":"choice","speaker":"","text":"右の道へ進む\n左の道へ進む","id":"choice:05332f8fec2309a0","window":"choice"}
+l 0e92f916bc596724 13 choice
+f 5
+r 412800 4 00000000
+r 410fb4 4 00000000
+c choice
+end 5

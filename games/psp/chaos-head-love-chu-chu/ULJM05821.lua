@@ -22,11 +22,20 @@ end
 local LISTS = { 0x090b0c8e, 0x090b648e } -- the lists of drawn characters, used in turn from line to line
 local RECORD = 88        -- bytes: the character's code first, its rectangle (left, top, right, bottom) at +64
 local MOST = 240         -- records looked at: a line ends at its %P long before
-local COVERED = 0x08c9bbad -- 0 while the message is on screen; not 0 hidden by the player or under the menu
+-- How far down the message window has slid: 0 to 2 while it is shown (it sways a little), about
+-- 0x11d to 0x120 when the player has hidden it.
+local WINDOW_SLIDE = 0x09a25e58
+local SLID_AWAY = 0x100
+local SCREEN = 0x09a2fb21 -- 1 under the game's menus (main menu, save list, Tips), 2 in the story
+local IN_MENU = 1
 
 -- A line is reported when its list has been the same for this many frames: what a skip runs
 -- through is not read.
 local SHOWN_FRAMES = 4
+
+-- The slide has the hidden value for a frame or two while a line is drawn: the window counts as
+-- hidden after this many frames.
+local HIDDEN_FRAMES = 4
 
 -- The game writes its long dash with two codes that are box-drawing characters elsewhere.
 local DASH = { ["\x84\xa5"] = "―", ["\x84\xa7"] = "―" }
@@ -147,6 +156,7 @@ local current        -- the list whose line is on screen: the one that changed l
 local since          -- the frame its line was first seen as it is
 local reported       -- the line that was reported, as its list's codes
 local shown = false
+local away = 0       -- for how many frames the message has been hidden or under a menu
 local sent           -- the places that were sent last, to send them again only when they change
 
 local function withdraw()
@@ -158,8 +168,9 @@ local function withdraw()
 end
 
 reader.on_frame(function(frame)
-    local covered = mem.u8(COVERED)
-    if not covered then return end
+    local slide, screen = mem.u32(WINDOW_SLIDE), mem.u8(SCREEN)
+    if not slide or not screen then return end
+    if slide >= SLID_AWAY or screen == IN_MENU then away = away + 1 else away = 0 end
     for index, address in ipairs(LISTS) do
         local list = read_list(address)
         local key = list and list.key or ""
@@ -174,10 +185,6 @@ reader.on_frame(function(frame)
         end
     end
     if not current or seen[current] == "" then return end
-    if covered ~= 0 then
-        withdraw()
-        return
-    end
     if frame - since < SHOWN_FRAMES then return end
     local list = read_list(LISTS[current])
     if not list or list.key ~= seen[current] then return end
@@ -187,6 +194,11 @@ reader.on_frame(function(frame)
         reported = list.key
         reader.emit{ text = line, speaker = "", ruby = ruby, window = "message", id = text.hash(list.key) }
         sent = nil
+    end
+    -- Only the places depend on the window being shown: a line is reported either way.
+    if away > 0 then
+        if away >= HIDDEN_FRAMES then withdraw() end
+        return
     end
     -- The characters come up one after another and the game settles a character's place
     -- when it comes up: the places are sent again whenever they have changed.
@@ -207,6 +219,7 @@ end)
 reader.on_state_loaded(function()
     seen = {}
     current, since, reported = nil, nil, nil
+    away = 0
     shown = false
     sent = nil
 end)

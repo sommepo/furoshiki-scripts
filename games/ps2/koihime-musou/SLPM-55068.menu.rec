@@ -1,0 +1,174 @@
+furoshiki-recording 1
+game SLPM-55068
+script SLPM-55068.lua
+cpu 4 0 1ffffff
+module 0 2000000 3074A78D main
+load 0
+f 1
+r 66c5c0 256 81758fad82b58b7882e082a48176+242
+r 66c6c0 32 89d48e71+28
+r 2c6fd0 512 +512
+r 66dd70 4 05000000
+r 66c5a0 4 96000000
+r 66b2f8 4 02000000
+r 268544 4 30d11b00
+r 268548 4 01000000
+r 2687a4 4 01000000
+r 2c55f8 4 0a000000
+r 2c5698 4 ffffffff
+r 66d530 4 +4
+r 66d538 4 +4
+r 2329c0 4 +4
+r 66d540 4 +4
+r 232b00 4 03000000
+r 2329c4 4 +4
+r 66d544 4 +4
+r 232b04 4 03000000
+r 2329c8 4 +4
+r 66d548 4 +4
+r 232b08 4 03000000
+r 2329cc 4 +4
+r 66d54c 4 +4
+r 232b0c 4 03000000
+r 2329d0 4 +4
+r 66d550 4 +4
+r 232b10 4 03000000
+r 2329d4 4 +4
+r 66d554 4 +4
+r 232b14 4 03000000
+r 2329d8 4 +4
+r 66d558 4 +4
+r 232b18 4 03000000
+r 2329dc 4 +4
+r 66d55c 4 +4
+r 232b1c 4 03000000
+r 2329e0 4 +4
+r 66d560 4 +4
+r 232b20 4 03000000
+r 2329e4 4 +4
+r 66d564 4 +4
+r 232b24 4 03000000
+r 2329e8 4 +4
+r 66d568 4 +4
+r 232b28 4 03000000
+r 2329ec 4 +4
+r 66d56c 4 +4
+r 232b2c 4 03000000
+r 2329f0 4 +4
+r 66d570 4 +4
+r 232b30 4 03000000
+r 2329f4 4 +4
+r 66d574 4 +4
+r 232b34 4 03000000
+r 2329f8 4 +4
+r 66d578 4 +4
+r 232b38 4 03000000
+r 2333f8 4 a0a22500
+r 2333fc 4 c0a22500
+r 25a2a0 64 8e5282d68d7382ad+56
+r 25a2c0 64 90ec82c5896a82ae+56
+r 66de68 4 c0a4c500
+r c5a4d4 4 +4
+f 2
+f 3
+r 2c6fd0 512 81758fad+508
+f 4
+f 5
+f 6
+r 2c6fd0 512 81758fad82b58b7882e082a48176+498
+f 7
+f 8
+f 9
+f 10
+t {"channel":"dialogue","speaker":"花子","text":"「少し休もう」","id":"99c0d1f9e2e263e3","window":"message"}
+l da3f82ab5c607cda 7 message
+f 11
+f 12
+r 2c55f8 4 ffffffff
+c message
+f 13
+f 14
+f 15
+f 16
+f 17
+f 18
+r 2c55f8 4 0a000000
+l da3f82ab5c607cda 7 message
+f 19
+f 20
+f 21
+f 22
+f 23
+f 24
+r 2687a4 4 02000000
+c message
+f 25
+f 26
+f 27
+f 28
+f 29
+f 30
+r 2687a4 4 03000000
+f 31
+f 32
+f 33
+f 34
+f 35
+f 36
+r 2687a4 4 01000000
+l da3f82ab5c607cda 7 message
+f 37
+f 38
+f 39
+f 40
+f 41
+f 42
+r 66c5c0 256 81758d7382b182a48176+246
+r 66c6c0 32 91be9859+28
+r 66c5a0 4 c8000000
+r 66b2f8 4 03000000
+c message
+f 43
+f 44
+r 2c6fd0 512 81758d73+508
+f 45
+f 46
+f 47
+r 2c6fd0 512 81758d7382b182a48176+502
+f 48
+f 49
+f 50
+f 51
+t {"channel":"dialogue","speaker":"太郎","text":"「行こう」","id":"48b492b6b5f6d0be","window":"message"}
+l b727574ef3e3231e 5 message
+f 52
+f 53
+r 268544 4 00c11e00
+r 2c55f8 4 ffffffff
+c message
+f 54
+f 55
+f 56
+f 57
+t {"channel":"choice","speaker":"","text":"山へ行く\n川で泳ぐ","id":"choice:baaa12bde6fbf20b","window":"choice"}
+l e6fc6b5321de53c2 9 choice
+f 58
+f 59
+f 60
+f 61
+r 2687a4 4 02000000
+c choice
+f 62
+f 63
+f 64
+f 65
+f 66
+f 67
+r 2687a4 4 01000000
+l e6fc6b5321de53c2 9 choice
+f 68
+f 69
+f 70
+f 71
+f 72
+end 72

@@ -1,0 +1,21 @@
+furoshiki-recording 1
+game SLPM-66165
+script SLPM-66165.lua
+cpu 4 0 1ffffff
+module 0 2000000 D1B6EB1D main
+load 0
+f 1
+r 2b3124 4 00000000
+r 2b3334 4 00000000
+r 2b3238 4 01000000
+r 1ea6860 256 4d8da193fa82cd3c8abf8e9a5f82a982f182b63e82cc95d78bad82f082b782e9814264+221
+r 2b314c 4 0020ed00
+r ed2000 2 2500
+r ed2008 256 6e6d8da193fa82cd3c8abf8e9a5f82a982f182b63e82cc95d78bad82f082b782e98142+221
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"","text":"今日は漢字の勉強をする。","ruby":[[3,2,"かんじ"]],"id":"dbaf5d0e9026a7c8","window":"message"}
+l 6e05f7e9af9ef500 12 message
+end 5

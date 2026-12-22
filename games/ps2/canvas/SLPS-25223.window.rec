@@ -1,0 +1,383 @@
+furoshiki-recording 1
+game SLPS-25223
+script SLPS-25223.lua
+cpu 4 0 1ffffff
+module 0 2000000 476050AA main
+load 0
+f 1
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"太郎","text":"「同じ言葉」","id":"9d59d61a222bb3ea","window":"message"}
+l 60b9147fa278bf0c 6 message
+f 6
+f 7
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 01000000
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 8
+f 9
+f 10
+f 11
+f 12
+f 13
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+l 60b9147fa278bf0c 6 message
+f 14
+f 15
+f 16
+f 17
+f 18
+f 19
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 01000000
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 20
+f 21
+f 22
+f 23
+f 24
+f 25
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+l 60b9147fa278bf0c 6 message
+f 26
+f 27
+f 28
+f 29
+f 30
+f 31
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 01000000
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 32
+f 33
+f 34
+f 35
+f 36
+f 37
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+l 60b9147fa278bf0c 6 message
+f 38
+f 39
+f 40
+f 41
+f 42
+f 43
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 01000000
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 44
+f 45
+f 46
+f 47
+f 48
+f 49
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+l 60b9147fa278bf0c 6 message
+f 50
+f 51
+f 52
+f 53
+f 54
+f 55
+r 1c92c8 4 01000000
+r 1b9480 4 01000000
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 56
+f 57
+f 58
+f 59
+f 60
+f 61
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+l 60b9147fa278bf0c 6 message
+f 62
+f 63
+f 64
+f 65
+f 66
+f 67
+r 1c92c8 4 +4
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 68
+f 69
+f 70
+f 71
+f 72
+f 73
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+l 60b9147fa278bf0c 6 message
+f 74
+f 75
+f 76
+f 77
+f 78
+f 79
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00027001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 80
+f 81
+f 82
+f 83
+t {"channel":"dialogue","speaker":"太郎","text":"「同じ言葉」","id":"8c1ede4e7b95f19a","window":"message"}
+l 60b9147fa278bf0c 6 message
+f 84
+f 85
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 9181919782e882c58fc182a682e98d738142+238
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 40027001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 86
+f 87
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 9181919782e882cc8ce382cc8d738142+240
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 80027001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+f 88
+f 89
+f 90
+f 91
+t {"channel":"dialogue","speaker":"","text":"早送りの後の行。","id":"ce6d2238a9b27666","window":"message"}
+l 036a9a062ad7ee96 8 message
+f 92
+f 93
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 817991be9859817a817593af82b68cbe97748176+236
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00027001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 94
+f 95
+f 96
+f 97
+t {"channel":"dialogue","speaker":"太郎","text":"「同じ言葉」","id":"8c1ede4e7b95f19a","window":"message"}
+l 60b9147fa278bf0c 6 message
+f 98
+end 98

@@ -1,0 +1,63 @@
+furoshiki-recording 1
+game SLPM-66611
+script SLPM-66611.lua
+cpu 4 0 1ffffff
+module 0 2000000 42E05BAF main
+load 0
+r 22661e 2 0000
+r 58e6f8 4 +4
+f 1
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817582a882cd82e682a48176+588
+r 2ffcfc 4 40006000
+r 2ff484 2 0000
+t {"channel":"dialogue","speaker":"朋也","text":"「おはよう」","id":"6291520:e115c73d70444685","window":"message"}
+l 3f1042cee6fc41db 6 message
+f 2
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817582a882cd82e682a48176+588
+r 2ffcfc 4 80006000
+r 2ff484 2 0100
+t {"channel":"dialogue","speaker":"智代","text":"「おはよう」","id":"6291584:e115c73d70444685","window":"message"}
+l 3f1042cee6fc41db 6 message
+f 3
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 894a82aa8d7e82c182c482ab82bd8142+584
+r 2ffcfc 4 c0006000
+r 2ff484 2 ffff
+t {"channel":"dialogue","speaker":"","text":"雨が降ってきた。","id":"6291648:89d591126bc1918f","window":"message"}
+l cc324119333839b0 8 message
+f 4
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817582a082cc82cb8176+590
+r 2ffcfc 4 00016000
+r 2ff484 2 0700
+t {"channel":"dialogue","speaker":"女の子","text":"「あのね」","id":"6291712:35b4b133ff3e039b","window":"message"}
+l 4502a8e463d333ba 5 message
+f 5
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817582dc82bd82cb8176+590
+r 2ffcfc 4 40016000
+r 2ff484 2 0800
+t {"channel":"dialogue","speaker":"とも","text":"「またね」","id":"6291776:d6c41b653662b1d4","window":"message"}
+l 4502a8e463d333ba 5 message
+f 6
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817582a882e282b782dd8176+588
+r 2ffcfc 4 80016000
+r 2ff484 2 0600
+t {"channel":"dialogue","speaker":"智代・朋也","text":"「おやすみ」","id":"6291840:4cbf0fa51bdf00dc","window":"message"}
+l 3f1042cee6fc41db 6 message
+end 6

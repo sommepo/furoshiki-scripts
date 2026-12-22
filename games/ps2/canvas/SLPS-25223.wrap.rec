@@ -1,0 +1,147 @@
+furoshiki-recording 1
+game SLPS-25223
+script SLPS-25223.lua
+cpu 4 0 1ffffff
+module 0 2000000 476050AA main
+load 0
+f 1
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 8e8e8cb182cc8d7382cd82b182b182c590dc82e895d482b782cc82c5814182b182cc8cbe977482cd8a77246e8d5a82c691b182ad8142+202
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 40007001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"","text":"試験の行はここで折り返すので、この言葉は学校と続く。","id":"84a878e30f2b5947","window":"message"}
+l ad1175b9e0dfaad0 26 message
+f 6
+f 7
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 88ea8d7396da82cd93f18f5c93f195b68e9a82dc82c595c082d782c4927582a282c482a082e882dc82b78142246e93f18d7396da82e093f18f5c93f195b68e9a82dc82c595c082d782c4927582a282c482a082e882dc82b78142246e8e4f8d7396da8142+156
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 80007001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 8
+f 9
+f 10
+f 11
+t {"channel":"dialogue","speaker":"","text":"一行目は二十二文字まで並べて置いてあります。二行目も二十二文字まで並べて置いてあります。三行目。","id":"a359e631301a5c79","window":"message"}
+l 478cf4c1a6fee2a4 48 message
+f 12
+f 13
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 02000000
+r 1c8f0c 256 82dc82be918b82c98f6f82c482a282c882a28d738142+234
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 c0007001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 14
+f 15
+f 16
+f 17
+f 18
+f 19
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 82dc82be918b82c98f6f82c482a282c882a28d738142+234
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 c0007001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+f 20
+f 21
+f 22
+f 23
+t {"channel":"dialogue","speaker":"","text":"まだ窓に出ていない行。","id":"2ef27bf6d1634116","window":"message"}
+l 47586bf5b96c615a 11 message
+f 24
+f 25
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 82608261313282c694bc8a708142+242
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 00017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 26
+f 27
+f 28
+f 29
+t {"channel":"dialogue","speaker":"","text":"ＡＢ12と半角。","id":"308ba6ad20c36370","window":"message"}
+l 586ffa94d1e15a58 8 message
+f 30
+f 31
+r 1c92c8 4 01000000
+r 1b9480 4 +4
+r 1b953c 4 +4
+r 1bae3c 4 +4
+r 1ac858 4 +4
+r 24dbe0 4 +4
+r 1c8f08 4 +4
+r 1c8f0c 256 8a4798dd82cd94b282a282c48141955c82c982c882a28e9a98f082cd959a82b982e98142+220
+r 1c8ff4 4 00009001
+r 196e5cc 4 c8000000
+r 196e5dc 4 40017001
+r 1c7c00 4 +4
+r 1c7cc0 4 +4
+r 1c7c24 4 +4
+r 1c7c14 4 +4
+c message
+f 32
+f 33
+f 34
+f 35
+t {"channel":"dialogue","speaker":"","text":"絵は抜いて、表にない字〓は伏せる。","id":"2e8f9207f241929b","window":"message"}
+l b784831bc9018687 17 message
+f 36
+end 36

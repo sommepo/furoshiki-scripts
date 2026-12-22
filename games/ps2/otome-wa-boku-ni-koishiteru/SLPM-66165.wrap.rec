@@ -1,0 +1,21 @@
+furoshiki-recording 1
+game SLPM-66165
+script SLPM-66165.lua
+cpu 4 0 1ffffff
+module 0 2000000 D1B6EB1D main
+load 0
+f 1
+r 2b3124 4 00000000
+r 2b3334 4 00000000
+r 2b3238 4 01000000
+r 1ea6860 256 6d96be93fa82cc92a982cd918182ad8b4e82ab82c48a77646d8d5a82d68d7382ad814264+220
+r 2b314c 4 0030ed00
+r ed3000 2 2500
+r ed3008 256 6e6d96be93fa82cc92a982cd918182ad8b4e82ab82c48a778d5a82d68d7382ad8142+222
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"","text":"明日の朝は早く起きて学校へ行く。","id":"6e00dc726388cc41","window":"message"}
+l 639474ff859379cd 16 message
+end 5

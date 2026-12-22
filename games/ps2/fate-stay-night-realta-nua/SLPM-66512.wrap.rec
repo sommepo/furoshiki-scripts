@@ -1,0 +1,15 @@
+furoshiki-recording 1
+game SLPM-66512
+script SLPM-66512.lua
+cpu 4 0 1ffffff
+module 0 2000000 F6C5993B main
+load 0
+r 12e0f4 4 33000f3c
+f 1
+r 337f40 4 01000000
+r 337f48 4 00004000
+r 400000 256 948f256e8e7194b282af+246
+f 5
+t {"channel":"dialogue","speaker":"","text":"拍子抜け","id":"54462c0468517ad7:0","window":"message"}
+l b7f27e53bc29adee 4 message
+end 5

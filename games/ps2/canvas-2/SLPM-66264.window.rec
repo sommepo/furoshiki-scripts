@@ -1,0 +1,148 @@
+furoshiki-recording 1
+game SLPM-66264
+script SLPM-66264.lua
+cpu 4 0 1ffffff
+module 0 2000000 7341CBBF main
+load 0
+f 1
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+r 29fe34 4 e8653400
+r 3465e0 192 6481648164816481ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 29fe3c 4 08009000
+r 900008 192 01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 3465c0 24 ffffffffffffffffffffffffffffffffffffffffffffffff
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"","text":"‥‥‥‥","id":"e7a0a768cc804f98","window":"message"}
+l 1724166bfd26bcc8 4 message
+f 6
+f 7
+f 8
+f 9
+r 343886 1 20
+r 34388d 1 08
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+c message
+f 10
+f 11
+f 12
+f 13
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+f 14
+l 1724166bfd26bcc8 4 message
+f 15
+f 16
+f 17
+f 18
+f 19
+f 20
+f 21
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 40
+c message
+f 22
+f 23
+f 24
+f 25
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+f 26
+l 1724166bfd26bcc8 4 message
+f 27
+f 28
+f 29
+f 30
+f 31
+f 32
+f 33
+r 343886 1 00
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+c message
+f 34
+f 35
+f 36
+f 37
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+f 38
+l 1724166bfd26bcc8 4 message
+f 39
+f 40
+f 41
+f 42
+f 43
+f 44
+f 45
+r 29fe34 4 e0653400
+r 29fe3c 4 00109000
+c message
+f 46
+f 47
+f 48
+r 29fe34 4 e8653400
+r 3465e0 192 6481648164816481ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 29fe3c 4 08109000
+r 901008 192 01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 3465c0 24 ffffffffffffffffffffffffffffffffffffffffffffffff
+f 49
+f 50
+f 51
+f 52
+t {"channel":"dialogue","speaker":"","text":"‥‥‥‥","id":"a34a9d419c680023","window":"message"}
+l 1724166bfd26bcc8 4 message
+f 53
+f 54
+f 55
+f 56
+r 343886 1 00
+r 34388d 1 00
+r 34390c 1 20
+r 343935 1 00
+r 343937 1 00
+r 29fe34 4 e0653400
+r 29fe3c 4 00209000
+c message
+f 57
+f 58
+r 29fe34 4 ec653400
+r 3465e0 192 a895ea8ccc82ea88b6954281ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 29fe3c 4 0c209000
+r 90200c 192 6dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 3465c0 24 ffffffffffffffffffffffffffffffffffffffffffffffff
+f 59
+f 60
+f 61
+f 62
+t {"channel":"dialogue","speaker":"","text":"物語の一文。","id":"d684c981aa35a509","window":"message"}
+f 63
+f 64
+f 65
+f 66
+f 67
+f 68
+f 69
+end 69

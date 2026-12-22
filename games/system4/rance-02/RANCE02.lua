@@ -7,7 +7,7 @@
 -- Rance 02 -反逆の少女たち- (AliceSoft, 2009), the Japanese release, played in xsystem4's core.
 --
 -- The core has no processor: the engine writes what it shows into a block that the core shows
--- as its memory (xsystem4/src/libretro_frontend.h, struct lr_text_memory, from 0x10000000), and
+-- as its memory (xsystem4-upstream/src/libretro_frontend.h, struct lr_text_memory, from 0x10000000), and
 -- this script reads its event ring once a frame.
 --
 -- The game is older than Rance 01 and draws with StoatSpriteEngine: every character of a page

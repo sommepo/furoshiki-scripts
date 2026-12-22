@@ -1,0 +1,36 @@
+furoshiki-recording 1
+game 0004000000108800
+script 0004000000108800.lua
+cpu 4 0 ffffffff
+module 0 2000000 - main
+load 0
+r 100000 4 070000eb
+r 15dae0 4 f05f2de9
+r 15dce4 4 b000d1e1
+r 152cf8 4 f0412de9
+f 1
+r 3b21ac 4 0108+2
+r 2b45a0 1 +1
+r 2b85c8 4 000050+1
+r 500000 4 000051+1
+r 510000 8 4851+6
+r 500004 4 080051+1
+r 510008 8 1f75+6
+r 500008 4 100051+1
+r 510010 8 0230+6
+r 50000c 4 180051+1
+r 510018 8 2c67+6
+r 3b228c 2 0080
+r 3b2292 2 +2
+r 3b229c 2 +2
+r 3b248c 2 0180
+r 3b2492 2 +2
+r 3b249c 2 0280
+r 3b24a2 2 11+1
+r 3b24ac 2 +2
+r 3b268c 2 0380
+r 3b2692 2 +2
+r 3b269c 2 +2
+t {"channel":"dialogue","speaker":"","text":"先生。\n本","id":"60eb1994b6e2d07e","window":"message"}
+l 8143b51d4557c9be 5 message
+end 1

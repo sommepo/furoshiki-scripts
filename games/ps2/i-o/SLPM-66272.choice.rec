@@ -1,0 +1,147 @@
+furoshiki-recording 1
+game SLPM-66272
+script SLPM-66272.lua
+cpu 4 0 1ffffff
+module 0 2000000 88ADAF64 main
+load 0
+f 1
+r ed0590 2 0000
+r ed0608 256 82c782a482b582e682a48148+244
+r f42550 1 00
+r f063c0 4 06000000
+r f06390 4 22000000
+r f06394 4 58010000
+r f06408 4 01000000
+r f06410 4 fdffffff
+r f06418 1 01
+r f06419 1 15
+r f0643c 4 01000000
+r f06444 4 15000000
+r f0644c 1 01
+r f0644d 1 15
+r f06470 4 01000000
+r f06478 4 2d000000
+r f06480 1 01
+r f06481 1 15
+r f064a4 4 01000000
+r f064ac 4 45000000
+r f064b4 1 01
+r f064b5 1 15
+r f064d8 4 01000000
+r f064e0 4 5d000000
+r f064e8 1 01
+r f064e9 1 15
+r f0650c 4 01000000
+r f06514 4 75000000
+r f0651c 1 01
+r f0651d 1 15
+f 2
+r ed0590 2 0000
+f 3
+r ed0590 2 0000
+f 4
+r ed0590 2 0000
+f 5
+r ed0590 2 0000
+t {"channel":"dialogue","speaker":"","text":"どうしよう？","id":"275f783ee433dbd2","window":"message"}
+l 1274158e0b74ae0e 6 message
+f 6
+r ed0590 2 0000
+f 7
+r ed0590 2 0000
+r ed0608 256 +256
+f 8
+r ed0590 2 0000
+f 9
+r ed0590 2 0000
+f 10
+r ed0590 2 0000
+f 11
+r ed0590 2 0000
+f 12
+r ed0590 2 0000
+r f42550 1 01
+r f42553 1 02
+r f42552 1 ff
+r f427e4 64 894582d68d7382ad+56
+r f42b80 4 04000000
+r f42b88 4 fdffffff
+r f42b8c 4 15000000
+r f42b90 4 2d000000
+r f42b94 4 45000000
+r f42824 64 8db682d68d7382ad+56
+r f42dc0 4 04000000
+r f42dc8 4 fdffffff
+r f42dcc 4 15000000
+r f42dd0 4 2d000000
+r f42dd4 4 45000000
+t {"channel":"choice","speaker":"","text":"右へ行く\n左へ行く","id":"choice:3f6ff1152f5b1bec","window":"choice"}
+l a66a9e177d6af3bc 9 choice
+f 13
+r ed0590 2 0000
+f 14
+r ed0590 2 0000
+f 15
+r ed0590 2 0000
+f 16
+r ed0590 2 0000
+f 17
+r ed0590 2 0000
+f 18
+r ed0590 2 0000
+r f42552 1 01
+l 96668468bb66ea88 9 choice
+f 19
+r ed0590 2 0000
+f 20
+r ed0590 2 0000
+f 21
+r ed0590 2 0000
+f 22
+r ed0590 2 0000
+r f42552 1 00
+l b995134f1147331a 9 choice
+f 23
+r ed0590 2 0000
+f 24
+r ed0590 2 0000
+f 25
+r ed0590 2 0000
+f 26
+r ed0590 2 0000
+r f42550 1 00
+c choice
+f 27
+r ed0590 2 0000
+f 28
+r ed0590 2 0000
+f 29
+r ed0590 2 0000
+f 30
+r ed0590 2 0000
+f 31
+r ed0590 2 0000
+f 32
+r ed0590 2 0000
+f 33
+r ed0590 2 0000
+f 34
+r ed0590 2 0000
+f 35
+r ed0590 2 0000
+f 36
+r ed0590 2 0000
+r ed0608 256 894582d68d7382c182bd8142+244
+f 37
+r ed0590 2 0000
+f 38
+r ed0590 2 0000
+f 39
+r ed0590 2 0000
+f 40
+r ed0590 2 0000
+t {"channel":"dialogue","speaker":"","text":"右へ行った。","id":"18d375e9f01fdbd0","window":"message"}
+l 1274158e0b74ae0e 6 message
+f 41
+r ed0590 2 0000
+end 41

@@ -1,0 +1,30 @@
+furoshiki-recording 1
+game SLPM-65464
+script SLPM-65464.lua
+cpu 4 0 1ffffff
+module 0 2000000 36DA36C8 main
+load 0
+f 1
+r 19d9cc 4 00+3
+r 19dd38 2 00+1
+r 1c5ce88 4 03+3
+r 19d96d 1 00
+r 1c5ce84 4 01+3
+r 19f414 4 01+3
+f 4
+r 19f420 256 7ba0417c5f837d7da042+246
+r 29eb50 2 9682
+r 29eb52 2 8e71
+r 29eb54 2 8e52
+r 29eb56 2 90ec
+r 1a35f4 48 81798e52817a+42
+r 1ba6af0 4 00c00a44
+r 1ba6af4 4 0080aa43
+r 1ba6e70 4 00004c42
+r 1ba6e74 4 0000ba43
+t {"channel":"dialogue","speaker":"山","text":"魔子","ruby":[[0,1,"マ"]],"id":"703f1abdfc6afe1e","window":"message"}
+l 23f5d5ea8655f141 2 message
+f 5
+r 19d9cc 4 ff+3
+c message
+end 5

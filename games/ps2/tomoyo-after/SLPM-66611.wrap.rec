@@ -1,0 +1,18 @@
+furoshiki-recording 1
+game SLPM-66611
+script SLPM-66611.lua
+cpu 4 0 1ffffff
+module 0 2000000 42E05BAF main
+load 0
+r 22661e 2 0000
+r 58e6f8 4 +4
+f 1
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817596be93fa82cc92a982cd82a282c282e082e682e88fad82b5918182ad8ea991ee82f08f6f82c481418977914f82cc92868a778d5a82c98d7382b182a48176+536
+r 2ffcfc 4 40006000
+r 2ff484 2 0100
+t {"channel":"dialogue","speaker":"智代","text":"「明日の朝はいつもより少し早く自宅を出て、駅前の中学校に行こう」","id":"6291520:83c0fac637217957","window":"message"}
+l 3c4f258b1de0fa27 32 message
+end 1

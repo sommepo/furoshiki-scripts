@@ -1,0 +1,105 @@
+furoshiki-recording 1
+game SLPM-66264
+script SLPM-66264.lua
+cpu 4 0 1ffffff
+module 0 2000000 7341CBBF main
+load 0
+f 1
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+r 29fe34 4 ee653400
+r 3465e0 192 7581c782a482b782e98248817681ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 29fe3c 4 0e009000
+r 90000e 192 01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 3465c0 24 d489718effffffffffffffffffffffffffffffffffffffff
+f 2
+f 3
+f 4
+f 5
+t {"channel":"dialogue","speaker":"花子","text":"「どうする？」","id":"fbdf8414123feb99","window":"message"}
+l 09eb26df7bdd49f2 7 message
+f 6
+f 7
+f 8
+f 9
+r 29fe34 4 e0653400
+r 29fe3c 4 00109000
+c message
+f 10
+f 11
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 20
+r 343937 1 00
+r 3466a0 192 7581778a5a8dd682738dad827681ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7581c689c982418be98207f07681ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff75815190e9827681ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 29fe30 2 0300
+r 29fe2c 2 0000
+l 09eb26df7bdd49f2 7 message
+t {"channel":"choice","speaker":"","text":"「学校へ行く」\n「家に帰る」\n「寝る」","id":"choice:ea3eb59d7399b6b5","window":"choice"}
+l 035caec739fd64a0 19 choice
+f 12
+f 13
+f 14
+f 15
+f 16
+r 29fe2c 2 0200
+f 17
+f 18
+f 19
+f 20
+f 21
+r 343886 1 20
+r 34388d 1 08
+r 34390c 1 00
+r 343935 1 20
+r 343937 1 00
+c message
+c choice
+f 22
+f 23
+f 24
+f 25
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 20
+r 343937 1 00
+l 09eb26df7bdd49f2 7 message
+l 035caec739fd64a0 19 choice
+f 26
+f 27
+f 28
+f 29
+r 343886 1 20
+r 34388d 1 00
+r 34390c 1 00
+r 343935 1 00
+r 343937 1 00
+c choice
+c message
+f 30
+f 31
+f 32
+r 29fe34 4 e8653400
+r 3465e0 192 75815190e9827681ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 29fe3c 4 08209000
+r 902008 192 01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 3465c0 24 be915998ffffffffffffffffffffffffffffffffffffffff
+f 33
+f 34
+f 35
+f 36
+t {"channel":"dialogue","speaker":"太郎","text":"「寝る」","id":"31289d21da32b9a2","window":"message"}
+l 1724166bfd26bcc8 4 message
+f 37
+f 38
+f 39
+f 40
+f 41
+f 42
+f 43
+end 43

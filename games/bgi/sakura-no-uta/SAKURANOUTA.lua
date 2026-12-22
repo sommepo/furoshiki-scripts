@@ -7,4 +7,4 @@
 --
 -- Sakura no Uta -Sakura no Mori no Ue o Mau- (Makura, 2015), played in the OpenBGI core. Read by
 -- the engine's script, engine-bgi.lua, with nothing of its own. Saving needs the core's patch
--- bgi-gfree-null.patch (openbgi/AGENTS.md, "Sakura no Uta").
+-- bgi-gfree-null.patch.

@@ -1,0 +1,36 @@
+furoshiki-recording 1
+game SLPM-66611
+script SLPM-66611.lua
+cpu 4 0 1ffffff
+module 0 2000000 42E05BAF main
+load 0
+r 22661e 2 0000
+r 58e6f8 4 +4
+f 1
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 82a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a082a091d282c182c48142+542
+r 2ffcfc 4 40006000
+r 2ff484 2 ffff
+t {"channel":"dialogue","speaker":"","text":"あああああああああああああああああああああああああ待って。","id":"6291520:4bf863949fdff284","window":"message"}
+l 38d541a7fec40703 29 message
+f 2
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 82a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a282a28142+546
+r 2ffcfc 4 80006000
+r 2ff484 2 ffff
+t {"channel":"dialogue","speaker":"","text":"いいいいいいいいいいいいいいいいいいいいいいいいいい。","id":"6291584:302029596064766a","window":"message"}
+l a2bb37be5dad8a83 27 message
+f 3
+r 2ffa10 4 40050000
+r 22eedc 4 01000000
+r 58e6f8 4 +4
+r 2ff228 600 817582a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a482a481488176+544
+r 2ffcfc 4 c0006000
+r 2ff484 2 0300
+t {"channel":"dialogue","speaker":"鷹文","text":"「ううううううううううううううううううううううううう？」","id":"6291648:5a4591adc28e5c4b","window":"message"}
+l 2a4404a9bda065bf 28 message
+end 3

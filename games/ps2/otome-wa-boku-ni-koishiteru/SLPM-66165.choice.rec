@@ -1,0 +1,34 @@
+furoshiki-recording 1
+game SLPM-66165
+script SLPM-66165.lua
+cpu 4 0 1ffffff
+module 0 2000000 D1B6EB1D main
+load 0
+f 1
+r 2b3124 4 00000000
+r 2b3334 4 01000000
+r 2b3340 4 02000000
+r 2b3330 4 0040ed00
+r ed4004 2 0600
+r ed4006 12 894582d6906982de+4
+r ed4010 2 0600
+r ed4012 12 8db682d6906982de+4
+r 2b333c 4 ffffffff
+t {"channel":"choice","speaker":"","text":"右へ進む\n左へ進む","id":"choice:d88d0af9e1502277","window":"choice"}
+l 04b87b1fa1c3254b 9 choice
+f 2
+r 2b333c 4 01000000
+f 3
+r 2b333c 4 00000000
+f 4
+r 2b3124 4 01000000
+c choice
+f 5
+r 2b3124 4 00000000
+t {"channel":"choice","speaker":"","text":"右へ進む\n左へ進む","id":"choice:d88d0af9e1502277","window":"choice"}
+l 04b87b1fa1c3254b 9 choice
+f 6
+r 2b3334 4 00000000
+r 2b3238 4 00000000
+c choice
+end 6

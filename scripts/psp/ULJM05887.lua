@@ -54,6 +54,7 @@ end
 -- The game writes its long dash with two codes that are box-drawing characters elsewhere.
 local DASH = { ["\x84\xa5"] = "―", ["\x84\xa7"] = "―" }
 local OPEN_NAME, CLOSE_NAME = "\x81\x79", "\x81\x7a" -- 【 】
+local HIDDEN_NAME = "\x81\x48" -- ？ at the end of a name
 
 -- Takes the markup out of a line. Returns the speaker, and the pieces of the body: each a
 -- character with how wide it is (2 full, 1 half), or a ruby group.
@@ -62,7 +63,15 @@ local function parse(raw)
     if raw:sub(1, 2) == OPEN_NAME then
         local close = raw:find(CLOSE_NAME, 3, true)
         if close then
-            speaker = text.sjis(raw:sub(3, close - 1))
+            local name = raw:sub(3, close - 1)
+            -- A name that ends in a full-width question mark (【まゆり？】) is a speaker the
+            -- story has not introduced yet: the game shows ？？？ in its name box.
+            local chars = sjis_chars(name)
+            if #chars > 1 and chars[#chars] == HIDDEN_NAME then
+                speaker = "？？？"
+            else
+                speaker = text.sjis(name)
+            end
             raw = raw:sub(close + 2)
         end
     end

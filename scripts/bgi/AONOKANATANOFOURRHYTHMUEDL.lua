@@ -1,0 +1,10 @@
+-- reader: no hooks
+-- reader: console bgi
+-- reader: title 蒼の彼方のフォーリズム ULTIMATE EDITION
+-- reader: reads Dialogue, speakers and narration
+-- reader: version BGI 1.685.3 (64-bit), the download edition of 2025
+-- reader: uses bgi
+--
+-- Ao no Kanata no Four Rhythm ULTIMATE EDITION (sprite, 2025), played in the OpenBGI core. Read
+-- by the engine's script, engine-bgi.lua, with nothing of its own. It needs the core's patch
+-- bgi-1685-generation.patch.

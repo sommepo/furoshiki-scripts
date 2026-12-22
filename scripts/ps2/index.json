@@ -3,6 +3,96 @@
   "system": "ps2",
   "scripts": [
     {
+      "id": "SLPM-55064",
+      "title": "薄桜鬼 〜新選組奇譚〜 (Hakuouki: Shinsengumi Kitan)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-55064",
+      "api": 1,
+      "file": "SLPM-55064.lua",
+      "size": 9700,
+      "sha256": "2ab5437a5ce142562ebad6ef7cde3129e8ced99af507445cd2fe48fb3abe6384",
+      "names": {
+        "file": "names-hakuouki.zip",
+        "size": 7906,
+        "sha256": "c5baa1c9aaf7d8f62210c88c3d1784c5a59530c81bb9931a439576ce39e3a6ae"
+      }
+    },
+    {
+      "id": "SLPM-55068",
+      "title": "恋姫†夢想 ～ドキッ★乙女だらけの三国志演義～ (Koihime Musou)",
+      "reads": "Dialogue, narration, speakers, the visits and the choice",
+      "version": "SLPM-55068",
+      "api": 1,
+      "file": "SLPM-55068.lua",
+      "size": 10875,
+      "sha256": "661560d6761eeb8a4c3652cb2f7194bc55510f5640d4288e123e3fa1c5cee3bf",
+      "names": {
+        "file": "names-koihime-musou.zip",
+        "size": 12719,
+        "sha256": "547cb2e9ccbd951d360c3199b4cd0da26b0c31b8715284738244900b0a1d944f"
+      }
+    },
+    {
+      "id": "SLPM-55132",
+      "title": "キラ☆キラ ～Rock'n'Roll Show～ (Kira Kira: Rock 'N' Roll Show)",
+      "reads": "Dialogue, narration and choices",
+      "version": "SLPM-55132, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-55132.lua",
+      "size": 9544,
+      "sha256": "392a7c6d7d36789e876e5000c78919e5e7e3cc4ca4c99679221a1b06dc03b165",
+      "names": {
+        "file": "names-kira-kira.zip",
+        "size": 8337,
+        "sha256": "413200de03ac74f67825b9fa2f87265c5469b8e5e112c3efac4672d86545532d"
+      }
+    },
+    {
+      "id": "SLPM-55203",
+      "title": "リトルバスターズ！ Converted Edition (Little Busters! Converted Edition)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-55203, disc version 1.00",
+      "api": 1,
+      "file": "SLPM-55203.lua",
+      "size": 12421,
+      "sha256": "eb88b037f37275aa3c9848ddc5cf82ffa69ee8f9dd78e2efa44f6f8f9d7aab79",
+      "names": {
+        "file": "names-little-busters.zip",
+        "size": 9908,
+        "sha256": "f8b814db83eac907357dd2867524424b7f113897e4c8e3c17dc4deba39dd3291"
+      }
+    },
+    {
+      "id": "SLPM-55241",
+      "title": "ef - a fairy tale of the two.",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPM-55241, disc version 1.03",
+      "api": 1,
+      "file": "SLPM-55241.lua",
+      "size": 8582,
+      "sha256": "57f3b71f503c1d1d4f852262050fd2ca8bb4e37f4d393cb1083091eaa9bf6f4b",
+      "names": {
+        "file": "names-ef.zip",
+        "size": 4741,
+        "sha256": "0a5d608947d76d4b0248bb15a28926714c72c76ada587191454bc1beebd47b98"
+      }
+    },
+    {
+      "id": "SLPM-55245",
+      "title": "ひまわり -Pebble in the Sky- (Himawari: Pebble in the Sky)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPM-55245, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-55245.lua",
+      "size": 12184,
+      "sha256": "a6899c449be7a2f3edfe03b329a702f6293d9485a0812e4afcd446e4017a6053",
+      "names": {
+        "file": "names-himawari.zip",
+        "size": 5539,
+        "sha256": "a10b4bc72191911d817b39448131dbcd5ab41d59c3055172d12f46d20e3ebac3"
+      }
+    },
+    {
       "id": "SLPM-55281",
       "title": "CLOCK ZERO 〜終焉の一秒〜 (Clock Zero: Shuuen no Ichibyou)",
       "reads": "Dialogue, narration, speakers, and choices",
@@ -30,6 +120,36 @@
         "file": "names-silent-hill-2.zip",
         "size": 5353,
         "sha256": "3d3037952eab14882aebaf681cc57716c460cc939a101119116c8bd43e6d4a55"
+      }
+    },
+    {
+      "id": "SLPM-65155",
+      "title": "君が望む永遠 ～Rumbling hearts～ (Rumbling Hearts)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-65155, disc version 1.05",
+      "api": 1,
+      "file": "SLPM-65155.lua",
+      "size": 8913,
+      "sha256": "05b5ecc4be26074e5e170c0a3d27a3612535294aeaad7a255974d6949b7343b4",
+      "names": {
+        "file": "names-kimi-ga-nozomu-eien.zip",
+        "size": 5976,
+        "sha256": "367474bd286c4a32656de9f5aaa8f8576b286410ff8090aea7ae7be15e71f6d6"
+      }
+    },
+    {
+      "id": "SLPM-65204",
+      "title": "Phantom -PHANTOM OF INFERNO- (Phantom of Inferno)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-65204",
+      "api": 1,
+      "file": "SLPM-65204.lua",
+      "size": 10541,
+      "sha256": "cd8f06064544702eb03493390626ce6384c66ef0c6fa7cfe217c86edefdb46af",
+      "names": {
+        "file": "names-phantom-of-inferno.zip",
+        "size": 5698,
+        "sha256": "5e333f45ab6e886213e5524bfc7052cae31db689585b16fa7a7e27ea3ef5451c"
       }
     },
     {
@@ -82,6 +202,36 @@
         "file": "names-shin-megami-tensei-nocturne.zip",
         "size": 6952,
         "sha256": "f9cacbfd16e14e80af215c3fdd9f33cf7892dd563dd2d4efa270075bd680cbb6"
+      }
+    },
+    {
+      "id": "SLPM-65464",
+      "title": "Wind -a breath of heart-",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-65464, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-65464.lua",
+      "size": 5407,
+      "sha256": "bca1439d5c664b30f8ae507bf2286f014519551573eae653c0418228723c8c75",
+      "names": {
+        "file": "names-wind.zip",
+        "size": 4893,
+        "sha256": "2cd0ee2c889dd1226c08bdc4f5c09feea57b8bbc401542b07194c578cdb11eed"
+      }
+    },
+    {
+      "id": "SLPM-65547",
+      "title": "CROSS†CHANNEL ～To all people～ (Cross Channel - To All People)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-65547",
+      "api": 1,
+      "file": "SLPM-65547.lua",
+      "size": 13204,
+      "sha256": "f89856b480acc3c9b0b6231bfc799143318ebb36c80bcbca240a9071e12c80e1",
+      "names": {
+        "file": "names-cross-channel.zip",
+        "size": 3714,
+        "sha256": "26950c0f2d23261db74c8b8e6c1736a682c094c314be7e038a634f920c36e0a2"
       }
     },
     {
@@ -159,18 +309,152 @@
       }
     },
     {
+      "id": "SLPM-65986",
+      "title": "Quartett! ～THE STAGE OF LOVE～ (Quartett! The Stage of Love)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-65986",
+      "api": 1,
+      "file": "SLPM-65986.lua",
+      "size": 11815,
+      "sha256": "9515c0f04e5990e8ec4ebfa2760502c08bc68931b48c07fa5f41f1b87b07b44b",
+      "names": {
+        "file": "names-quartett.zip",
+        "size": 3621,
+        "sha256": "e6a561d02cc3a0b5cc9181c690089f6e8ae2a1f708d333d51399b9fb9295ece4"
+      }
+    },
+    {
+      "id": "SLPM-66134",
+      "title": "SHUFFLE! ON THE STAGE",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-66134, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-66134.lua",
+      "size": 5077,
+      "sha256": "d52ce080533888c020eadc2e1e652a9fda5b9f8076838ddb2562bf286c27d0c3",
+      "data": [
+        {
+          "file": "SLPM-66134.charset",
+          "size": 10549,
+          "sha256": "4730cd7e23d8f12abb4a45980d00a829f6493df25b6bff85586b700e9fc6375f"
+        }
+      ],
+      "names": {
+        "file": "names-shuffle.zip",
+        "size": 5733,
+        "sha256": "0d7751b0d4c197ba823f4231433aeb4b63be79a838edb3338dd14f6b8bb379ad"
+      }
+    },
+    {
+      "id": "SLPM-66139",
+      "title": "デュエルセイヴァー デスティニー (Duel Savior Destiny)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPM-66139, disc version 1.02",
+      "api": 1,
+      "file": "SLPM-66139.lua",
+      "size": 11884,
+      "sha256": "6559d48a568816aa783919d37f4f697329988d88a0e3533f62788c7cabb9f490",
+      "names": {
+        "file": "names-duel-savior-destiny.zip",
+        "size": 4955,
+        "sha256": "17ad4d4a42cca3efd3a35d8605284db28fb239d17f1f42cc5761145570f63601"
+      }
+    },
+    {
+      "id": "SLPM-66165",
+      "title": "乙女はお姉さまに恋してる (Otome wa Boku ni Koishiteru)",
+      "reads": "Dialogue, narration, speakers, furigana, and choices",
+      "version": "SLPM-66165, disc version 1.00",
+      "api": 1,
+      "file": "SLPM-66165.lua",
+      "size": 13560,
+      "sha256": "369bafc431c2e739d7d76411bf78a02558f9e27bac43a130a1a82a86310516f2",
+      "names": {
+        "file": "names-otome-wa-boku-ni-koishiteru.zip",
+        "size": 6276,
+        "sha256": "5ca5160428e0d508274b44cf73620c1b3d21214afb4cd3846c3d9122bb90da6a"
+      }
+    },
+    {
+      "id": "SLPM-66231",
+      "title": "カルタグラ ～魂ノ苦悩～ (Cartagra)",
+      "reads": "Dialogue, narration, speakers, furigana, and choices",
+      "version": "SLPM-66231, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-66231.lua",
+      "size": 5133,
+      "sha256": "b679c3ebb24ef56a71de7ace00d1042e0e2f5454db307db4836a0f7dfa2e74ca",
+      "data": [
+        {
+          "file": "SLPM-66231.charset",
+          "size": 8502,
+          "sha256": "a745ff472fb31407b77fba86627873592f55098efd844acae9282d8e1c9db19d"
+        }
+      ],
+      "names": {
+        "file": "names-cartagra.zip",
+        "size": 5011,
+        "sha256": "f6d327e93fac2d61881488aee4456b4158a6b8ffde1a10298fe3b95c2105bb20"
+      }
+    },
+    {
+      "id": "SLPM-66264",
+      "title": "Canvas2 ～虹色のスケッチ～ (Canvas 2 ~Niji-iro no Sketch~)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPM-66264 (DX Pack), disc version 1.03",
+      "api": 1,
+      "file": "SLPM-66264.lua",
+      "size": 8697,
+      "sha256": "a9e085d04f9cf5298e7ba8af9b532acdfe5c1c7ef26cf76ff699d09d72e34f5e",
+      "names": {
+        "file": "names-canvas-2.zip",
+        "size": 4895,
+        "sha256": "5bd125bbcd07d418ec2d5a93472b9ef068c399d9fe1eff2bd533a5f604fdb52e"
+      }
+    },
+    {
+      "id": "SLPM-66272",
+      "title": "I/O",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPM-66272, disc version 1.02",
+      "api": 1,
+      "file": "SLPM-66272.lua",
+      "size": 13800,
+      "sha256": "d4de9ad1d71e7c632e297177ff81ffcf0e058a26ad96ef051d75458fe9daa83f",
+      "names": {
+        "file": "names-i-o.zip",
+        "size": 7673,
+        "sha256": "3faef3738567bee3fdced99ad56374182ccd8e924f2f60846c63ea40b5fd8dd2"
+      }
+    },
+    {
       "id": "SLPM-66302",
       "title": "CLANNAD",
       "reads": "Dialogue, narration, speakers, and choices (supports route tracking)",
       "version": "SLPM-66302, disc version 1.01",
       "api": 2,
       "file": "SLPM-66302.lua",
-      "size": 16080,
-      "sha256": "828ebc9e169a1de484de407ffaaabac106b47558c821aa2a0117cd08d8dc5d69",
+      "size": 15983,
+      "sha256": "e5d79d2bcb18a38b664a5f67710034ae1b4d3794d7dcf002316d70e27d1fb46e",
       "names": {
         "file": "names-clannad.zip",
         "size": 8048,
         "sha256": "3b65d6bcc5a18dc353ebb58806192e70c31b8e0fc0a23bd7350eabfc22a860a1"
+      }
+    },
+    {
+      "id": "SLPM-66437",
+      "title": "Soul Link EXTENSION (Soul Link Extension)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-66437, disc version 1.00",
+      "api": 1,
+      "file": "SLPM-66437.lua",
+      "size": 11099,
+      "sha256": "365ac81f80e85ba12fd57227ccdabca18abca74febab14bd9576bfbc1b42fdc2",
+      "names": {
+        "file": "names-soul-link.zip",
+        "size": 3860,
+        "sha256": "f994b010dfd4cc5d08cfefe3b45781acb2086c98692bb00b6f54d719c34c2728"
       }
     },
     {
@@ -193,6 +477,36 @@
         "file": "names-persona-3.zip",
         "size": 10990,
         "sha256": "833d7a49c3cae027c086f8ad158f5613bc6c0176439e1cbde11c107758581abf"
+      }
+    },
+    {
+      "id": "SLPM-66472",
+      "title": "planetarian ～ちいさなほしのゆめ～ (Planetarian: Chiisa na Hoshi no Yume)",
+      "reads": "Dialogue, narration, and speakers",
+      "version": "SLPM-66472, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-66472.lua",
+      "size": 8322,
+      "sha256": "25e36839694488ce1fe0fe7552fb21b9f22157a06226e30f40a320bf7a91eac0",
+      "names": {
+        "file": "names-planetarian.zip",
+        "size": 1516,
+        "sha256": "e74e755d543465ea13b46ea6bb7c20e874d17ec25fad2ed85d0ab0f6ec151bcb"
+      }
+    },
+    {
+      "id": "SLPM-66491",
+      "title": "あやかしびと －幻妖異聞録－ (Ayakashibito: Gen'you Ibunroku)",
+      "reads": "Dialogue, narration, speakers, furigana and choices",
+      "version": "SLPM-66491, disc version 1.02",
+      "api": 1,
+      "file": "SLPM-66491.lua",
+      "size": 10555,
+      "sha256": "356f1ea894fd62f8367e0d3912a6d30e854323881b92eaa2e1068ed932421123",
+      "names": {
+        "file": "names-ayakashibito.zip",
+        "size": 6876,
+        "sha256": "7f2719dab9026dcbe40f14fbdefd7058beb7366a8950eb051d97ebad2b913677"
       }
     },
     {
@@ -226,6 +540,51 @@
       }
     },
     {
+      "id": "SLPM-66611",
+      "title": "智代アフター ～It's a Wonderful Life～ CS Edition (Tomoyo After)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-66611, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-66611.lua",
+      "size": 4196,
+      "sha256": "61b8fc2704d39494c457fd1cf648663198254d987ff29d6303eb0d6462a74e8c",
+      "names": {
+        "file": "names-tomoyo-after.zip",
+        "size": 3131,
+        "sha256": "a735a56f903fead24c3f78a4340eb6f5d8ea0332420b8221834bc40bf77416f2"
+      }
+    },
+    {
+      "id": "SLPM-66633",
+      "title": "少女魔法学 リトルウィッチロマネスク ～アリアとカヤと黒の塔～ (Shoujo Mahou Gaku Littlewitch Romanesque)",
+      "reads": "Dialogue in balloons and message windows, narration, speakers, and furigana",
+      "version": "SLPM-66633",
+      "api": 1,
+      "file": "SLPM-66633.lua",
+      "size": 14137,
+      "sha256": "30bed4290ee0e6ca701603743a53828f794c29a81f6f7d27e1bf35ecbee30d41",
+      "names": {
+        "file": "names-littlewitch-romanesque.zip",
+        "size": 4478,
+        "sha256": "2b6ee0dccbe8ac25ac9de1a5b722c08289d5eb4a1b7a45c21e899b5a6f331bb3"
+      }
+    },
+    {
+      "id": "SLPM-66856",
+      "title": "咎狗の血 True Blood (Togainu no Chi: True Blood)",
+      "reads": "Dialogue, narration, speakers, furigana, and choices",
+      "version": "SLPM-66856",
+      "api": 1,
+      "file": "SLPM-66856.lua",
+      "size": 17562,
+      "sha256": "35fd2798b77752737b8a520e11df11823e91ad7db8888d950288e2ff0eb90891",
+      "names": {
+        "file": "names-togainu-no-chi.zip",
+        "size": 3192,
+        "sha256": "dbb3c56c9f86aad6af8e3fc58e78c68f786baf45c96da8469662b35f73af7a8a"
+      }
+    },
+    {
       "id": "SLPM-66913",
       "title": "ひぐらしのなく頃に祭 カケラ遊び (Higurashi no Naku Koro ni Matsuri: Kakera Asobi)",
       "reads": "Dialogue, narration, speakers, and furigana",
@@ -238,6 +597,36 @@
         "file": "names-higurashi-matsuri-kakera-asobi.zip",
         "size": 12960,
         "sha256": "672d07afdacbc884965ec55e2934fc2b0a41cce2f1571c6b84d5ea1af0eae533"
+      }
+    },
+    {
+      "id": "SLPM-66921",
+      "title": "H2O+ -FOOTPRINTS IN THE SAND- (H2O+: Footprints in the Sand)",
+      "reads": "Dialogue, narration, speakers, and choices",
+      "version": "SLPM-66921, disc version 1.00",
+      "api": 1,
+      "file": "SLPM-66921.lua",
+      "size": 12353,
+      "sha256": "2b11974144d7f68a5d9f8ce55063d8e22af2ccb28f0cb0c0d40261ffcd529f1a",
+      "names": {
+        "file": "names-h2o.zip",
+        "size": 3107,
+        "sha256": "437a06281ce8a8b9ca7452acbe1e636c96e8030235f926c54b79ee91902b7fc8"
+      }
+    },
+    {
+      "id": "SLPM-66959",
+      "title": "アオイシロ (Aoi Shiro)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPM-66959",
+      "api": 1,
+      "file": "SLPM-66959.lua",
+      "size": 8499,
+      "sha256": "44d850434252fb5eac3f1f667cfadb5930fc2c679a0f122ecfb35783a2fcc1cc",
+      "names": {
+        "file": "names-aoi-shiro.zip",
+        "size": 3891,
+        "sha256": "f26fe1c5b94af3730f894630749f2b588c3abfc56319f074323022d48f160cbd"
       }
     },
     {
@@ -282,6 +671,21 @@
         "file": "names-metal-gear-solid-2.zip",
         "size": 8143,
         "sha256": "cbcd09797c02df5f8452e183b2b3fbc1a3fb66c9613d9bc3815ef07f70af9843"
+      }
+    },
+    {
+      "id": "SLPM-67015",
+      "title": "School Days L×H (School Days LxH)",
+      "reads": "Subtitles with their speakers, and choices",
+      "version": "SLPM-67015, disc version 1.01",
+      "api": 1,
+      "file": "SLPM-67015.lua",
+      "size": 6474,
+      "sha256": "9048076d43996841730150fc4bc9d124af1fb998967ea30d05dbcd3f2dc818d5",
+      "names": {
+        "file": "names-school-days.zip",
+        "size": 6112,
+        "sha256": "25e6b26016ba915ab150dca31a285e746c4af3e8d46f2d956648174bb3af9841"
       }
     },
     {
@@ -344,6 +748,28 @@
       }
     },
     {
+      "id": "SLPS-25223",
+      "title": "Canvas ～セピア色のモチーフ～ (Canvas ~Sepia-iro no Motif~)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPS-25223, disc version 1.02",
+      "api": 1,
+      "file": "SLPS-25223.lua",
+      "size": 8388,
+      "sha256": "6fdd9df8f7af4ade5bc690508f05d12f0f2a7b6757ac490a9a1448d33ea33ad0",
+      "data": [
+        {
+          "file": "SLPS-25223.charset",
+          "size": 752,
+          "sha256": "e2bf3e1e5197a63bc3b02288a13ed58d01899565d0ce1c55a76209d05bdd7365"
+        }
+      ],
+      "names": {
+        "file": "names-canvas.zip",
+        "size": 3338,
+        "sha256": "2a4ec9859e985481ac860f0229622af8751b70c38feab98ede87af68737bb254"
+      }
+    },
+    {
       "id": "SLPS-25256",
       "title": "Never7 -the end of infinity-",
       "reads": "Dialogue, narration, speakers, and choices",
@@ -356,6 +782,66 @@
         "file": "names-never7.zip",
         "size": 3560,
         "sha256": "19578aac9666624152a2ca35a33889c73309e8a505114aa45057c41f2fae77b5"
+      }
+    },
+    {
+      "id": "SLPS-25412",
+      "title": "ToHeart",
+      "reads": "Dialogue, narration, full-screen pages, some speakers and choices",
+      "version": "SLPS-25412, disc version 1.03",
+      "api": 1,
+      "file": "SLPS-25412.lua",
+      "size": 8812,
+      "sha256": "aeba74e83cc634590a1bbfdb3eb2421f2ea0d8ae2f27e3b17327b6d25a5ca982",
+      "names": {
+        "file": "names-toheart.zip",
+        "size": 7671,
+        "sha256": "74ee54161a8855459043f116bebdcc544f63777dc661c4b546a4cb4fedca952d"
+      }
+    },
+    {
+      "id": "SLPS-25414",
+      "title": "ToHeart2",
+      "reads": "Full-screen narration and dialogue, some speakers and choices",
+      "version": "SLPS-25414, disc version 1.11",
+      "api": 1,
+      "file": "SLPS-25414.lua",
+      "size": 6637,
+      "sha256": "6d910623b741111a25394eb56a337524b1784267c4786a4bdb1cc1e66463da01",
+      "names": {
+        "file": "names-toheart-2.zip",
+        "size": 8448,
+        "sha256": "f4193bb7500906d5f8fb396260f14fff849e8747de41a25c5a76c15841b536ed"
+      }
+    },
+    {
+      "id": "SLPS-25468",
+      "title": "永遠のアセリア －この大地の果てで－ (Eien no Aselia: Kono Daichi no Hate de)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPS-25468, disc version 1.02",
+      "api": 1,
+      "file": "SLPS-25468.lua",
+      "size": 12697,
+      "sha256": "a90fe1722a396eecb7f44766dd6e4124cd19822c0a79f2dda13e41db1b5183f1",
+      "names": {
+        "file": "names-eien-no-aselia.zip",
+        "size": 6926,
+        "sha256": "87df6997fa2ed0bf6c64088bfc2c40c1512c3e0209373b28fe54a349a6acb9f0"
+      }
+    },
+    {
+      "id": "SLPS-25604",
+      "title": "アルトネリコ 世界の終わりで詩い続ける少女 (Ar tonelico: Melody of Elemia)",
+      "reads": "Dialogue, narration, speakers and choices",
+      "version": "SLPS-25604",
+      "api": 1,
+      "file": "SLPS-25604.lua",
+      "size": 16744,
+      "sha256": "6cadf5252840930091d69aa5ef0c614b4a36f28ec65f299bc9441a2216bb7d98",
+      "names": {
+        "file": "names-ar-tonelico.zip",
+        "size": 7772,
+        "sha256": "1bc9f016e8ac9cf197f9ea61400f5cc94292a0b6729c44af0fcbe06c26da4b23"
       }
     },
     {

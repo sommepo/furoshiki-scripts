@@ -275,8 +275,8 @@ reader.on_frame(function(frame)
 end)
 
 -- ---- Routes finished elsewhere ----
--- The global cells each ending sets, from the script's own assignments (VN Library's CLANNAD
--- notes have where each is set). G0 counts the lights of the cells marked so; G73 is the
+-- Each ending sets global flags. G0 counts the flags that award lights.
+-- G73 is the
 -- title screen's stage, which the game raises at its title from the cells (0x144860): 2 opens
 -- AFTER STORY (every School Life route but Ryou's, and both extra lights), 3 the true ending's.
 

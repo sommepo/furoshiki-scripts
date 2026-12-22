@@ -9,8 +9,8 @@
       "version": "Rance01.ain (Japan)",
       "api": 1,
       "file": "RANCE01.lua",
-      "size": 4929,
-      "sha256": "a53a1a1406a3f52ff68dd53e00fb07d0364e9644a1fc450d75e43a32201790c4",
+      "size": 4938,
+      "sha256": "d5e1c5762919b26a08258bcd93e966431f38c0d7e731e5dbb5b372874612fa4b",
       "names": {
         "file": "names-rance-01.zip",
         "size": 6339,
@@ -24,8 +24,8 @@
       "version": "ランス０２.ain 1.01 (Japan, Rance 35th Anniversary Box)",
       "api": 1,
       "file": "RANCE02.lua",
-      "size": 4589,
-      "sha256": "bd01515c695b05a33f48dca2881c9ad25d128edd561633d5b5fa60b30236638d",
+      "size": 4598,
+      "sha256": "1c6fab0787f3263310e130b0b8756568fc7932870fa065b9cfbcd36fc5428b7f",
       "names": {
         "file": "names-rance-02.zip",
         "size": 5345,
@@ -58,8 +58,8 @@
       "sha256": "a6b3639015fb029f9c9ec68c9114a07931d05e9201957914f06870378d1f23ba",
       "names": {
         "file": "names-sengoku-rance.zip",
-        "size": 16511,
-        "sha256": "e7d2c2350530206e1c793f8f0c553d059e3a719782da0d4e359e6ca503098670"
+        "size": 16613,
+        "sha256": "797a548df21f3f0a9cddbe9f8270bad87ce9aa06be46f72fd50263cd6a3e5319"
       }
     }
   ],

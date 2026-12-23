@@ -832,11 +832,23 @@ def look_up(channel, window, text, offset, wait):
     return "none" if found.startswith("No entry for " + text[offset]) else "FAIL", hit, found
 
 
+def settled_texts(channel, limit=3.0):
+    """The placed texts once two looks agree. While a line is typed out, a game may not have placed
+    its last characters yet. Text that keeps scrolling is taken as it is after `limit` seconds."""
+    deadline = time.monotonic() + limit
+    texts = placed_texts(status(channel))
+    while time.monotonic() < deadline:
+        time.sleep(0.4)
+        before, texts = texts, placed_texts(status(channel))
+        if texts and texts == before:
+            break
+    return texts
+
+
 def cmd_lookups(args):
     channel = Channel()
-    texts = placed_texts(status(channel))
-
     if args.none:
+        texts = placed_texts(status(channel))
         for window, text, cells in texts:
             print(f"[{window}] {len(cells)} characters are still clickable: {text[:40]!r}")
         if texts:
@@ -845,12 +857,13 @@ def cmd_lookups(args):
         print("OK: nothing on screen is clickable.")
         return
 
+    texts = settled_texts(channel)
     if not texts:
         raise SystemExit("No text on screen has a layout (reader.layout), so there is nothing to click.")
     pictures = Path(args.pictures).expanduser().resolve() if args.pictures else None
     if pictures:
         pictures.mkdir(parents=True, exist_ok=True)
-    clicked = failed = unknown = 0
+    clicked = failed = unknown = gone = 0
     for number, (window, text, cells) in enumerate(texts, 1):
         rows, chosen = characters_to_click(text, cells)
         print(f"[{window}] {rows} row(s), {len(cells)} characters")
@@ -865,6 +878,7 @@ def cmd_lookups(args):
                 close_popup(channel)
                 result = look_up(channel, window, text, c["offset"], args.wait / 1000)
             if not result:
+                gone += 1
                 print(f"  gone {char}: text disappeared before it could be clicked")
                 continue
             verdict, hit, found = result
@@ -881,6 +895,8 @@ def cmd_lookups(args):
     if clicked > failed + unknown:
         print("Check a screenshot too: the highlight must sit on the drawn word (--pictures).")
     print(f"{clicked} lookups in {len(texts)} text(s), {unknown} with no entry, {failed} failed")
+    if not clicked and gone:
+        raise SystemExit("Nothing was clicked: the text changed before any lookup. Try again on a line that stays on screen.")
     if not clicked:
         raise SystemExit("Nothing was clicked: the text on screen has no kanji or letters. Try another line.")
     if unknown == clicked:

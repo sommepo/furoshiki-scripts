@@ -32,9 +32,21 @@ without them is not merged. -->
       was checked against a picture of the game (`python tools/agent.py status --all`).
 - [ ] It has no layout. Why the places could not be found:
 
+### Lookups
+
+<!-- Required. Paste the final line of `python tools/agent.py lookups` for each kind of page (one
+row, multiple rows, full page, choice) and of `python tools/agent.py lookups --none` for the menu,
+backlog, save screen, and hidden window over both a line and a choice (docs/checking.md). Label
+each line with its page or screen, and note any that the game lacks. -->
+
+```
+```
+
+- [ ] I inspected the lookup screenshots, and the highlight sits on the word as drawn by the game.
+
 ### What was tried in the game
 
-<!-- How far into the game, savestate save and load, a choice, menus. -->
+<!-- How far into a new game, a game continued from its own save, savestate save and load. -->
 
 ### Not covered
 
@@ -43,7 +55,7 @@ without them is not merged. -->
 ### Checks
 
 - [ ] `python tools/check.py` says 0 problems (and no warning, or the warning is explained above).
-- [ ] Only files in `games/<console>/<game>/` are changed, and no `names-*.zip` (the maintainer makes it).
+- [ ] Only files in `games/<console>/<game>/`, and notes in `docs/`, are changed, and no `names-*.zip` (the maintainer makes it).
 - [ ] Every address, layout number and action was found in this build, not copied from another
       release's script, and every `reader.action` was seen changing the game.
 - [ ] I read this description against the script: it claims nothing the script doesn't do.

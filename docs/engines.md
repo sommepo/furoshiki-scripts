@@ -2,21 +2,34 @@
 
 Before searching memory from scratch, check whether the game shares an engine with a title already in `games/`. Games on the same engine usually share text encoding, control codes, speaker-name storage, and layout behaviour, even across different consoles. Remember: never copy addresses from another build; use the reference scripts only to understand the data layout and decoding logic.
 
+## Check the game's files before the publisher
+
+List the files on the disc or in the installed game first. They tell you more than the publisher's name: CHAOS;HEAD NOAH on the PS Vita is part of a MAGES. series but runs on rUGP, and planetarian and Little Busters! are both Prototype ports that store text differently.
+
+| Files in the game | Engine |
+| --- | --- |
+| `*.rio`, `*.rio.ici` | rUGP |
+| `*.mpk`, or `gamedata/*.cpk` with scripts starting with `SC3` | MAGES. |
+| Archives starting with `mrgd00`, scripts packed with `MZX0` | HuneX |
+| `SCRIPT.PAK`, `FONT.PAK`, `BGCG.PAK` | Prototype |
+| `BG.AFS`, `CHR.AFS`, `EV.AFS`, `MAC.AFS` | Regista (other developers also use AFS archives) |
+| `global-metadata.dat` | Unity |
+
 ## KID / 5pb. / MAGES. (Infinity, Science Adventure, Navel Vita ports)
 
-- **Reference scripts:** `games/ps1/memories-off/SLPS-02296.lua`, `games/ps2/never7/SLPS-25256.lua`, `games/ps2/ever17/SLPM-65421.lua`, `games/ps2/remember-11/SLPM-65550.lua`, `games/psp/steins-gate/ULJM05887.lua`, `games/psp/chaos-head-love-chu-chu/ULJM05821.lua`, `games/psp/dunamis15/ULJM06119.lua`, `games/vita/oretachi-ni-tsubasa-wa-nai/PCSG00299.lua`, `games/switch/steins-gate/0100F160092D2000.lua`
+- **Reference scripts:** `games/ps1/memories-off/SLPS-02296.lua`, `games/ps2/never7/SLPS-25256.lua`, `games/ps2/ever17/SLPM-65421.lua`, `games/ps2/remember-11/SLPM-65550.lua`, `games/ps2/cross-channel/SLPM-65547.lua`, `games/psp/steins-gate/ULJM05887.lua`, `games/psp/chaos-head-love-chu-chu/ULJM05821.lua`, `games/psp/dunamis15/ULJM06119.lua`, `games/vita/oretachi-ni-tsubasa-wa-nai/PCSG00299.lua`, `games/vita/steins-gate-hiyoku-renri/PCSG00146.lua`, `games/vita/steins-gate-phenogram/PCSG00250.lua`, `games/vita/steins-gate-0/PCSG00673.lua`, `games/vita/chaos-child/PCSG00555.lua`, `games/switch/steins-gate/0100F160092D2000.lua`
 - **Typical encoding:** Shift-JIS on PS1/PS2/PSP/Vita; UTF-8 or custom glyph-index streams on newer MAGES. Switch ports.
-- **What to look for:** A fixed dialogue buffer or script pointer plus a visible-character counter and a window-open flag. Older KID titles use `%N` / `%P` / `%K` or `0x01`-prefixed control codes for line breaks, pauses, and ruby (`[base/ruby]` or `%R`). Speakers are often stored in a separate small buffer or prefixed with `「` / `【Name】`. On 5pb./MAGES. PS Vita ports such as `PCSG00299`, the live message struct (state, speaker ID, and Shift-JIS text with literal `\n` wrap markers and leading `　` indent) is held in a fixed-size heap buffer reachable from a static task vector in `reader.module("data")`, with speakers indexed into a fixed-stride (`0x50`) Shift-JIS name table in `data`.
+- **What to look for:** A fixed dialogue buffer or script pointer plus a visible-character counter and a window-open flag. Older KID titles use `%N` / `%P` / `%K` or `0x01`-prefixed control codes for line breaks, pauses, and ruby (`[base/ruby]` or `%R`). Speakers are often stored in a separate small buffer or prefixed with `「` / `【Name】`. On 5pb./MAGES. PS Vita ports such as `PCSG00299`, the live message struct (state, speaker ID, and Shift-JIS text with literal `\n` wrap markers and leading `　` indent) is held in a fixed-size heap buffer reachable from a static task vector in `reader.module("data")`, with speakers indexed into a fixed-stride (`0x50`) Shift-JIS name table in `data`. The four Science Adventure games on the PS Vita in the list store cell numbers of a font instead, in an order of each game's own, so each needs its own `.charset`. Their phones, mails and chats are separate texts, and some of their narration is a film (`movie*.cpk`). CROSS†CHANNEL uses KID's `%` commands, but its structures in memory are not those of Ever17.
 
 ## Prototype / Visual Arts (RealLive, Siglus, LucaSystem)
 
-- **Reference scripts:** `games/ps2/kanon/SLPS-20121.lua`, `games/ps2/clannad/SLPM-66302.lua`, `games/psp/flowers/ULJM06390.lua`, `games/psp/grisaia-no-kajitsu/ULJM06232.lua`, `games/switch/aiyoku-no-eustia/01001CC017BB2000.lua`
+- **Reference scripts:** `games/ps2/kanon/SLPS-20121.lua`, `games/ps2/planetarian/SLPM-66472.lua`, `games/ps2/little-busters/SLPM-55203.lua`, `games/vita/rewrite/PCSG00414.lua`, `games/psp/flowers/ULJM06390.lua`, `games/psp/grisaia-no-kajitsu/ULJM06232.lua`, `games/switch/aiyoku-no-eustia/01001CC017BB2000.lua`
 - **Typical encoding:** Shift-JIS or UTF-16LE (LucaSystem / Prototype Switch ports frequently use UTF-16LE).
-- **What to look for:** A single current-line buffer updated as each line begins, often accompanied by a backlog ring buffer. Look for embedded ruby and colour escape sequences (`$`-prefixed or `$[...$/...$]` on LucaSystem).
+- **What to look for:** A single current-line buffer updated as each line begins, often accompanied by a backlog ring buffer. Look for embedded ruby and colour escape sequences (`$`-prefixed or `$[...$/...$]` on LucaSystem). Little Busters! (PS2) and FLOWERS (PSP) store hiragana as single bytes (`0xA1` to `0xDF`), so a plain Shift-JIS search misses a line with kana in it: search for kanji only. planetarian draws straight from `SCRIPT.PAK` in memory, so what to find is the pointer into it. Rewrite (PS Vita) keeps its objects on a heap: find them through the heap's list of blocks, by size and class.
 
 ## Chunsoft / Spike Chunsoft (Sound Novels, Danganronpa, Zero Escape)
 
-- **Reference scripts:** `games/ps1/kamaitachi-no-yoru/SLPS-01794.lua`, `games/ps1/otogirisou/SLPS-01645.lua`, `games/nds/nine-hours-nine-persons-nine-doors/BSKJ.lua`, `games/psp/428-shibuya/ULJS00219.lua`, `games/psp/danganronpa/NPJH50372.lua`, `games/vita/virtues-last-reward/PCSG00020.lua`, `games/switch/danganronpa-v3/01001AB0140F2000.lua`, `games/switch/the-hundred-line/0100D9D021782000.lua`
+- **Reference scripts:** `games/ps1/kamaitachi-no-yoru/SLPS-01794.lua`, `games/ps1/otogirisou/SLPS-01645.lua`, `games/nds/nine-hours-nine-persons-nine-doors/BSKJ.lua`, `games/psp/428-shibuya/ULJS00219.lua`, `games/psp/danganronpa/NPJH50372.lua`, `games/vita/virtues-last-reward/PCSG00020.lua`, `games/vita/danganronpa-1-2-reload/PCSG00202.lua`, `games/switch/danganronpa-v3/01001AB0140F2000.lua`, `games/switch/the-hundred-line/0100D9D021782000.lua`
 - **Typical encoding:** Shift-JIS on PS1/DS/PSP; UTF-8 or UTF-16LE on Vita/Switch.
 - **What to look for:** Danganronpa titles separate the active dialogue buffer from speaker IDs (a small integer indexing a character-name table) and use `<CLT N>` colour tags that should be stripped. Sound novels often keep a full-page text buffer; track the page/cursor index so only newly revealed text is emitted. Zero Escape Vita (`PCSG00020`) uses UTF-8 with `<N>` line breaks and `<K>`/`<P>`/`<F:...>` formatting tags (strip `<[^>]+>` after converting `<N>`), with a static struct holding the UTF-8 speaker pointer, box visibility flag, and dialogue box pixel rect.
 
@@ -49,3 +62,45 @@ Before searching memory from scratch, check whether the game shares an engine wi
 - **Reference scripts:** `games/switch/mahou-shoujo-no-majo-saiban/0100D20026E02000.lua`, `games/switch/star-ocean-2r/010065301A2E0000.lua`, `games/switch/super-mario-rpg/0100BC0018138000.lua`
 - **Typical encoding:** UTF-16LE (`System.String` has length at `+0x10` and UTF-16LE characters starting at `+0x14` on 64-bit Switch, or `+0x08`/`+0x0C` on 32-bit Vita).
 - **What to look for:** Check `python tools/agent.py hooks` first — 0xDC00's Agent scripts already cover a large number of Unity Switch/Vita games via TextMeshPro (`TMP_Text::set_text`) or Naninovel/Utage hooks. Strip Unity rich-text tags (`<color=...>`, `</color>`, `<size=...>`, `<ruby=...>`) before emitting.
+
+## HuneX
+
+- **Reference scripts:** `games/ps2/clannad/SLPM-66302.lua`, `games/ps2/ayakashibito/SLPM-66491.lua`, `games/ps2/tomoyo-after/SLPM-66611.lua`, `games/vita/tokeijikake-no-ley-line/PCSG01015.lua`
+- **Typical encoding:** Shift-JIS.
+- **What to look for:** A fixed buffer holds the raw message text alongside a state word whose bits indicate typing, waiting for input, and an active choice (`0x40` and `0x10` on PS2). On PS2, choice strings are spaced 100 bytes apart and the cursor stays `0xFFFF` until a direction is pressed. Messages can pause mid-sentence to sync with voice audio, so wait until the full line finishes. Speakers appear either inline (`【name】`) or as a separate image selected by an ID.
+
+## Regista
+
+- **Reference scripts:** `games/ps2/i-o/SLPM-66272.lua`, `games/ps2/h2o/SLPM-66921.lua`, `games/ps2/himawari/SLPM-55245.lua`
+- **Typical encoding:** Shift-JIS with `%` commands (`%N` for line breaks; `%K`, `%P`, `%O` for waits).
+- **What to look for:** A single message buffer pairs with a table of drawn characters listing each character's x position and width. Two adjacent bytes flag whether the window is hidden and whether the menu or backlog is open, while the message and choice remain in memory. Choices start with an active byte, followed by the cursor (`0xFF` until the d-pad highlights an option) and the option count.
+
+## Idea Factory / Otomate (STCM2)
+
+- **Reference scripts:** `games/ps2/hakuouki/SLPM-55064.lua`, `games/ps2/clock-zero/SLPM-55281.lua`
+- **Typical encoding:** Shift-JIS with `#` commands (`#n` for line breaks, `#Color[...]`, `#Speed[...]`).
+- **What to look for:** An array of windows stores each window's name, text, and state. The speaker sits in its own buffer with a visibility flag, and choices use two structs for state and options. Because the option count stays in memory after a choice closes, always check the active flag.
+
+## rUGP
+
+- **Reference scripts:** `games/vita/chaos-head-noah/PCSG00434.lua`
+- **Typical encoding:** Shift-JIS on the PS Vita.
+- **What to look for:** The executable stores class names and Japanese descriptions that reveal every window type in the game. Start from those names and follow the object tree: an object keeps the same ID across scenes and save loads, even when its memory address changes.
+
+## Higurashi Matsuri and Togainu no Chi (PS2)
+
+- **Reference scripts:** `games/ps2/higurashi-matsuri-kakera-asobi/SLPM-66913.lua`, `games/ps2/togainu-no-chi/SLPM-66856.lua`
+- **Typical encoding:** Shift-JIS with one-letter commands (`k` for wait, `r` for line break, `v` for voice, `b<reading>.<<base>>.` for furigana).
+- **What to look for:** The whole script is in memory, and a scene object holds the layout of the drawn characters.
+
+## KAG3 / Kirikiri port (PS2)
+
+- **Reference scripts:** `games/ps2/fate-stay-night-realta-nua/SLPM-66512.lua` (`SLPM-66513.lua` is a copy)
+- **Typical encoding:** Shift-JIS with `%` commands and `%[base%:reading%]` furigana.
+- **What to look for:** Lines append to a single buffer until the page fills, so emit only newly added text. Text size is a user setting that shifts every character's position.
+
+## Scripts with no shared engine
+
+No other script here is known to share an engine with these games. Another title from the same developer might, so check the script first, but expect to search memory from scratch: `amagami`, `aoi-shiro`, `ar-tonelico`, `canvas`, `canvas-2`, `cartagra`, `duel-savior-destiny`, `ef`, `eien-no-aselia`, `eve-burst-error-plus`, `kimi-ga-nozomu-eien`, `kira-kira`, `koihime-musou`, `littlewitch-romanesque`, `otome-wa-boku-ni-koishiteru`, `phantom-of-inferno`, `quartett`, `school-days`, `shadow-hearts`, `shuffle`, `silent-hill-2`, `soul-link`, `super-robot-taisen-og`, `toheart`, `toheart-2`, `utawarerumono`, and `wind` in `games/ps2/`, plus `white-album-2` in `games/vita/`.
+
+A few pairs are worth comparing. Metal Gear Solid 2 and 3 (`metal-gear-solid-2`, `metal-gear-solid-3`) work almost identically, each using a `.charset`. Kira Kira renders text the same way as Kimi ga Nozomu Eien at different addresses. The two Littlewitch games, Quartett! and Littlewitch Romanesque, share nothing.

@@ -40,7 +40,9 @@ PlayStation and PS2 folders have 25 examples.
   enough; a hook on the routine that draws one character gives exact positions.
 - **PS2, Dreamcast**: no hooks, so everything is read from memory each frame: find the
   message buffer, a value that says how much is shown or whether the window is open, and
-  where the box is.
+  where the box is. LunaHook's PS2 entries are still useful, because many give the address of
+  the text itself. The buttons for the menu, the backlog and hiding the window differ from game
+  to game, so try each once and write them down.
 - **3DS, DS**: games are ARM code. A hook on the function that sets a message (its
   argument a pointer to the text, often UTF-16) is the usual way; bind it to the build by
   checking a few instruction words, as the 3DS scripts do.
@@ -51,8 +53,10 @@ PlayStation and PS2 folders have 25 examples.
   and LunaHook `vita3k_1.cpp` `0x80xxxxxx` addresses must be rebased to `reader.base`. If a
   Vita hook does not fire in Vita3K, pivot quickly to `agent.py text-diff` and a hookless
   (`-- reader: no hooks`) frame read from `reader.module("data")`, which is fast and also works
-  on real hardware. Vita3K does not support save states (`agent.py verify` skips the save-state
-  check automatically).
+  on real hardware. If `reader.module("data")` gives nothing, count from `reader.base`.
+  Vita3K does not support save states (`agent.py verify` skips the save-state check
+  automatically), so save in the game itself, close it and continue from there: this also shows
+  whether the script reads a loaded game.
 - **Switch**: games are ARM64 code loaded at `reader.base`. Many read memory from
   `reader.on_frame` and hook nothing (`-- reader: no hooks`); where a hook is used, the object
   is usually in `x0` and its arguments from `x1`. A game built on an engine (Unity, RE Engine,

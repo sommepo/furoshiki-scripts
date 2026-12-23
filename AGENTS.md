@@ -10,6 +10,19 @@ When you are asked to add support for a game, follow the steps below from start 
 need nothing but Furoshiki, Python 3.9 or newer, and the user's own dump of the game. They work
 on Windows, Linux and macOS. Nothing here downloads games, BIOS files, keys or firmware.
 
+## What "done" means
+
+A script is ready to submit once you have verified all of the following in the running game (steps 3
+to 6 explain how). If anything is missing, state it in the report.
+
+1. From a new game, each line is emitted once, in full, when it appears, with its speaker and furigana.
+2. If the game has choices, at least one is emitted as a choice and cursor movement is tracked.
+3. `lookups` passes on every kind of page the game has, and the screenshots show the highlight on the word.
+4. `lookups --none` passes under the menu, backlog, save screen, and hidden message window.
+5. Reading continues after those screens close and in a game loaded from an in-game save.
+6. A recording replays as `same`, and `check.py` reports 0 problems.
+7. The report quotes lines from `watch` and the output of both `lookups` commands.
+
 ## Rules
 
 - **Never commit anything taken from a game**: dumps, extracted files, text, screenshots,
@@ -39,12 +52,14 @@ on Windows, Linux and macOS. Nothing here downloads games, BIOS files, keys or f
 ## 1. What you need from the user
 
 - The path to their dump of the game (a disc image or a cartridge or package file).
-- Where Furoshiki is (its folder). It must be **version 0.3.2 or newer**: older versions lack
-  the commands below.
-- That the console's BIOS or firmware is already set up in Furoshiki, where the console needs
-  one (PlayStation, PS2, PS Vita, and the Switch's keys). If a game does not start, ask them to
-  start it once from Furoshiki itself and fix what it says.
-- For a Switch game, that their Furoshiki has a Switch core: the published releases do not.
+- Furoshiki's folder. It must be **version 0.3.2 or newer** (older versions lack the commands
+  below); replaying a recording (step 5) needs 0.7 or newer. Furoshiki also needs a Japanese
+  dictionary installed for word lookups.
+- Confirmation that any required BIOS or firmware is set up in Furoshiki (PlayStation, PS2, PS
+  Vita, and Switch keys). If a game fails to start, ask the user to launch it once in Furoshiki
+  and fix any error it shows.
+- For a Switch game, confirmation that their Furoshiki build includes a Switch core, since
+  published releases do not.
 
 Ask for what you were not given. Then:
 
@@ -70,10 +85,13 @@ python tools/agent.py hooks
 If `hooks` says no local hooks folder is present yet, fetch them once into `.agent/hooks/` (ignored
 by Git) with `python tools/agent.py fetch-hooks`, then run `hooks` again.
 
-If a converted hook matches, `--draft games/<console>/<game>/<ID>.lua` writes a starter Lua file
-you can load immediately with `try`, then refine for build checks, speakers, choices, and
-`reader.layout`. Even when an Agent `.js` script is too custom for automatic conversion, reading
-its hook address, register, and control-code logic saves most of the reverse-engineering work.
+If a line starts with `[core-hooks.json]`, Furoshiki has converted that entry, and passing
+`--draft games/<console>/<game>/<ID>.lua` writes a starter Lua file you can load with `try`. You
+still need to add the build check, speakers, choices, and `reader.layout`. Files downloaded by
+`fetch-hooks` are not converted, so `--draft` cannot use them directly. Read them anyway: the
+address, register, and control codes save search time. PS2 and Dreamcast
+cores run no hooks: there, use a code hook only as a clue to where the text is kept, and read the text
+from `reader.on_frame`.
 **Whenever a script is adapted from Agent or LunaHook, preserve the source project and the
 original script's `@author` credit in the top comment of the `.lua` file.**
 
@@ -130,7 +148,12 @@ the line and then stood still: the pointer to the current message, the count of 
 the window's state. `read` and `lua` (any expression of the script API, run in the game) check what
 each is.
 
-When `find` finds nothing for a line that is plainly on screen, the game numbers its
+When `find` finds nothing for text clearly visible on screen, first check whether it is real text.
+Words in an opening, prologue, or title are often part of a video or image, so no search will find
+them. Try a line from the normal message window instead. If that matches, the first line is likely
+a video or image; note it in the report and move on.
+
+If a line in the message window is not found either, the game numbers its
 characters in a font of its own. Its script then needs a **character table**,
 `<ID>.charset` beside the script: UTF-8 text that says which character each of the game's
 codes stands for, which the script reads with `reader.data("charset")`. The tables in
@@ -163,11 +186,16 @@ the game in lower case with hyphens, as its usual romanised or English name (`si
   do, and `error(...)` when one differs;
 - the reading itself: on the PS2 and the Dreamcast from `reader.on_frame` only; elsewhere a
   frame callback or a hook. Emit a line once, when the game shows it, never earlier; the
-  speaker in `speaker`; choices with `channel = "choice"`;
+  speaker in `speaker`; choices with `channel = "choice"`, after the message that stands under
+  them, because a message that arrives later takes the choice away;
+- a visibility check separate from the text buffer itself. Games often leave the last message or
+  choice count in memory after the window closes. Find the visibility flags for the window, menu,
+  backlog, and full-screen overlays (`docs/findings.md`), and call `reader.layout(window, nil)`
+  whenever text is covered or hidden;
 - where the text is, `reader.layout`: the box and each character's cell, so that the player
   can point at a word on the game's picture. This is expected of every script, not an extra.
   The game seldom keeps the places itself: they usually follow from where the box is, the size
-  of a character's cell and where the rows break, measured from pictures (`agent.py snap`) and
+  of a character's cell and where the rows break, measured from pictures (`agent.py shot`) and
   checked against several lines, as the scripts of the same console do. Only when they cannot
   be found, say why in a header line, `-- reader: no layout <why>`, and in the report.
 
@@ -191,18 +219,18 @@ python tools/agent.py watch 30                                 # each line as it
   line with a speaker and the answers of a choice: `python tools/agent.py status --all` lists
   the text on screen with each cell, and a picture taken at the same moment shows whether they
   match.
-- **Look up a word split across two rows.** Point at its first character in the picture.
-  Check the whole word appears in the popup and the highlight follows both rows. Check
-  furigana after the wrap and make sure separate answers stay separate. If no example
-  comes up, replay a made-up split such as 学 at the end of one row and 校 on the next,
-  and say which test you ran.
-  - A visual wrap only moves the next glyph to a new row. Keep 学校 together in one
-    `reader.emit`, with one cell per character. Adding `\n` stops lookup at 学. Omit its
-    `false` cell too, and count ruby offsets in the joined text.
-  - Keep genuine paragraph breaks and separate choices. Prefer the game's own wrap
-    marker. If it uses one code for both, check examples of full rows, blank lines and
-    indents before deciding which to join. If the word arrives in separate events,
-    check when the script emits each part. Removing a newline cannot join two events.
+- text outside the message window is also read (full pages, centered text on black screens,
+  letters, phones), or the report notes it is not.
+
+Then run the checks in [docs/checking.md](docs/checking.md) to catch bugs that `watch` misses:
+
+```sh
+python tools/agent.py lookups --pictures .agent/shots   # on each kind of page
+python tools/agent.py lookups --none                    # under each menu and with the window hidden
+```
+
+These checks cover words split across two rows, text left clickable under menus, and games loaded
+from an in-game save.
 
 Fix and `try` again until it holds. Read as far into the game as is reasonable (at least
 the first scenes), and note what you could not reach.
@@ -230,13 +258,13 @@ python tools/agent.py stop
 (`reader.emit` from `reader.on_frame` or `reader.hook`), an action that changes nothing, and a
 names dictionary that is not for a script of its folder; passing it does not show that the
 script works, only the game does. A warning (a script without a layout and no
-`-- reader: no layout` line) is to be fixed or explained. Make a branch named after the game,
-commit only the script (and a data file it asks for, if it is not taken from the game), and
-write the report for the user: the game and its ID, the build, what is read, whether the
+`-- reader: no layout` line) is to be fixed or explained. Make a branch named after the game and commit only the script, its recordings, and any required data
+file not taken from the game. Then write the report for the user: the game and its ID, the build, what is read, whether the
 characters' places on screen are given (and if not, why), what was seen and how far, what is
-not covered. The report quotes **at least five lines exactly as `python tools/agent.py watch`
-printed them** while you played (with their speakers, and a choice if the part played has
-one): this is what shows that the script reads the game. Before you send it, read the report
+not covered. The report must quote **at least five lines exactly as `python tools/agent.py watch` printed them**
+while playing (including speakers, and a choice if reached), plus the final line printed by each
+`lookups` run and the page or menu tested.
+This is what shows that the script reads the game. Before you send it, read the report
 against the script line by line: every claim in it must be something the script does and you
 saw. A pull request without those lines is not merged.
 
@@ -253,8 +281,9 @@ merged, and CI refuses a pull request that edits it.
 Before finishing, pause and ask whether you learned anything that will save time on **future** games.
 If so, donate a short (2 to 4 line) entry to the right doc file rather than bloating `AGENTS.md`:
 
-- **Per-engine patterns** (text encoding, control codes, speaker tables, buffer layouts) go in
-  [docs/engines.md](docs/engines.md), with your script added to that engine's reference list.
+- **Per-engine patterns** (the files that give the engine away, text encoding, control codes, speaker
+  tables, buffer layouts) go in [docs/engines.md](docs/engines.md), with your script added to that
+  engine's reference list. Add the script even when its engine is new or unknown.
 - **Per-console quirks** (launch/firmware notes, register conventions, hook vs frame-read tradeoffs)
   go in [docs/consoles.md](docs/consoles.md).
 - **General workflow tips and common traps** go in [docs/findings.md](docs/findings.md).
@@ -271,6 +300,7 @@ description so the tooling keeps improving.
 | `scripts/<console>/` | Made from `games/` by CI: what Furoshiki installs from, with each console's `index.json`. Never edited by hand |
 | `docs/script-api.md` | Everything a script can call |
 | `docs/consoles.md` | Each console's processor, screen space, quirks and usual encodings |
+| `docs/checking.md` | How to check a script in the game: lookups, covered text, a continued game |
 | `docs/engines.md` | Common VN/JRPG engines, control codes and reference scripts |
 | `docs/findings.md` | Reusable cross-console workflow tips, memory-search techniques and traps |
 | `tools/agent.py` | Drives Furoshiki while a script is written (`--help`) |

@@ -24,11 +24,13 @@ which Furoshiki opens when it is started with READER_DESKTOP_CONTROL set: `start
     python tools/agent.py try games/psp/steins-gate/ULJM05887.lua   # into Furoshiki, reloaded
     python tools/agent.py verify games/psp/steins-gate/ULJM05887.lua # automated smoke check
     python tools/agent.py watch 60            # each line the script reads, for 60 seconds
+    python tools/agent.py lookups             # clicks words in every text on screen
+    python tools/agent.py lookups --none      # under a menu: nothing may be left to click
     python tools/agent.py send "COMMAND ..."  # any command of the channel
     python tools/agent.py stop                # quits Furoshiki
 
 What it keeps between runs (where Furoshiki is, its process, the snaps) is in `.agent/` at
-the top of this repository, which Git ignores. Nothing here goes on the network.
+the top of this repository, which Git ignores. Only `fetch-hooks` uses the network, to download.
 """
 import argparse
 import io
@@ -597,7 +599,10 @@ def cmd_hooks(args):
     if not found_any:
         print(f"No Agent scripts or LunaHook entries matched '{query}' in {[str(d) for d in dirs]}.")
         print("Proceed to Step 2 (docs/engines.md and memory search with find / text-diff).")
-    elif args.draft and first_converted is not None:
+    elif args.draft and first_converted is None:
+        raise SystemExit("No draft written: --draft needs a converted entry in core-hooks.json, "
+                         "and the matches above are raw source files. Read them for the address and what it holds.")
+    elif args.draft:
         out_path = Path(args.draft).expanduser().resolve()
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(draft_lua_from_hook(first_converted, query, first_author), encoding="utf-8")
@@ -757,6 +762,131 @@ def cmd_verify(args):
             print(f"  - {msg}")
         sys.exit(1)
     print("\nOK: no issues detected.")
+
+
+def is_kanji(ch):
+    return "\u4e00" <= ch <= "\u9fff" or ch == "\u3005"
+
+
+def placed_texts(now):
+    """The texts on screen that have places: (window, text, the characters that have a cell)."""
+    out = []
+    for t in now.get("texts", []):
+        cells = [c for c in t.get("characters", []) if c.get("cell")]
+        if cells:
+            out.append((str(t.get("window")), t.get("text") or "", cells))
+    return out
+
+
+def characters_to_click(text, cells):
+    """The number of rows, and the first and last kanji of each (its first letter without any)."""
+    rows = {}
+    for c in cells:
+        rows.setdefault((c.get("row"), round(c["cell"][1])), []).append(c)
+    chosen = []
+    for row in rows.values():
+        kanji = [c for c in row if is_kanji(text[c["offset"]])]
+        letters = [c for c in row if text[c["offset"]].isalnum()]
+        for c in [kanji[0], kanji[-1]] if kanji else letters[:1]:
+            if c not in chosen:
+                chosen.append(c)
+    return len(rows), chosen
+
+
+def marked_characters(text, cells, marks):
+    """The characters whose middle is inside one of the popup's marks."""
+    out = ""
+    for c in cells:
+        x, y = c["cell"][0] + c["cell"][2] / 2, c["cell"][1] + c["cell"][3] / 2
+        if any(m[0] - 1 <= x <= m[0] + m[2] + 1 and m[1] - 1 <= y <= m[1] + m[3] + 1 for m in marks):
+            out += text[c["offset"]]
+    return out
+
+
+def close_popup(channel):
+    """A click beside an open popup closes it and does not reach the game."""
+    if (status(channel).get("popup") or {}).get("open"):
+        ask("click 1 1", channel)
+        time.sleep(0.2)
+
+
+def look_up(channel, window, text, offset, wait):
+    """Click one character where it is now (a page can scroll). None when the text is gone, else
+    "ok", "none" (no entry in the dictionary) or "FAIL", the characters marked, and the popup's text."""
+    def cells_now(now):
+        return next((cells for w, words, cells in placed_texts(now) if w == window and words == text), [])
+
+    place = next((c["cell"] for c in cells_now(status(channel)) if c["offset"] == offset), None)
+    if not place:
+        return None
+    x, y, w, h = place
+    ask(f"click {x + w / 2} {y + h / 2}", channel)
+    time.sleep(wait)
+    now = status(channel)
+    popup = now.get("popup") or {}
+    hit = marked_characters(text, cells_now(now), (now.get("overlay") or {}).get("marks", []))
+    found = " ".join((popup.get("text") or "").split())[:40]
+    if popup.get("open") and text[offset] in hit:
+        return "ok", hit, found
+    # The second character of a compound often has no entry of its own.
+    return "none" if found.startswith("No entry for " + text[offset]) else "FAIL", hit, found
+
+
+def cmd_lookups(args):
+    channel = Channel()
+    texts = placed_texts(status(channel))
+
+    if args.none:
+        for window, text, cells in texts:
+            print(f"[{window}] {len(cells)} characters are still clickable: {text[:40]!r}")
+        if texts:
+            print("FAIL: clear the layout with reader.layout(window, nil) while text is covered or hidden.")
+            sys.exit(1)
+        print("OK: nothing on screen is clickable.")
+        return
+
+    if not texts:
+        raise SystemExit("No text on screen has a layout (reader.layout), so there is nothing to click.")
+    pictures = Path(args.pictures).expanduser().resolve() if args.pictures else None
+    if pictures:
+        pictures.mkdir(parents=True, exist_ok=True)
+    clicked = failed = unknown = 0
+    for number, (window, text, cells) in enumerate(texts, 1):
+        rows, chosen = characters_to_click(text, cells)
+        print(f"[{window}] {rows} row(s), {len(cells)} characters")
+        name = re.sub(r"[^A-Za-z0-9]+", "_", window).strip("_") or "text"
+        path = pictures / f"lookup-{number}-{name}.png" if pictures else None
+        pictured = False
+        for c in chosen:
+            char = text[c["offset"]]
+            result = look_up(channel, window, text, c["offset"], args.wait / 1000)
+            if result and result[0] == "FAIL":
+                # The popup of the lookup before may have covered the character: close it, try again.
+                close_popup(channel)
+                result = look_up(channel, window, text, c["offset"], args.wait / 1000)
+            if not result:
+                print(f"  gone {char}: text disappeared before it could be clicked")
+                continue
+            verdict, hit, found = result
+            clicked += 1
+            unknown += verdict == "none"
+            failed += verdict == "FAIL"
+            print(f"  {verdict:4} {char} -> {hit or '-'} | {found}")
+            if verdict == "ok" and path:
+                ask(f"grab {path}", channel)
+                pictured = True
+        if pictured:
+            print(f"  picture: {path}")
+    close_popup(channel)
+    if clicked > failed + unknown:
+        print("Check a screenshot too: the highlight must sit on the drawn word (--pictures).")
+    print(f"{clicked} lookups in {len(texts)} text(s), {unknown} with no entry, {failed} failed")
+    if not clicked:
+        raise SystemExit("Nothing was clicked: the text on screen has no kanji or letters. Try another line.")
+    if unknown == clicked:
+        print("No lookup found a word: verify a dictionary is installed in Furoshiki and the text is correct.")
+    if failed or unknown == clicked:
+        sys.exit(1)
 
 
 def cmd_read(args):
@@ -932,6 +1062,13 @@ def main():
     p.add_argument("--skip-state", action="store_true", help="skip savestate save/load check")
     p.add_argument("--force", action="store_true")
     p.set_defaults(run=cmd_verify)
+
+    p = sub.add_parser("lookups", help="click words in the text on screen, or check that nothing can be clicked")
+    p.add_argument("--none", action="store_true",
+                   help="expect nothing to click: under a menu, the backlog or a full screen, or with the window hidden")
+    p.add_argument("--pictures", metavar="FOLDER", help="save a picture of the last word found in each text")
+    p.add_argument("--wait", type=float, default=700, help="milliseconds to wait for each popup")
+    p.set_defaults(run=cmd_lookups)
 
     p = sub.add_parser("read", help="bytes of the game's memory")
     p.add_argument("address")

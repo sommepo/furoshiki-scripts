@@ -1,0 +1,10 @@
+-- reader: no hooks
+-- reader: console lucifen
+-- reader: title 俺たちに翼はない (Oretachi ni Tsubasa wa Nai)
+-- reader: reads Dialogue, speakers, narration and choices
+-- reader: version The first PC release (2009, disc)
+-- reader: uses lucifen
+--
+-- Oretachi ni Tsubasa wa Nai -under the innocent sky.- (Navel, 2009), played in the Lucifen core.
+-- Read by the engine's script, engine-lucifen.lua, with nothing of its own. The verses of the
+-- prologue and the chapter titles are pictures: they are not read.

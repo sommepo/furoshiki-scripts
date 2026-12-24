@@ -25,13 +25,38 @@ local FROM_NOVEL = 0x02054EE8 -- the novel's narration (the lower screen)
 local FROM_TALK = 0x0204DB34  -- the talk window above, with a name box
 local TALK_CALL = 0x0204DB30  -- the talk window's call: its object (r5) holds the name at +0xAD
 
+-- The instructions this script counts on. The script starts before the game does, and the game
+-- unpacks its own code first, so they are looked at when a hook is reached, not here. Another
+-- release has others there: nothing is read of it, and the log says so.
+local expected, verified, refused = {}, false, false
+
 local function check(addr, word)
-    local v = mem.u32(addr)
-    if v ~= word then
-        error(string.format("this profile is for BSKJ's first release: %08X holds %08X, not %08X",
-            addr, v or 0, word))
-    end
+    expected[#expected + 1] = { addr, word }
 end
+
+local function this_release()
+    if verified then return true end
+    for _, one in ipairs(expected) do
+        local v = mem.u32(one[1])
+        if v ~= one[2] then
+            if not refused then
+                refused = true
+                reader.log(string.format("this profile is for BSKJ's first release: %08X holds %08X, not %08X",
+                    one[1], v or 0, one[2]))
+            end
+            return false
+        end
+    end
+    verified = true
+    return true
+end
+
+local function hook(addr, run)
+    reader.hook(addr, function(cpu)
+        if this_release() then run(cpu) end
+    end)
+end
+
 check(SET_TEXT, 0xE92D000F)
 check(TALK_CALL, 0xE12FFF34)
 check(FROM_NOVEL - 4, 0xE12FFF34)
@@ -156,7 +181,7 @@ local function new_page(keep)
     end
 end
 
-reader.hook(DRAW_GLYPH, function(cpu)
+hook(DRAW_GLYPH, function(cpu)
     if cpu.lr ~= FROM_TYPER then return end
     local line = lines[typing[cpu.r5] or ""]
     if not line then return end
@@ -215,7 +240,7 @@ local function flush_rows()
     end
 end
 
-reader.hook(PUT_ROW, function(cpu)
+hook(PUT_ROW, function(cpu)
     local from = cpu.lr
     if from ~= FROM_CHOICE and from ~= FROM_FILE then
         if from ~= FROM_FILE_LIST and from ~= FROM_FILE_PAGE and not reported[from] then
@@ -230,14 +255,14 @@ reader.hook(PUT_ROW, function(cpu)
     rows.list[#rows.list + 1] = joined(clean(characters(cpu.r1, 256, from == FROM_FILE)))
 end)
 
-reader.hook(TALK_CALL, function(cpu)
+hook(TALK_CALL, function(cpu)
     -- "&淳平"; "&HERO" (Latin letters) is the narrator's voice in the escape rooms, shown
     -- with no name box.
     local name = joined(characters(cpu.r5 + 0xAD, 16)):gsub("^&", "")
     speaker = (name ~= "" and not name:match("^[%w_]+$")) and name or nil
 end)
 
-reader.hook(SET_TEXT, function(cpu)
+hook(SET_TEXT, function(cpu)
     local from = cpu.lr
     shown_choice = nil
     local chars = clean(characters(cpu.r1))

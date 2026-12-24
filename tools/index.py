@@ -43,9 +43,9 @@ from pathlib import Path
 
 FORMAT = 1
 NAME = re.compile(r"^((?=[A-Z-]*[0-9])[A-Z0-9][A-Z0-9-]{3,15}|[A-Z]{4})\.lua$")
-# A PC engine game's name (system4, bgi): capitals, digits and underscores, four to 32.
+# A PC engine game's name (system4, bgi, lucifen): capitals, digits and underscores, four to 32.
 ENGINE_GAME = re.compile(r"^([A-Z0-9][A-Z0-9_]{3,31})\.lua$")
-ENGINE_CONSOLES = {"system4", "bgi"}
+ENGINE_CONSOLES = {"system4", "bgi", "lucifen"}
 HEADER = re.compile(r"^--\s*reader:\s*(\S+)\s+(.*?)\s*$")
 DATA = re.compile(r"""reader\.data\(\s*["']([A-Za-z0-9_.-]+)["']\s*\)""")
 NAMES = re.compile(r"^names-[a-z0-9][a-z0-9-]*\.zip$")

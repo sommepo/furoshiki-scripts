@@ -14,6 +14,7 @@ List the files on the disc or in the installed game first. They tell you more th
 | `SCRIPT.PAK`, `FONT.PAK`, `BGCG.PAK` | Prototype |
 | `BG.AFS`, `CHR.AFS`, `EV.AFS`, `MAC.AFS` | Regista (other developers also use AFS archives) |
 | `global-metadata.dat` | Unity |
+| `SCRIPT.LPK` and other `*.LPK` (PC) | Lucifen |
 
 ## KID / 5pb. / MAGES. (Infinity, Science Adventure, Navel Vita ports)
 
@@ -98,6 +99,12 @@ List the files on the disc or in the installed game first. They tell you more th
 - **Reference scripts:** `games/ps2/fate-stay-night-realta-nua/SLPM-66512.lua` (`SLPM-66513.lua` is a copy)
 - **Typical encoding:** Shift-JIS with `%` commands and `%[base%:reading%]` furigana.
 - **What to look for:** Lines append to a single buffer until the page fills, so emit only newly added text. Text size is a user setting that shifts every character's position.
+
+## Lucifen (PC)
+
+- **Reference scripts:** `engines/lucifen/lucifen/engine-lucifen.lua`, which reads the games, and `games/lucifen/oretachi-ni-tsubasa-wa-nai/ORE_TUBA.lua`, which only gives a game its title and asks for the engine script.
+- **Typical encoding:** UTF-8, as the core gives it.
+- **What to look for:** Played in Furoshiki's Lucifen core, which has no processor to hook. The core shows a block of memory with each line, its speaker, its choices and every character's place, so a new game should need only a title script with `-- reader: uses lucifen`. Only Oretachi ni Tsubasa wa Nai has been tried.
 
 ## Scripts with no shared engine
 

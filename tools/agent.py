@@ -207,7 +207,8 @@ def cmd_start(args):
 
 # A console's key in Furoshiki and its folder here.
 FOLDERS = {"ps1": "ps1", "ps2": "ps2", "psp": "psp", "dc": "dreamcast", "3ds": "3ds",
-           "nds": "nds", "psvita": "vita", "switch": "switch", "system4": "system4", "bgi": "bgi"}
+           "nds": "nds", "psvita": "vita", "switch": "switch", "system4": "system4", "bgi": "bgi",
+           "lucifen": "lucifen"}
 
 
 def summary(now, channel=None):

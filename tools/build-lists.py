@@ -56,7 +56,8 @@ def wanted():
 
 NAMES = {"ps1": "PlayStation", "ps2": "PlayStation 2", "psp": "PSP", "dreamcast": "Dreamcast",
          "3ds": "Nintendo 3DS", "nds": "Nintendo DS", "vita": "PS Vita",
-         "switch": "Nintendo Switch", "system4": "System 4 (PC)", "bgi": "BGI (PC)"}
+         "switch": "Nintendo Switch", "system4": "System 4 (PC)", "bgi": "BGI (PC)",
+         "lucifen": "Lucifen (PC)"}
 
 
 def catalogues():

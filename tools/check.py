@@ -30,11 +30,11 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONSOLES = {"ps1", "ps2", "psp", "dreamcast", "3ds", "nds", "vita", "switch", "system4", "bgi"}
+CONSOLES = {"ps1", "ps2", "psp", "dreamcast", "3ds", "nds", "vita", "switch", "system4", "bgi", "lucifen"}
 NAME = re.compile(r"^((?=[A-Z-]*[0-9])[A-Z0-9][A-Z0-9-]{3,15}|[A-Z]{4})\.lua$")
-# A PC engine game's name (system4, bgi): capitals, digits and underscores, four to 32.
+# A PC engine game's name (system4, bgi, lucifen): capitals, digits and underscores, four to 32.
 ENGINE_GAME = re.compile(r"^([A-Z0-9][A-Z0-9_]{3,31})\.lua$")
-ENGINE_CONSOLES = {"system4", "bgi"}
+ENGINE_CONSOLES = {"system4", "bgi", "lucifen"}
 HEADER = re.compile(r"^--\s*reader:\s*(\S+)\s+(.*?)\s*$")
 DATA = re.compile(r"""reader\.data\(\s*["']([A-Za-z0-9_.-]+)["']\s*\)""")
 SLUG = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -45,7 +45,7 @@ API = re.compile(r"^--\s*reader:\s*api\s+(\d+)", re.M)
 CALLBACK = re.compile(r"reader\.(?:on_frame|hook)\s*\(")
 WRITES = re.compile(r"mem\.w(?:8|16|32|64)\s*\(")
 # A recording of what a script read in one play session, replayed as its test (docs/recordings.md).
-RECORDING = re.compile(r"^[A-Za-z0-9-]+\.[a-z0-9-]+\.rec$")
+RECORDING = re.compile(r"^[A-Za-z0-9_-]+\.[a-z0-9-]+\.rec$")
 LOCAL_FUNCTION = re.compile(r"\blocal\s+function\s+([A-Za-z_]\w*)")
 
 

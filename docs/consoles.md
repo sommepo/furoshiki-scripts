@@ -54,6 +54,8 @@ PlayStation and PS2 folders have 25 examples.
   Vita hook does not fire in Vita3K, pivot quickly to `agent.py text-diff` and a hookless
   (`-- reader: no hooks`) frame read from `reader.module("data")`, which is fast and also works
   on real hardware. If `reader.module("data")` gives nothing, count from `reader.base`.
+  The core takes a `.vpk`, a `.zip` or a dumped folder (with `sce_sys/package/work.bin`), not a `.pkg`.
+  A game without a script stops at a question about OCR: `agent.py send "key Escape"` goes on.
   Vita3K does not support save states (`agent.py verify` skips the save-state check
   automatically), so save in the game itself, close it and continue from there: this also shows
   whether the script reads a loaded game.

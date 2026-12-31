@@ -15,6 +15,7 @@ Keep this file scalable:
 - **Text in memory may not be on screen:** Games often leave the last message, choice count, or finished page in memory after the window closes or a menu opens. Always gate each text on a flag that confirms it is visible.
 - **Unsearchable lines may be video or images:** Openings, prologues, titles, and nameplates are often pre-rendered. Check the game's files for videos and watch a new game run without skipping before searching memory. Image-based speaker names usually have a numeric ID in memory that you can map to a name table.
 - **LunaHook or Agent addresses from a sister release can still help:** One worked directly for another PS2 edition of ef. For a different game, look near the same structures, but locate every address fresh.
+- **Check for missed lines against the game's own script:** When the script file can be walked, read on fast for a few minutes, then compare it with the `lines` table of Furoshiki's `reader.db`. A line that is missing between two that were read is a bug `watch` does not show: a delay before reading that a quick press beats, or a character the game adds or leaves out when it draws.
 - **Reaching a choice:** Auto mode waits for voices and is slow. Press confirm at full speed (`agent.py send "speed 0"`, and `"speed 100"` for normal speed again), save states often, and check a screenshot at a choice before pressing: some games highlight no option at first, while others pick the first at once.
 
 ## Layout and Lua API gotchas

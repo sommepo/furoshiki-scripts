@@ -1,0 +1,398 @@
+furoshiki-recording 1
+game C7KJ
+script C7KJ.lua
+cpu 2 1 ffffffff
+load 30917
+r 200de60 4 24009fe5
+r 200de64 4 bc1ec0e1
+r 200de68 4 1080bde8
+r 200de78 4 fc9a0502
+f 30917
+r 209accc 4 a0cc0902
+r 205994c 4 98000000
+r 209cd36 2 7021
+r 2059afc 72 518254824e944f91cc82a082cc82fa93a982e7826381ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 2059c77 1 00
+r 20594c4 1 5a
+t {"channel":"dialogue","speaker":"","text":"２５年前のあの日から…","id":"1124dfc27c903a28","window":"story"}
+l 4651a98dfc8f60d5 11 story
+f 31167
+r 2059afc 72 feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+c story
+f 31173
+r 205994c 4 9a000000
+r 209cd38 2 82b1
+f 31179
+r 205994c 4 9c000000
+r 209cd3a 2 82cc
+f 31185
+r 205994c 4 9e000000
+r 209cd3c 2 9387
+f 31191
+r 205994c 4 a0000000
+r 209cd3e 2 82cc
+f 31197
+r 205994c 4 a2000000
+r 209cd40 2 8e9e
+f 31203
+r 205994c 4 a4000000
+r 209cd42 2 8ad4
+f 31209
+r 205994c 4 a6000000
+r 209cd44 2 82cd
+f 31215
+r 205994c 4 a8000000
+r 209cd46 2 8141
+f 31216
+r 205994c 4 ac000000
+r 209cd4a 2 020e
+f 31243
+r 205994c 4 b4000000
+r 209cd52 2 7014
+f 31248
+r 205994c 4 b6000000
+r 209cd54 2 8e4b
+f 31254
+r 205994c 4 b8000000
+r 209cd56 2 82d1
+f 31260
+r 205994c 4 ba000000
+r 209cd58 2 82c2
+f 31266
+r 205994c 4 bc000000
+r 209cd5a 2 82a2
+f 31272
+r 205994c 4 be000000
+r 209cd5c 2 82c4
+f 31278
+r 205994c 4 c0000000
+r 209cd5e 2 8e7e
+f 31284
+r 205994c 4 c2000000
+r 209cd60 2 82dc
+f 31290
+r 205994c 4 c4000000
+r 209cd62 2 82c1
+f 31296
+r 205994c 4 c6000000
+r 209cd64 2 82bd
+f 31302
+r 205994c 4 c8000000
+r 209cd66 2 82dc
+f 31308
+r 205994c 4 ca000000
+r 209cd68 2 82dc
+f 31314
+r 205994c 4 cc000000
+r 209cd6a 2 8163
+f 31315
+r 205994c 4 d4000000
+r 209cd72 2 7021
+r 2059afc 72 b182cc828793cc829e8ed48acd824181ffffffffffffffffffffffffffffffffffffffff4b8ed182c282a282c4827e8edc82c182bd82dc82dc826381ffffffffffffffffffffffff
+r 2059c77 1 01
+r 2059b72 2 1300
+r 2059b74 2 2700
+r 2059c62 1 01
+r 2059b92 2 8354
+t {"channel":"dialogue","speaker":"","text":"この島の時間は、\n錆びついて止まったまま…","ruby":[[9,1,"サ"]],"id":"cf5787e5bd46927f","window":"story"}
+l 80844a8ea0e5508e 21 story
+f 32495
+r 2059afc 72 feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+c story
+f 32496
+r 205994c 4 dc000000
+r 209cd7a 2 0001
+f 32561
+r 205994c 4 de000000
+r 209cd7c 2 700c
+f 32563
+r 205994c 4 e4000000
+r 209cd82 2 0402
+f 32589
+r 205994c 4 ea000000
+r 209cd88 2 7017
+f 32592
+r 205994c 4 f4000000
+r 209cd92 2 0000
+f 32656
+r 205994c 4 f8000000
+r 209cd96 2 03f5
+f 32670
+r 205994c 4 03010000
+r 209cda1 2 0005
+f 32684
+r 205994c 4 05010000
+r 209cda3 2 8e9e
+f 32690
+r 205994c 4 07010000
+r 209cda5 2 82f0
+f 32696
+r 205994c 4 09010000
+r 209cda7 2 8163
+f 32697
+r 205994c 4 0d010000
+r 209cdab 2 020e
+f 32729
+r 205994c 4 0f010000
+r 209cdad 2 96c2
+f 32735
+r 205994c 4 11010000
+r 209cdaf 2 82e7
+f 32741
+r 205994c 4 13010000
+r 209cdb1 2 82b9
+f 32747
+r 205994c 4 15010000
+r 209cdb3 2 8163
+f 32748
+r 205994c 4 19010000
+r 209cdb7 2 7021
+r 2059afc 72 9e8ef0826381c296e782b9826381ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+r 2059c77 1 00
+t {"channel":"dialogue","speaker":"","text":"時を…鳴らせ…","id":"40b5c3b785bd14a4","window":"story"}
+l 3c8f79127eef5208 7 story
+f 32956
+r 2059afc 72 feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+c story
+f 32957
+r 205994c 4 1d010000
+r 209cdbb 2 020e
+f 32989
+r 205994c 4 1f010000
+r 209cdbd 2 8251
+f 32995
+r 205994c 4 21010000
+r 209cdbf 2 8254
+f 33001
+r 205994c 4 23010000
+r 209cdc1 2 944e
+f 33007
+r 205994c 4 25010000
+r 209cdc3 2 82cc
+f 33013
+r 205994c 4 27010000
+r 209cdc5 2 8bf3
+f 33019
+r 205994c 4 29010000
+r 209cdc7 2 9492
+f 33025
+r 205994c 4 2b010000
+r 209cdc9 2 82aa
+f 33031
+r 205994c 4 2d010000
+r 209cdcb 2 93ae
+f 33037
+r 205994c 4 2f010000
+r 209cdcd 2 82ab
+f 33043
+r 205994c 4 31010000
+r 209cdcf 2 8f6f
+f 33049
+r 205994c 4 33010000
+r 209cdd1 2 82b7
+f 33055
+r 205994c 4 35010000
+r 209cdd3 2 8163
+f 33056
+r 205994c 4 39010000
+r 209cdd7 2 7021
+r 2059afc 72 518254824e94cc82f38b9294aa82ae93ab826f8fb7826381ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+t {"channel":"dialogue","speaker":"","text":"２５年の空白が動き出す…","id":"921d654605726364","window":"story"}
+l 9bde55d36b2bff6a 12 story
+f 33293
+r 2059afc 72 feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+c story
+f 33299
+r 205994c 4 3b010000
+r 209cdd9 2 82bb
+f 33305
+r 205994c 4 3d010000
+r 209cddb 2 82b5
+f 33311
+r 205994c 4 3f010000
+r 209cddd 2 82c4
+f 33317
+r 205994c 4 41010000
+r 209cddf 2 8141
+f 33318
+r 205994c 4 45010000
+r 209cde3 2 020e
+f 33345
+r 205994c 4 4d010000
+r 209cdeb 2 7014
+f 33350
+r 205994c 4 4f010000
+r 209cded 2 8d8f
+f 33356
+r 205994c 4 51010000
+r 209cdef 2 82dd
+f 33362
+r 205994c 4 53010000
+r 209cdf1 2 82be
+f 33368
+r 205994c 4 55010000
+r 209cdf3 2 82b5
+f 33374
+r 205994c 4 57010000
+r 209cdf5 2 82bd
+f 33380
+r 205994c 4 59010000
+r 209cdf7 2 8e9e
+f 33386
+r 205994c 4 5b010000
+r 209cdf9 2 82cc
+f 33392
+r 205994c 4 5d010000
+r 209cdfb 2 89b9
+f 33398
+r 205994c 4 5f010000
+r 209cdfd 2 82aa
+f 33399
+r 205994c 4 63010000
+r 209ce01 2 020e
+f 33426
+r 205994c 4 6f010000
+r 209ce0d 2 7014
+f 33431
+r 205994c 4 71010000
+r 209ce0f 2 8dc4
+f 33437
+r 205994c 4 73010000
+r 209ce11 2 82d1
+f 33443
+r 205994c 4 75010000
+r 209ce13 2 82b1
+f 33449
+r 205994c 4 77010000
+r 209ce15 2 82cc
+f 33455
+r 205994c 4 79010000
+r 209ce17 2 9387
+f 33461
+r 205994c 4 7b010000
+r 209ce19 2 82c9
+f 33462
+r 205994c 4 83010000
+r 209ce21 2 7014
+f 33467
+r 205994c 4 85010000
+r 209ce23 2 8bbf
+f 33473
+r 205994c 4 87010000
+r 209ce25 2 82ab
+f 33474
+r 205994c 4 8f010000
+r 209ce2d 2 7014
+f 33479
+r 205994c 4 91010000
+r 209ce2f 2 936e
+f 33485
+r 205994c 4 93010000
+r 209ce31 2 82e9
+f 33491
+r 205994c 4 95010000
+r 209ce33 2 8163
+f 33492
+r 205994c 4 99010000
+r 209ce37 2 7021
+r 2059afc 72 bb82b582c48241818f8ddd82be82b582bd829e8ecc82b989aa82ffffffffffffffffffffc48dd182b182cc828793c982bf8bab826e93e9826381ffffffffffffffffffffffffffff
+r 2059c77 1 04
+r 2059b72 2 4400
+r 2059b74 2 1200
+r 2059c62 1 02
+r 2059b92 4 834c8355
+r 2059b76 2 1000
+r 2059b78 2 2700
+r 2059c63 1 03
+r 2059bac 6 8374835e835e
+r 2059b7a 2 5e00
+r 2059b7c 2 2700
+r 2059c64 1 02
+r 2059bc6 4 83718372
+r 2059b7e 2 7800
+r 2059b80 2 2700
+r 2059c65 1 02
+r 2059be0 4 838f835e
+t {"channel":"dialogue","speaker":"","text":"そして、刻みだした時の音が\n再びこの島に響き渡る…","ruby":[[4,1,"キザ"],[14,1,"フタタ"],[20,1,"ヒビ"],[22,1,"ワタ"]],"id":"d4f1347dcd8a0442","window":"story"}
+l 5f98efb2d9ed1b6e 25 story
+f 34079
+r 2059afc 72 feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+c story
+f 34080
+r 205994c 4 9d010000
+r 209ce3b 2 020e
+f 34112
+r 205994c 4 9f010000
+r 209ce3d 2 82b3
+f 34118
+r 205994c 4 a1010000
+r 209ce3f 2 829f
+f 34124
+r 205994c 4 a3010000
+r 209ce41 2 8163
+f 34125
+r 205994c 4 a7010000
+r 209ce45 2 021b
+f 34165
+r 205994c 4 a9010000
+r 209ce47 2 7022
+f 34170
+r 205994c 4 ab010000
+r 209ce49 2 82a0
+f 34176
+r 205994c 4 ad010000
+r 209ce4b 2 82cc
+f 34177
+r 205994c 4 b9010000
+r 209ce57 2 7014
+f 34182
+r 205994c 4 bb010000
+r 209ce59 2 8e53
+f 34188
+r 205994c 4 bd010000
+r 209ce5b 2 8c80
+f 34194
+r 205994c 4 bf010000
+r 209ce5d 2 82f0
+f 34195
+r 205994c 4 c3010000
+r 209ce61 2 021b
+f 34240
+r 205994c 4 c5010000
+r 209ce63 2 82e0
+f 34246
+r 205994c 4 c7010000
+r 209ce65 2 82a4
+f 34252
+r 205994c 4 c9010000
+r 209ce67 2 8250
+f 34258
+r 205994c 4 cb010000
+r 209ce69 2 9378
+f 34264
+r 205994c 4 cd010000
+r 209ce6b 2 8163
+f 34265
+r 205994c 4 d1010000
+r 209ce6f 2 020e
+f 34292
+r 205994c 4 e2010000
+r 209ce80 2 03ed
+f 34298
+r 205994c 4 ea010000
+r 209ce88 2 03ed
+f 34304
+r 205994c 4 f2010000
+r 209ce90 2 03ed
+f 34310
+r 205994c 4 fa010000
+r 209ce98 2 7021
+r 2059afc 72 b3829f826381ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa082cc82538e808cf082e082a482508278936381ffffffffffffffffffffffffffffffff
+r 2059c77 1 01
+r 2059b72 2 2a00
+r 2059b74 2 2700
+r 2059c62 1 04
+r 2059b92 8 835483938351834c
+t {"channel":"dialogue","speaker":"","text":"さぁ…\nあの惨劇をもう１度…","ruby":[[6,2,"サンゲキ"]],"id":"73c3c2aef4b080db","window":"story"}
+l e1de0bf8ee16b404 14 story
+end 34698

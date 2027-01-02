@@ -1,0 +1,48 @@
+furoshiki-recording 1
+game SLPS-25426
+script SLPS-25426.lua
+cpu 4 0 ffffffffffffffff
+module 0 2000000 BFFC4507 main
+load 3345
+f 3345
+r 6916a4 4 01000000
+r 6917bc 2 8000
+r 6916a8 32 8fac8cdc9859+26
+r 6916c8 240 82b182ea82a982e78d7382ad8ad982cc8ee5906c82be82c182bd0a97988daa897093f1985982b382f182aa90e68c8e8141965382ad82c882c182bd82e782b582a28142+173
+t {"channel":"dialogue","speaker":"小五郎","text":"これから行く館の主人だった\n利根英二郎さんが先月、亡くなったらしい。","id":"3569fbf29df81120","window":"story"}
+l 8405058c9711f859 34 story
+f 3380
+r 6916a4 4 +4
+c story
+f 3411
+r 6916a4 4 01000000
+r 6916c8 240 88cb978a906c82cd814182bb82cc91a78e7182b382f182be81420097988daa897093f1985982b382f182aa90e68c8e8141965382ad82c882c182bd82e782b582a28142+173
+t {"channel":"dialogue","speaker":"小五郎","text":"依頼人は、その息子さんだ。","id":"54ed3255d3f2b927","window":"story"}
+l f033598269e77fc9 13 story
+f 3576
+r 6916a4 4 +4
+c story
+f 3639
+r 6916a4 4 01000000
+r 6916a8 32 835283698393+26
+r 6916c8 240 836d839383748342834e8356838783938dec89c682cc97988daa897093f1985982b382f181410a82be82e682cb81480a837b834e8141905695b782c593c782f182be82e68142+170
+t {"channel":"dialogue","speaker":"コナン","text":"ノンフィクション作家の利根英二郎さん、\nだよね？\nボク、新聞で読んだよ。","id":"0288ef18f93f26e7","window":"story"}
+l 5dd99c970f84e3a4 36 story
+f 3894
+r 6916a4 4 +4
+c story
+f 3925
+r 6916a4 4 01000000
+r 6916a8 32 979600698393+26
+r 6916c8 240 82bf82e5814182bf82e582c182c691d282c182c482e6814182d382bd82e882c682e0814200410a82be82e682cb81480a837b834e8141905695b782c593c782f182be82e68142+170
+t {"channel":"dialogue","speaker":"蘭","text":"ちょ、ちょっと待ってよ、ふたりとも。","id":"13673c01c9d80e82","window":"story"}
+l ba2c20a21cc3ac5b 18 story
+f 4057
+r 6916a4 4 +4
+c story
+f 4104
+r 6916a4 4 01000000
+r 6916c8 240 82e682ad82d6815b82ab82cb81420a82b182f182c88d8282a292dd82e88bb48141957c82ad82c882a282cc814800480a837b834e8141905695b782c593c782f182be82e68142+170
+t {"channel":"dialogue","speaker":"蘭","text":"よくへーきね。\nこんな高い吊り橋、怖くないの？","id":"b8eac9c0b9ec3623","window":"story"}
+l 5c96d15d6daaccec 23 story
+end 4149

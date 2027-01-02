@@ -1,0 +1,55 @@
+furoshiki-recording 1
+game PCSG00961
+script PCSG00961.lua
+cpu 2 1 ffffffff
+module 81000000 dd520 FC89EFB4 main
+load 0
+f 1
+r 8122e87e 2 3100
+r 8114c158 4 0000803f
+r 8115b260 4 +4
+r 8122eb14 4 01050000
+f 2
+r 8122eb14 4 40050000
+r 8122e880 49 8cc382a23c82e282a982bd3e8ad97c82cc3c814581453e94e07c82f0ec4d8196826182cd3c82a03e8a4a7c82af82bd8142
+t {"channel":"dialogue","speaker":"","text":"古い館の扉をあなたは開けた。","ruby":[[2,1,"やかた"],[10,1,"あ"]],"id":"e15bc1076a5ecafc","window":"story1"}
+l 09259a9f4f89408d 14 story1
+f 3
+r 8122e87e 2 4a00
+r 8114c158 4 0000803f
+r 8115b260 4 +4
+r 8122eb14 4 01050000
+c story1
+f 4
+r 8122eb14 4 40050000
+r 8122e880 74 8cc382a23c82e282a982bd3e8ad97c82cc3c814581453e94e07c82f0ec4d8196826182cd3c82a03e8a4a7c82af82bd8142928682c982cd3c82be82ea3e924e7c82e082a282c882a28142
+t {"channel":"dialogue","speaker":"","text":"中には誰もいない。","ruby":[[3,1,"だれ"]],"id":"b64487ee9544f412","window":"story2"}
+l 09259a9f4f89408d 14 story1
+l f55898a1f23fd9d1 9 story2
+f 5
+r 8122e87e 2 2c00
+r 8114c158 4 0000803f
+r 8115b260 4 +4
+r 8122eb14 4 01050000
+c story1
+c story2
+f 6
+r 8122eb14 4 40050000
+r 8122e880 44 88ea8d7396da82cc8f4982ed82e85e3c82c982ac82e582a482df3e93f18d7396da7c82cc8e6e82dc82e88142
+t {"channel":"dialogue","speaker":"","text":"一行目の終わり二行目の始まり。","ruby":[[7,3,"にぎょうめ"]],"id":"2d8836c968411275","window":"story1"}
+l 0489624cf57cad94 15 story1
+f 7
+r 8122e87e 2 1500
+r 8114c158 4 0000803f
+r 8115b260 4 +4
+r 8122eb14 4 01050000
+c story1
+f 8
+r 8122eb14 4 40050000
+r 8122e880 21 ec4e40703c82e682e93e96e97c82aa978882e98142
+t {"channel":"dialogue","speaker":"","text":"夜が来る。","ruby":[[0,1,"よる"]],"id":"2c8326f0d9c5d6ff","window":"story1"}
+l f252665d85330761 5 story1
+f 9
+r 8122e87e 2 0000
+c story1
+end 9

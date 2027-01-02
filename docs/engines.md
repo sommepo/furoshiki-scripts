@@ -69,9 +69,9 @@ List the files on the disc or in the installed game first. They tell you more th
 
 ## HuneX
 
-- **Reference scripts:** `games/ps2/clannad/SLPM-66302.lua`, `games/ps2/ayakashibito/SLPM-66491.lua`, `games/ps2/tomoyo-after/SLPM-66611.lua`, `games/vita/tokeijikake-no-ley-line/PCSG01015.lua`
+- **Reference scripts:** `games/ps2/clannad/SLPM-66302.lua`, `games/ps2/ayakashibito/SLPM-66491.lua`, `games/ps2/tomoyo-after/SLPM-66611.lua`, `games/vita/tokeijikake-no-ley-line/PCSG01015.lua`, `games/vita/the-house-in-fata-morgana/PCSG00961.lua`
 - **Typical encoding:** Shift-JIS.
-- **What to look for:** A fixed buffer holds the raw message text alongside a state word whose bits indicate typing, waiting for input, and an active choice (`0x40` and `0x10` on PS2). On PS2, choice strings are spaced 100 bytes apart and the cursor stays `0xFFFF` until a direction is pressed. Messages can pause mid-sentence to sync with voice audio, so wait until the full line finishes. Speakers appear either inline (`【name】`) or as a separate image selected by an ID.
+- **What to look for:** A fixed buffer holds the raw message text alongside a state word whose bits indicate typing, waiting for input, and an active choice (`0x40` and `0x10` on PS2). On Vita, check the two bytes before the message for its length. In Fata Morgana, advancing can append a sentence to the same buffer. On PS2, choice strings are spaced 100 bytes apart and the cursor stays `0xFFFF` until a direction is pressed. Messages can pause mid-sentence to sync with voice audio, so wait until the full line finishes. Speakers appear either inline (`【name】`) or as a separate image selected by an ID.
 
 ## Regista
 

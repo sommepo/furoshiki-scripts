@@ -1,0 +1,98 @@
+furoshiki-recording 1
+game PCSG00961
+script PCSG00961.lua
+cpu 2 1 ffffffff
+module 81000000 dd520 FC89EFB4 main
+module 80009000 30ae5c 346CB52A SceKernelBootimage
+module 80314000 2d74 94B30B00 SceSysmodule
+module 80319000 518a4 72F8DBA7 SceLibc
+module 8036e000 2ccbf 490F48B9 SceLibFios2
+module 803a1000 50f04 148E299A SceLibft2
+module 803f2000 ff14 12987526 SceLibPvf
+load 13146
+f 13146
+r 8122e87e 2 6d00
+r 8114c158 4 0000803f
+r 8115b260 4 +4
+r 8122eb14 4 40050000
+r 8122e880 109 82d382d3816381638141ec4dec4dec4dec4dec4d82c782a482b582bd82cc82c582b782a98141ec4dec4dec4dec4dec4d82bb82f182c882c982da82f182e282e882b382ea82c481425e82dc82be93aa82aa82cd82c182ab82e882b382ea82c482c882a282cc82a982b582e78142
+t {"channel":"dialogue","speaker":"","text":"ふふ……、どうしたのですか、そんなにぼんやりされて。まだ頭がはっきりされてないのかしら。","id":"ec0b68c8d19c684b","window":"story1"}
+l 577d6cee89385e0b 44 story1
+f 13160
+r 8122eb14 4 08000000
+c story1
+f 13167
+r 8122eb14 4 +4
+f 13168
+r 8122e87e 2 3300
+r 8122eb14 4 01050000
+f 13210
+r 8122eb14 4 40050000
+r 8122e880 51 8da282e882dc82b782ed8141ec4dec4dec4dec4dec4d82b582c182a982e882b582c482ad82be82b382e782c882a282c681425e
+t {"channel":"dialogue","speaker":"","text":"困りますわ、しっかりしてくださらないと。","id":"cdb2a4ec1edcfa79","window":"story1"}
+l 528122e0d8972d05 20 story1
+f 13251
+r 8122e87e 2 6100
+r 8122eb14 4 01050000
+c story1
+f 13287
+r 8122eb14 4 40050000
+r 8122e880 97 8da282e882dc82b782ed8141ec4dec4dec4dec4dec4d82b582c182a982e882b582c482ad82be82b382e782c882a282c681425e82c582e08163816382a890ba82aa95b782af82c48141ec4dec4dec4dec4dec4d97c782a982c182bd82c582b78142
+t {"channel":"dialogue","speaker":"","text":"でも……お声が聞けて、良かったです。","id":"2e38f44f6981f313","window":"story2"}
+l 528122e0d8972d05 20 story1
+l 719bca8e315f5302 18 story2
+f 13301
+r 8122eb14 4 +4
+c story1
+c story2
+f 13302
+r 8122e87e 2 4c00
+r 8122eb14 4 01050000
+f 13364
+r 8122eb14 4 40050000
+r 8122e880 76 82be82c182c48141ec4dec4dec4dec4dec4d82ed82bd82ad82b58141ec4dec4dec4dec4dec4d82b182cc8e9e82f091d282bf82ed82d182c482a282bd82cc82c582b782a982e7816381638142
+t {"channel":"dialogue","speaker":"","text":"だって、わたくし、この時を待ちわびていたのですから……。","id":"8a2102745bdd3c79","window":"story1"}
+l c4e9a45a62d48d34 28 story1
+f 13379
+r 8122e87e 2 6b00
+r 8122eb14 4 01050000
+c story1
+f 13431
+r 8122eb14 4 40050000
+r 8122e880 107 82b182cc82a889ae957e82f082bd82c182bd88ea906c82c58ee893fc82ea82f082b58141ec4dec4dec4dec4dec4d5e82a282c282c582e0925593df82b382dc82aa82a88b4182e882c982c882ea82e982e682a48f8094f582f082b582c482a882e882dc82b582bd82cc8142
+t {"channel":"dialogue","speaker":"","text":"このお屋敷をたった一人で手入れをし、いつでも旦那さまがお帰りになれるよう準備をしておりましたの。","id":"76a4a2417f343631","window":"story1"}
+l 6ffb87e021cdc546 48 story1
+f 13484
+r 8122eb14 4 08000000
+c story1
+f 13491
+r 8122eb14 4 +4
+f 13492
+r 8122e87e 2 6300
+r 8122eb14 4 01050000
+f 13544
+r 8122eb14 4 40050000
+r 8122e880 99 918b95d382a982e782a082c882bd976c82cc82a88e7082f08ca982c282af82bd82c682ab8141ec4dec4dec4dec4dec4d5e82ed82bd82ad82b58141ec4dec4dec4dec4dec4d82c282a282c982b182cc8e9e82aa978882bd82cc82be82c6816381638142
+t {"channel":"dialogue","speaker":"","text":"窓辺からあなた様のお姿を見つけたとき、わたくし、ついにこの時が来たのだと……。","id":"3d8e91411d185af2","window":"story1"}
+l 415f029e19958aaf 39 story1
+f 13598
+r 8122eb14 4 +4
+c story1
+f 13599
+r 8122e87e 2 1400
+r 8122eb14 4 01050000
+f 13620
+r 8122eb14 4 40050000
+r 8122e880 20 817581968261817682cd8da2986682b582bd8142
+t {"channel":"dialogue","speaker":"","text":"「あなた」は困惑した。","id":"f30a242088128739","window":"story1"}
+l e44e76a351cf3af0 11 story1
+f 13670
+r 8122e87e 2 6000
+r 8122eb14 4 01050000
+c story1
+f 13724
+r 8122eb14 4 40050000
+r 8122e880 96 8f97928682e782b582ab8f9782cd817581968261817682cc82b182c682f0926d82c182c482a282e982e682a482be82aa8141ec4dec4dec4dec4dec4d81758196826181768ea9906782cd89bd82e08a6f82a682c482a282c882a982c182bd8142
+t {"channel":"dialogue","speaker":"","text":"女中らしき女は「あなた」のことを知っているようだが、「あなた」自身は何も覚えていなかった。","id":"f18f766b15fca9fa","window":"story1"}
+l 2f11df91321cf476 45 story1
+end 13786

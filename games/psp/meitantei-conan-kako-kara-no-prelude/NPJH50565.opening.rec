@@ -1,0 +1,84 @@
+furoshiki-recording 1
+game NPJH50565
+script NPJH50565.lua
+cpu 4 0 ffffffff
+module 8804000 21ed00 908AC313 main
+load 7216
+f 7216
+r 9d372b8 4 01000000
+r 892a03c 4 e025b409
+r 9b42920 4 e025b409
+r 9b425e0 4 16000000
+r 9b4260e 2 0a00
+r 9b425e4 42 addeaa30ec30efbefa4f6f30addee230a630ea30b330b430ed30a630efbedb6b29520f5c944ece902620
+r 9b42774 4 1c000000
+r 9b427ae 2 0a00
+r 9b42778 54 added230c830e830efbeba4e7c54933067300e30addecd30e030efbe20778a306e30addeb330b430ed30a630efbe0f5c944ece900f30
+r 9b4291c 4 03000000
+t {"channel":"dialogue","speaker":"毛利小五郎","text":"俺は毛利小五郎…\n人呼んで『眠りの小五郎』","ruby":[[0,1,"オレ"],[2,5,"モウリコゴロウ"],[9,2,"ヒトヨ"],[14,1,"ネム"],[17,3,"コゴロウ"]],"id":"a25a02ba8bd628d9","window":"story"}
+l 28502203ef3b9e4e 21 story
+f 7239
+r 9d372b8 4 +4
+c story
+f 7261
+r 9d372b8 4 01000000
+r 9b425e0 4 0d000000
+r 9b425fc 2 0a00
+r 9b425e4 24 15201520addebf30f330c630a430efbea263755060302620
+r 9b42774 4 +4
+t {"channel":"dialogue","speaker":"毛利小五郎","text":"――探偵だ…","ruby":[[2,2,"タンテイ"]],"id":"f9918cd87c1dc1e2","window":"story"}
+l 82c48a607ed6dcc1 6 story
+f 7348
+r 9d372b8 4 +4
+c story
+f 7473
+r 9d372b8 4 01000000
+r 9b425e0 4 20000000
+r 9b42622 2 0a00
+r 9b425e4 62 ca4ee5658230added530ab30ce30a630cf30f330b630a430efbe0d4eef53fd80af726a7f4c30addeaa30ec30efbefa4f9230addee830efbe7c5476302620
+r 9b42774 4 1d000000
+r 9b427b0 2 0a00
+r 9b42778 56 53306e30addeca30be30efbe0e8b9230addec830efbee389443066307f308d306830addeaa30ec30efbefa4f6b305530553084304f302620
+t {"channel":"dialogue","speaker":"毛利小五郎","text":"今日も不可能犯罪が俺を呼ぶ…\nこの謎を解いてみろと俺にささやく…","ruby":[[3,5,"フカノウハンザイ"],[9,1,"オレ"],[11,1,"ヨ"],[17,1,"ナゾ"],[19,1,"ト"],[25,1,"オレ"]],"id":"e0f19090debe51f0","window":"story"}
+l 4788ead934217d14 32 story
+f 7561
+r 9d372b8 4 +4
+c story
+f 7613
+r 9d372b8 4 01000000
+r 9b425e0 4 19000000
+r 9b42614 2 0a00
+r 9b425e4 48 ca4ee5650130addeaa30ec30efbefa4f9230855f6130d75351308b30addeca30be30efbe0e8b6f3053308c30603001ff
+r 9b42774 4 +4
+t {"channel":"dialogue","speaker":"毛利小五郎","text":"今日、俺を待ち受ける謎はこれだ！","ruby":[[3,1,"オレ"],[10,1,"ナゾ"]],"id":"321abd10ae82ffaa","window":"story"}
+l 7c45e19bf9eea88c 16 story
+f 7730
+r 9d372b8 4 +4
+c story
+f 8062
+r 9d372b8 4 01000000
+r 9b425e0 4 24000000
+r 9b4262a 2 0a00
+r 9b425e4 70 2620e453656788308a30addecf30f330b630a430b730e330efbeaf726a7f05806b3088308b30addedf30c330b730c430efbec65ba45b4c30addead30ba30efbec97b4b308c30
+r 9b42774 4 1b000000
+r 9b427ac 2 0a00
+r 9b42778 52 5d3057306630addebf30f330c630a430efbea26375506b3088308a30addeaf30ba30efbe295d55308c306630443063305f302620
+t {"channel":"dialogue","speaker":"毛利小五郎","text":"…古来より犯罪者による密室が築かれ\nそして探偵により崩されていった…","ruby":[[5,3,"ハンザイシャ"],[11,2,"ミッシツ"],[14,1,"キズ"],[21,2,"タンテイ"],[26,1,"クズ"]],"id":"52eda0fdf60e741e","window":"story"}
+l 54ecaafc917f8666 34 story
+f 8187
+r 9d372b8 4 +4
+c story
+f 8239
+r 9d372b8 4 01000000
+r 9b425e0 4 13000000
+r 9b42608 2 0a00
+r 9b425e4 36 addec830efbee38951306a304430addedf30c330b730c430efbec65ba45b6a3069300130
+r 9b42774 4 0d000000
+r 9b42790 2 0a00
+r 9b42778 24 addebd30f330b630a430efbe585b285757306a30443001ff
+t {"channel":"dialogue","speaker":"毛利小五郎","text":"解けない密室など、\n存在しない！","ruby":[[0,1,"ト"],[4,2,"ミッシツ"],[10,2,"ソンザイ"]],"id":"9f444eadbec91d88","window":"story"}
+l 1bb6a13226176d34 16 story
+f 8477
+r 9d372b8 4 +4
+c story
+end 8713

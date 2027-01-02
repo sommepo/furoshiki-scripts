@@ -132,3 +132,9 @@ List the files on the disc or in the installed game first. They tell you more th
 No other script here is known to share an engine with these games. Another title from the same developer might, so check the script first, but expect to search memory from scratch: `amagami`, `aoi-shiro`, `ar-tonelico`, `canvas`, `canvas-2`, `cartagra`, `duel-savior-destiny`, `ef`, `eien-no-aselia`, `eve-burst-error-plus`, `kimi-ga-nozomu-eien`, `kira-kira`, `koihime-musou`, `littlewitch-romanesque`, `otome-wa-boku-ni-koishiteru`, `phantom-of-inferno`, `quartett`, `school-days`, `shadow-hearts`, `shuffle`, `silent-hill-2`, `soul-link`, `super-robot-taisen-og`, `toheart`, `toheart-2`, `utawarerumono`, and `wind` in `games/ps2/`, plus `white-album-2` in `games/vita/`.
 
 A few pairs are worth comparing. Metal Gear Solid 2 and 3 (`metal-gear-solid-2`, `metal-gear-solid-3`) work almost identically, each using a `.charset`. Kira Kira renders text the same way as Kimi ga Nozomu Eien at different addresses. The two Littlewitch games, Quartett! and Littlewitch Romanesque, share nothing.
+
+On PSP, `games/psp/bullet-butlers/ULJM05941.lua` follows a message number to a
+big-endian sequence of font indices and commands. The scenario header has one
+byte length per message. The draw list supplies the speaker and cell positions,
+but can retain the previous message's tail. Names use temporary glyph slots,
+while ruby indexes a separate small font directly.

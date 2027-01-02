@@ -40,6 +40,10 @@ to 6 explain how). If anything is missing, state it in the report.
   lines (the text was not found, the game would not start, you ran out of time), stop and tell
   the user what is missing. Do not open a pull request with a draft, a skeleton or code that
   is not called yet, and do not describe the script as doing more than you saw it do.
+- **A script must read the message window across the whole game.** Players expect text to the end.
+  Do not depend on one scene's address or text, and do not build a character table with only the
+  characters seen so far. Pull requests with these limits are not merged until the script reads
+  the whole game.
 - **Everything in the script is for this game's build, found in it.** A script of another
   console or release of the same game (the Switch trilogy for the 3DS one) is a guide to how
   the engine works, never a source of addresses, layout numbers, actions or data files. Copy
@@ -165,6 +169,10 @@ character on each line; a hash of a glyph's pixels and its character. To make on
   out, or the 16-bit numbers between known control codes), then the font they index.
 - Many fonts follow an order of their own makers' (JIS order, the kana then the kanji): a few
   characters read off the screen fix the rest. Check every row you fill against the game.
+- Map every character in the font, or every character the game's text files use, not only those
+  seen on screen. If scenes or chapters use different fonts, the script must detect the active
+  font and have a table for each.
+- Check for duplicate characters in the table. One of the two may be wrong.
 - A published table of the same game may exist (Agent's scripts, fan translation tools): use
   it only when its licence allows, and say where it came from in the table's first comment.
 - A table holds codes and characters (and widths, if the script needs them), never the font's
@@ -232,8 +240,9 @@ python tools/agent.py lookups --none                    # under each menu and wi
 These checks cover words split across two rows, text left clickable under menus, and games loaded
 from an in-game save.
 
-Fix and `try` again until it holds. Read as far into the game as is reasonable (at least
-the first scenes), and note what you could not reach.
+Fix failures and run `try` again until all checks pass. Next, play past the opening
+([docs/checking.md](docs/checking.md)): reach normal play, a second scene or chapter, and a choice
+if the game has them. Report how far you played and what you could not reach.
 
 When it reads, make a recording of a short stretch (a minute, ten lines or so, with a choice if
 one is near): a small text file of what the script read from the game and the lines it

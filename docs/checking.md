@@ -68,6 +68,21 @@ line must still be read. A flag that stays set after a screen closes will silenc
 In auto mode, the first press may only cancel auto mode, so trust the screenshot rather than the
 button press.
 
+## Play past the opening
+
+Openings often use a separate window, font, or memory addresses, so a script may stop reading
+afterward. Play on until you have tested all of these:
+
+- normal play after the introduction ends
+- a second scene or chapter loaded after the first
+- a choice, if the game has them
+- the menus, and the text again after you close them
+- continuing from an in-game save made past the opening
+
+Compare `watch` output with the screen throughout. If lines stop, check for an address that
+changed with the scene or a code missing from the character table. If you cannot reach one of
+these, report which one, where you stopped, and why.
+
 ## Read a new game and a continued one
 
 - Start a new game and let the opening play without pressing buttons. Skipping the opening can miss

@@ -46,7 +46,9 @@ each line with its page or screen, and note any that the game lacks. -->
 
 ### What was tried in the game
 
-<!-- How far into a new game, a game continued from its own save, savestate save and load. -->
+<!-- State the last scene or chapter read past the opening (docs/checking.md,
+"Play past the opening"). Include results for loading an in-game save and for savestate save and
+load. If you stopped in the opening, explain why. -->
 
 ### Not covered
 
@@ -56,6 +58,8 @@ each line with its page or screen, and note any that the game lacks. -->
 
 - [ ] `python tools/check.py` says 0 problems (and no warning, or the warning is explained above).
 - [ ] Only files in `games/<console>/<game>/`, and notes in `docs/`, are changed, and no `names-*.zip` (the maintainer makes it).
+- [ ] The script is not tied to one scene, and any character table covers the whole game, not only
+      the characters seen.
 - [ ] Every address, layout number and action was found in this build, not copied from another
       release's script, and every `reader.action` was seen changing the game.
 - [ ] I read this description against the script: it claims nothing the script doesn't do.

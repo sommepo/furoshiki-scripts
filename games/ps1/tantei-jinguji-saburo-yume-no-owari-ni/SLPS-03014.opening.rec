@@ -1,0 +1,252 @@
+furoshiki-recording 1
+game SLPS-03014
+script SLPS-03014.lua
+cpu 4 0 ffffffffffffffff
+module 80010000 70000 357F48E6 main
+load 11208
+f 11208
+r 8007fa74 4 ccc21d80
+r 8007fa6e 1 00
+f 11483
+r 8007fa6e 1 01
+r 801dc2d1 4 590e1b22
+r 8007fa28 2 8f00
+r 801dc35a 1 ff
+f 11484
+r 8007fa28 2 9000
+r 801dc35b 1 4a
+r 8008120a 2 0300
+r 801dd12d 2 4910
+r 801dd315 2 2700
+r 801dd317 2 2e00
+r 801dd319 2 1b00
+r 801dd31b 2 4a00
+r 801dd31d 2 1b01
+r 801dd31f 2 4b00
+r 801dd321 2 1e00
+r 801dd323 2 3400
+r 801dd325 2 2e00
+r 801dd327 2 3000
+r 801dd329 2 1600
+r 801dd32b 2 4b00
+r 801dd32d 2 0d00
+r 801dd32f 2 0000
+t {"channel":"dialogue","speaker":"","text":"すっかり明るくなっている。","id":"f16eac8f9cb0a934","window":"room"}
+l e6bf8bda1c426bde 13 room
+f 11620
+r 8007fa6e 1 00
+c room
+f 11628
+r 8007fa6e 1 01
+r 8007fa28 2 9500
+r 801dc360 1 ff
+f 11629
+r 8007fa28 2 9600
+r 801dc361 1 4a
+r 8008120a 2 0400
+r 801dd12f 2 6510
+r 801dd331 2 2a00
+r 801dd333 2 1800
+r 801dd335 2 1b00
+r 801dd337 2 0c00
+r 801dd339 2 a900
+r 801dd33b 2 0301
+r 801dd33d 2 1500
+r 801dd33f 2 3700
+r 801dd341 2 4000
+r 801dd343 2 4000
+r 801dd345 2 1200
+r 801dd347 2 1200
+r 801dd349 2 0000
+t {"channel":"dialogue","speaker":"","text":"そうか、昨晩あのまま……","id":"97918507c416882f","window":"room"}
+l cef6d8b591d36c92 12 room
+f 11796
+r 8007fa6e 1 00
+c room
+f 11803
+r 8007fa6e 1 01
+r 8007fa28 2 9b00
+r 801dc366 1 ff
+f 11804
+r 8007fa28 2 a000
+r 801dc36b 1 ff
+f 11811
+r 8007fa6e 1 02
+f 11812
+r 8007fa28 2 a100
+r 801dc36c 1 15
+r 8008120a 4 05000600
+r 801dd131 2 7f10
+r 801dd34b 2 2200
+r 801dd34d 2 4c00
+r 801dd34f 2 2c00
+r 801dd351 2 1b00
+r 801dd353 2 4900
+r 801dd355 2 c200
+r 801dd357 2 2d01
+r 801dd359 2 8400
+r 801dd35b 2 9300
+r 801dd35d 2 4f00
+r 801dd35f 2 0000
+r 801dd133 2 9510
+r 801dd361 2 4000
+r 801dd363 2 3200
+r 801dd365 2 4200
+r 801dd367 2 4b00
+r 801dd369 2 3700
+r 801dd36b 2 3800
+r 801dd36d 2 9d00
+r 801dd36f 2 1d00
+r 801dd371 2 2600
+r 801dd373 2 4400
+r 801dd375 2 3400
+r 801dd377 2 1600
+r 801dd379 2 0d00
+r 801dd37b 2 0000
+t {"channel":"dialogue","speaker":"","text":"これだから書類関係を\nまとめるのは好きじゃない。","id":"86a041e620667882","window":"room"}
+l 00d6cc800cfed7a3 24 room
+f 11955
+r 8007fa6e 1 00
+c room
+f 12179
+r 8007fa6e 1 01
+r 8007fa28 2 aa00
+r 801dc375 1 ff
+f 12180
+r 8007fa28 2 af00
+r 801dc37a 1 ff
+f 12186
+r 8007fa6e 1 02
+f 12187
+r 8007fa28 2 b400
+r 801dc37f 1 ff
+f 12192
+r 8007fa6e 1 03
+f 12193
+r 8007fa28 2 b500
+r 801dc380 1 4a
+r 8008120a 6 070008000900
+r 801dd135 2 b110
+r 801dd37d 2 7400
+r 801dd37f 2 dc00
+r 801dd381 2 3700
+r 801dd383 2 be00
+r 801dd385 2 1600
+r 801dd387 2 1c00
+r 801dd389 2 0000
+r 801dd137 2 bf10
+r 801dd38b 2 d800
+r 801dd38d 2 4100
+r 801dd38f 2 0801
+r 801dd391 2 1600
+r 801dd393 2 2b00
+r 801dd395 2 5700
+r 801dd397 2 5f00
+r 801dd399 2 5100
+r 801dd39b 2 1100
+r 801dd39d 2 3500
+r 801dd39f 2 0000
+r 801dd139 2 d510
+r 801dd3a1 2 aa00
+r 801dd3a3 2 4900
+r 801dd3a5 2 1b00
+r 801dd3a7 2 2e00
+r 801dd3a9 2 2b00
+r 801dd3ab 2 8600
+r 801dd3ad 2 1200
+r 801dd3af 2 1200
+r 801dd3b1 2 0000
+t {"channel":"dialogue","speaker":"","text":"煙草の臭いが\n染み付いたソファーに\n散らかった机……","id":"790b46fece3e3b64","window":"room"}
+l f1012e01d2373a46 26 room
+f 12387
+r 8007fa6e 1 00
+c room
+f 12393
+r 8007fa6e 1 01
+r 8007fa28 2 ba00
+r 801dc385 1 ff
+f 12394
+r 8007fa28 2 bf00
+r 801dc38a 1 ff
+f 12399
+r 8007fa6e 1 02
+f 12400
+r 8007fa28 2 c000
+r 801dc38b 1 15
+r 8008120a 4 0a000b00
+r 801dd13b 2 e710
+r 801dd3b3 2 ab00
+r 801dd3b5 2 ff00
+r 801dd3b7 2 2c00
+r 801dd3b9 2 1c00
+r 801dd3bb 2 8300
+r 801dd3bd 2 6f00
+r 801dd3bf 2 1600
+r 801dd3c1 2 3400
+r 801dd3c3 2 1e00
+r 801dd3c5 2 0000
+r 801dd13d 2 fb10
+r 801dd3c7 2 2200
+r 801dd3c9 2 2200
+r 801dd3cb 2 3800
+r 801dd3cd 2 7800
+r 801dd3cf 2 3700
+r 801dd3d1 2 b100
+r 801dd3d3 2 bb00
+r 801dd3d5 2 2c00
+r 801dd3d7 2 0d00
+r 801dd3d9 2 0000
+t {"channel":"dialogue","speaker":"","text":"残念だが間違いなく\nここは俺の私室だ。","id":"890ee54634b6e0ac","window":"room"}
+l e10f78009d33d995 19 room
+f 12581
+r 8007fa6e 1 00
+c room
+f 12737
+r 8007fa6e 1 01
+r 8007fa28 2 c900
+r 801dc394 1 ff
+f 12738
+r 8007fa28 2 ce00
+r 801dc399 1 ff
+f 12742
+r 8007fa6e 1 02
+f 12743
+r 8007fa28 2 cf00
+r 801dc39a 1 4a
+r 8008120a 4 0c000d00
+r 801dd13f 2 0f11
+r 801dd3db 2 1b00
+r 801dd3dd 2 2700
+r 801dd3df 2 1b00
+r 801dd3e1 2 3400
+r 801dd3e3 2 fd00
+r 801dd3e5 2 3700
+r 801dd3e7 2 9c00
+r 801dd3e9 2 1200
+r 801dd3eb 2 1200
+r 801dd3ed 2 0000
+r 801dd141 2 2311
+r 801dd3ef 2 7500
+r 801dd3f1 2 1e00
+r 801dd3f3 2 3700
+r 801dd3f5 2 9700
+r 801dd3f7 2 3001
+r 801dd3f9 2 1200
+r 801dd3fb 2 1200
+r 801dd3fd 2 0000
+t {"channel":"dialogue","speaker":"","text":"かすかな日の光……\n遠くの喧噪……","id":"aa498fda678439b2","window":"room"}
+l 5674be1d84fca83b 17 room
+f 12896
+r 8007fa6e 1 00
+c room
+f 12902
+r 8007fa6e 1 01
+r 8007fa28 2 d400
+r 801dc39f 1 ff
+f 12903
+r 8007fa28 2 d500
+r 801dc3a0 1 15
+r 8008120a 2 0e00
+r 801dd143 2 3311
+r 801dd3ff 2 4300
+end 13206

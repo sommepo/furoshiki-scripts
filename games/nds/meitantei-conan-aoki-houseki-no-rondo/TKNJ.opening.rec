@@ -1,0 +1,84 @@
+furoshiki-recording 1
+game TKNJ
+script TKNJ.lua
+cpu 2 1 ffffffff
+load 13917
+r 2006a04 4 080055e3
+r 2006a08 4 f9ffffba
+r 2006a0c 4 3880bde8
+r 2006a10 4 40880502
+f 13917
+r 2058856 1 11
+r 20e0358 4 +4
+r 20de34d 40 82e282df82c482a582c1814981408349836a837d815b838b81498149+12
+r 20de376 40 +40
+r 20e0370 1 5b
+t {"channel":"dialogue","speaker":"ユリエ","text":"やめてぇっ！　オニマール！！","id":"a2a601c7320dc415","window":"story"}
+l 80c1349e3724c865 14 story
+f 14001
+r 2058856 1 01
+c story
+f 14068
+r 2058856 1 11
+r 20e0358 4 01000000
+r 20de39f 40 81498149+36
+r 20de3c8 40 +40
+r 20e0371 1 15
+t {"channel":"dialogue","speaker":"オニマール","text":"！！","id":"e22fd5fec544770a","window":"story"}
+l 7530379d8c02c921 2 story
+f 14329
+r 2058856 1 01
+c story
+f 14545
+r 2058856 1 11
+r 20e0358 4 02000000
+r 20de3f1 40 82a88ae882a282e68149+30
+r 20de41a 40 8e4582b782c882f182c4816381418e4582b782c882f182c482e282df82c48149+8
+r 20e0372 1 5b
+t {"channel":"dialogue","speaker":"ユリエ","text":"お願いよ！\n殺すなんて…、殺すなんてやめて！","id":"e5249102df59fa7a","window":"story"}
+l fc28b8cd0c13da9e 22 story
+f 14664
+r 2058856 1 01
+c story
+f 14745
+r 2058856 1 11
+r 20e0358 4 03000000
+r 20de443 40 82be82aa814182b182a282c282cd948e8e6d82f08163+18
+r 20de46c 40 +40
+r 20e0373 1 15
+t {"channel":"dialogue","speaker":"オニマール","text":"だが、こいつは博士を…","id":"68a665c07a85246c","window":"story"}
+l 3dd44e7290af2737 11 story
+f 14910
+r 2058856 1 01
+c story
+f 15007
+r 2058856 1 11
+r 20e0358 4 04000000
+r 20de495 40 82a082c882bd82cc95ea906582f08e4582b582bd94c6906c82cc82a482bf82cc+8
+r 20de4be 40 8250906c82c882f182c582b782e68163+24
+r 20e0374 1 15
+t {"channel":"dialogue","speaker":"オニマール","text":"あなたの母親を殺した犯人のうちの\n１人なんですよ…","id":"cd60e176a2c75284","window":"story"}
+l 16204b0dd096d6bf 25 story
+f 15237
+r 2058856 1 01
+c story
+f 15354
+r 2058856 1 11
+r 20e0358 4 05000000
+r 20de4e7 40 89b482f08dec82c182c482ad82ea82bd90b682dd82cc906582cc948e8e6d82f08163+6
+r 20de510 40 82b182a282c282cd8e4582b582bd82f182be8149+20
+r 20e0375 1 15
+t {"channel":"dialogue","speaker":"オニマール","text":"俺を作ってくれた生みの親の博士を…\nこいつは殺したんだ！","id":"82e221c6f4d7edb6","window":"story"}
+l ee1c9bd132faaab1 28 story
+f 15412
+r 2058856 1 01
+c story
+f 15505
+r 2058856 1 11
+r 20e0358 4 06000000
+r 20de539 40 82be82a982e782c182c4814182bb82cc906c82f08e4582b782cc8148+12
+r 20de562 40 +40
+r 20e0376 1 5b
+t {"channel":"dialogue","speaker":"ユリエ","text":"だからって、その人を殺すの？","id":"b485172211f1d659","window":"story"}
+l 80c1349e3724c865 14 story
+end 15830

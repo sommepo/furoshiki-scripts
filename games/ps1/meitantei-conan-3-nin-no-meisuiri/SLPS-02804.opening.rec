@@ -1,0 +1,120 @@
+furoshiki-recording 1
+game SLPS-02804
+script SLPS-02804.lua
+cpu 4 0 ffffffffffffffff
+module 80010000 5e000 F8FB1614 main
+load 15091
+f 15091
+r 8006dc30 1 01
+r 8006dc64 4 2cff0980
+r 8009fee8 120 835283698393817582a882c18141978882bd82c88a448cb4814281408140814081408140814081408140814082b682e182a0918191ac928682c993fc82eb82a482ba8176+52
+r 8006dc1c 2 0001
+r 8006dc1e 2 1000
+t {"channel":"dialogue","speaker":"コナン","text":"「おっ、来たな灰原。\nじゃあ早速中に入ろうぜ」","id":"84adbc8c0c8692c1","window":"story"}
+l 1b314152b79699a4 23 story
+f 15174
+r 8006dc30 1 00
+c story
+f 15324
+r 8006dc30 1 01
+r 8006dc64 4 84ff0980
+r 8009ff60 120 8a448cb481758cbe82ed82ea82c882ad82c482e082ed82a982c182c482e982ed82e68176+84
+r 8006dc1c 2 2001
+r 8006dc1e 2 0000
+t {"channel":"dialogue","speaker":"灰原","text":"「言われなくてもわかってるわよ」","id":"26e91dd8e2a948b0","window":"story"}
+l e0c44600b1a07d7e 16 story
+f 15434
+r 8006dc30 1 00
+c story
+f 15579
+r 8006dc30 1 01
+r 8006dc64 4 f0ff0980
+r 8009ffd8 120 835283698393817582a082c1814182bb82a4816381638176+96
+r 8006dc1c 2 c000
+t {"channel":"dialogue","speaker":"コナン","text":"「あっ、そう……」","id":"070718d0ce052bb5","window":"story"}
+l ced228366cccb0c2 9 story
+f 15684
+r 8006dc30 1 00
+c story
+f 16084
+r 8006dc30 1 01
+r 8006dc64 4 9a000a80
+r 800a0050 120 95e094fc817582a482ed829f815b8141814081408140814081408140814081408140814081408140814082b182ea82aa8d5d8ccb82cc92ac948e95a88ad982c882f182be815b81498176+46
+r 8006dc1c 2 3001
+r 8006dc1e 2 1000
+t {"channel":"dialogue","speaker":"歩美","text":"「うわぁー、\nこれが江戸の町博物館なんだー！」","id":"b114d64063c6fc15","window":"story"}
+l 6cdf34ef67387dfc 23 story
+f 16335
+r 8006dc30 1 00
+c story
+f 16520
+r 8006dc30 1 01
+r 8006dc64 4 ec000a80
+r 800a00c8 120 8cf5954681758e7682c182bd82e682e88bdf91e3934982c88c9a95a882c582b782cb8176+84
+r 8006dc1c 2 2001
+r 8006dc1e 2 0000
+t {"channel":"dialogue","speaker":"光彦","text":"「思ったより近代的な建物ですね」","id":"4d6048db2ddebb25","window":"story"}
+l e0c44600b1a07d7e 16 story
+f 16600
+r 8006dc30 1 00
+c story
+f 16863
+r 8006dc30 1 01
+r 8006dc64 4 82010a80
+r 800a0140 120 8cb391be817582c682c982a982ad82e681418140814081408140814081408140814081408140814081408d5d8ccb82c18e7182cc8c8c82aa919b82ae82ba81498176+54
+r 8006dc1c 2 f000
+r 8006dc1e 2 1000
+t {"channel":"dialogue","speaker":"元太","text":"「とにかくよ、\n江戸っ子の血が騒ぐぜ！」","id":"42afc12bd88d18fd","window":"story"}
+l d7af57b4bf1ed544 20 story
+f 17070
+r 8006dc30 1 00
+c story
+f 17260
+r 8006dc30 1 01
+r 8006dc64 4 02020a80
+r 800a01b8 120 8352836983938175836e836e836e816381418140814081408140814081408140814081408140814081408140919b82ae82cc82cd95a082cc928e82b682e182cb815b82cc82a981488176+46
+r 8006dc1c 2 3001
+t {"channel":"dialogue","speaker":"コナン","text":"「ハハハ…、\n騒ぐのは腹の虫じゃねーのか？」","id":"06c0e2d040d49afc","window":"story"}
+l c59576a21aabdff2 22 story
+f 17546
+r 8006dc30 1 00
+c story
+f 17728
+r 8006dc30 1 01
+r 8006dc64 4 74020a80
+r 800a0230 120 8a448cb48169816382e282ea82e282ea8141814081408140814081408140814081408140814081408140957482ab8d8782c182c482e782ea82c882a282ed82cb8163816a+52
+r 8006dc1c 2 0001
+t {"channel":"dialogue","speaker":"灰原","text":"（…やれやれ、\n付き合ってられないわね…）","id":"146b57710c683cf6","window":"story"}
+l 68053e5b88b9c075 21 story
+f 17784
+r 8006dc30 1 00
+c story
+f 18006
+r 8006dc30 1 01
+r 8006dc64 4 f0020a80
+r 800a02a8 120 8a448cb481758e84814190e682c98d7382ad82ed82e68142814081408140814081408140814081408140986282b582c482e982be82af8e9e8ad482cc8380835f82be82e082cc8176+48
+r 8006dc1c 2 2001
+t {"channel":"dialogue","speaker":"灰原","text":"「私、先に行くわよ。\n話してるだけ時間のムダだもの」","id":"c18ed78b1e6446b4","window":"story"}
+l e4c8042ecdbff636 26 story
+f 18036
+r 8006dc30 1 00
+c story
+f 18218
+r 8006dc30 1 01
+r 8006dc64 4 40030a80
+r 800a0320 120 8352836983938175816382bd82ad814189c288a482ad82cb815b82e282c28176+88
+r 8006dc1c 2 0001
+r 8006dc1e 2 0000
+t {"channel":"dialogue","speaker":"コナン","text":"「…たく、可愛くねーやつ」","id":"741d795e6d057fec","window":"story"}
+l cfdd96f6f4f23be3 13 story
+f 18225
+r 8006dc30 1 00
+c story
+f 18345
+r 8006dc30 1 01
+r 8006dc64 4 ac030a80
+r 800a0398 120 8a448cb4817589bd82a98cbe82c182bd81488176+100
+r 8006dc1c 2 a000
+t {"channel":"dialogue","speaker":"灰原","text":"「何か言った？」","id":"bc506343fc35b809","window":"story"}
+l 7a03dbc7db4da329 8 story
+end 18518

@@ -657,6 +657,23 @@
       }
     },
     {
+      "id": "SLPM-66690",
+      "title": "ペルソナ3フェス",
+      "reads": "Dialogue, speakers, narration, system messages and choices",
+      "version": "SLPM-66690",
+      "api": 1,
+      "file": "SLPM-66690.lua",
+      "size": 6569,
+      "sha256": "e0a3fdbb6a2ecaa67a167a6ea145b8fb15a7f5bb73f96c3662c4669d88b0785f",
+      "data": [
+        {
+          "file": "SLPM-66690.charset",
+          "size": 10502,
+          "sha256": "970d5b394ce9072ee100b2b8ad76ae72e1d7421121cd1894cdb61090546b6327"
+        }
+      ]
+    },
+    {
       "id": "SLPM-66856",
       "title": "咎狗の血 True Blood (Togainu no Chi: True Blood)",
       "reads": "Dialogue, narration, speakers, furigana, and choices",
@@ -915,6 +932,16 @@
         "size": 15202,
         "sha256": "8fadf7b4462bf8b2dea32c8a62901fc1589ff6949f0a99ad0a27cd3a4345009b"
       }
+    },
+    {
+      "id": "SLPS-25426",
+      "title": "名探偵コナン 大英帝国の遺産",
+      "reads": "Story message box and speaker names",
+      "version": "SLPS-25426 (Japan)",
+      "api": 1,
+      "file": "SLPS-25426.lua",
+      "size": 1473,
+      "sha256": "8fd40e52fef327f79c4b73f21ffc77fcb4db7cc5ea83c367b100910c98a8ed14"
     },
     {
       "id": "SLPS-25468",

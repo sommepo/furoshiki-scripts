@@ -3,6 +3,16 @@
   "system": "siglus",
   "scripts": [
     {
+      "id": "SIGLUS_67A89228",
+      "title": "Summer Pockets REFLECTION BLUE",
+      "reads": "Story text in the message window",
+      "version": "Japanese first-press disc (Windows, 2020-06-26)",
+      "api": 1,
+      "file": "SIGLUS_67A89228.lua",
+      "size": 475,
+      "sha256": "7a4c1d423ee3a2a4aa70393ce67efa27405ebf85f38dc6db96901a0f15284488"
+    },
+    {
       "id": "SIGLUS_68EEB1A2",
       "title": "月の彼方で逢いましょう (Tsuki no Kanata de Aimashou)",
       "reads": "Dialogue, speakers, narration, ruby, choices, phone messages and the backlog",

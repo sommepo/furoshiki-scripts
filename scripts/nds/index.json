@@ -31,6 +31,46 @@
         "size": 6307,
         "sha256": "35a287270e651d442da5ab58a120fe086dc3d4a7d2340a1900391bbc5100c740"
       }
+    },
+    {
+      "id": "C7KJ",
+      "title": "名探偵コナン＆金田一少年の事件簿 めぐりあう２人の名探偵",
+      "reads": "Upper-screen story dialogue and narration, furigana, known speakers",
+      "version": "C7KJ (Japan)",
+      "api": 1,
+      "file": "C7KJ.lua",
+      "size": 4279,
+      "sha256": "fd2ed0bc6d5e403aa794057fed0dd48156bef342b4212f188a50624b2fa58b0d"
+    },
+    {
+      "id": "TKNJ",
+      "title": "名探偵コナン 蒼き宝石の輪舞曲",
+      "reads": "Upper-screen story text and known speakers",
+      "version": "TKNJ (Japan)",
+      "api": 1,
+      "file": "TKNJ.lua",
+      "size": 1795,
+      "sha256": "9f26626ef2c4845018504b62627fe612d98721d4fcbdc583dc10b44d4afa6bf6"
+    },
+    {
+      "id": "TMKJ",
+      "title": "名探偵コナン 過去からの前奏曲",
+      "reads": "Upper-screen story text with furigana and known speakers",
+      "version": "TMKJ (Japan)",
+      "api": 1,
+      "file": "TMKJ.lua",
+      "size": 2573,
+      "sha256": "132f4399716143e49fece7f226f47cc0767daccee337020aa5ba9193b7faa704"
+    },
+    {
+      "id": "YC7J",
+      "title": "名探偵コナン 消えた博士とまちがいさがしの塔",
+      "reads": "Upper-screen story speech bubbles",
+      "version": "YC7J (Japan)",
+      "api": 1,
+      "file": "YC7J.lua",
+      "size": 2052,
+      "sha256": "dabbf0830b19b1a84012f9e5ba1cb639346544257def630365a41e6e7d2f85a1"
     }
   ]
 }

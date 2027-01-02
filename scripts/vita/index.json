@@ -184,6 +184,16 @@
       }
     },
     {
+      "id": "PCSG00459",
+      "title": "FLOWERS (FLOWERS -Le volume sur printemps-)",
+      "reads": "Dialogue, narration, speakers, furigana, choices, and the words drawn in pictures (balloons, centred lines)",
+      "version": "PCSG00459, 1.01",
+      "api": 1,
+      "file": "PCSG00459.lua",
+      "size": 18304,
+      "sha256": "9d8de5279a097fd7aa8d26d7d21637b9cf6b0931f9883d58445fabbc2922fc1b"
+    },
+    {
       "id": "PCSG00488",
       "title": "英雄伝説 空の軌跡 FC Evolution (The Legend of Heroes: Trails in the Sky, Vita)",
       "reads": "Story and field dialogue, speakers, and furigana",
@@ -273,6 +283,16 @@
       }
     },
     {
+      "id": "PCSG00739",
+      "title": "FLOWERS夏篇 (FLOWERS -Le volume sur été-)",
+      "reads": "Dialogue, narration, speakers, furigana, choices, and the words drawn in pictures (balloons, centred lines)",
+      "version": "PCSG00739, 1.00",
+      "api": 1,
+      "file": "PCSG00739.lua",
+      "size": 18263,
+      "sha256": "bd1a29bad930765c101b8a07b66c76625de4d150bcaaf646439630793d6f956d"
+    },
+    {
       "id": "PCSG00866",
       "title": "Collar×Malice",
       "reads": "Full-page story narration",
@@ -286,6 +306,26 @@
         "size": 11739,
         "sha256": "0b682120341ca943d52c891c1db547bcde88ab513617d5c69928a4f3e21dc7ed"
       }
+    },
+    {
+      "id": "PCSG00961",
+      "title": "ファタモルガーナの館 -COLLECTED EDITION- (The House in Fata Morgana)",
+      "reads": "Narration, dialogue, and furigana",
+      "version": "PCSG00961, 1.00 (Japan)",
+      "api": 1,
+      "file": "PCSG00961.lua",
+      "size": 4566,
+      "sha256": "a4a78fefc4b8fa269fd81503a2faa32dd4e296617bff554abcaa087c055ce7d2"
+    },
+    {
+      "id": "PCSG00981",
+      "title": "FLOWERS秋篇 (FLOWERS -Le volume sur automne-)",
+      "reads": "Dialogue, narration, speakers, furigana, choices, and the words drawn in pictures (balloons, centred lines)",
+      "version": "PCSG00981, 1.00",
+      "api": 1,
+      "file": "PCSG00981.lua",
+      "size": 17748,
+      "sha256": "12ec74bf68f619e8e635051f3209dce8b49fc6cb716a6e6227b177443ca3cef4"
     },
     {
       "id": "PCSG01015",
@@ -316,6 +356,16 @@
         "size": 12268,
         "sha256": "b861626e014edbac3f9ae0854ff06b21ee2a9adfe0c4e3f6f671616d73c934e9"
       }
+    },
+    {
+      "id": "PCSG01187",
+      "title": "FLOWERS冬篇 (FLOWERS -Le volume sur hiver-)",
+      "reads": "Dialogue, narration, speakers, furigana, choices, and the words drawn in pictures (balloons, centred lines)",
+      "version": "PCSG01187, 1.00",
+      "api": 1,
+      "file": "PCSG01187.lua",
+      "size": 17995,
+      "sha256": "051b6b4570b811b29a9039e1665e8ec2979f735ff50a0f93ede893c5a3a8bb3d"
     }
   ]
 }

@@ -43,6 +43,16 @@
       }
     },
     {
+      "id": "NPJH50565",
+      "title": "名探偵コナン 過去からの前奏曲",
+      "reads": "Story dialogue with furigana and known speakers",
+      "version": "NPJH50565 (Japan)",
+      "api": 1,
+      "file": "NPJH50565.lua",
+      "size": 2583,
+      "sha256": "c453a93f88dfa626a46733c3c6fe74137ee9f7b24b423deb69178be6b81857f6"
+    },
+    {
       "id": "ULJM05078",
       "title": "ときめきメモリアル forever with you (Tokimeki Memorial Forever with You)",
       "reads": "Dialogue, speakers, and choices",
@@ -111,6 +121,16 @@
         "size": 7106,
         "sha256": "62a78f9d64d506b41d03da5d86fdaf5148610e6008ffb04188fde6febfeb6d7f"
       }
+    },
+    {
+      "id": "ULJM05574",
+      "title": "11eyes CrossOver",
+      "reads": "Story text and furigana",
+      "version": "ULJM-05574 (Japan)",
+      "api": 1,
+      "file": "ULJM05574.lua",
+      "size": 3239,
+      "sha256": "b02ca39d8e9543da77b36c19edfbfcbbe0dbb52f9142415709a75ce8aa6576c3"
     },
     {
       "id": "ULJM05603",
@@ -226,6 +246,28 @@
         "size": 16458,
         "sha256": "d757704f81b16c02114c8be4ceda8f8c266885eccc1b3f1afd35deb7e68030e4"
       }
+    },
+    {
+      "id": "ULJM05941",
+      "title": "Bullet Butlers -銃弾の彼方-",
+      "reads": "Narration, dialogue, speaker names and furigana",
+      "version": "ULJM-05941 (Japan)",
+      "api": 3,
+      "file": "ULJM05941.lua",
+      "size": 5738,
+      "sha256": "6de3b8e3e3270a82abdf2e886010510522322d4c73fbe2d6be02266c9226fe74",
+      "data": [
+        {
+          "file": "ULJM05941.charset",
+          "size": 8485,
+          "sha256": "91dc36762c9368e36a9d919124e21b79ce250b2e6d71642286b31190045f173c"
+        },
+        {
+          "file": "ULJM05941.ruby.charset",
+          "size": 903,
+          "sha256": "598e9b4f838f6c37137b984e7279e7bd67ea3acce1146175ab453b6b81b4a2c9"
+        }
+      ]
     },
     {
       "id": "ULJM06004",

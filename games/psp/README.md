@@ -1,10 +1,12 @@
 # PSP
 
-24 games. Made by tools/build-lists.py from the scripts' header lines.
+27 games. Made by tools/build-lists.py from the scripts' header lines.
 
 | Folder | Title | ID | What is read |
 | --- | --- | --- | --- |
+| [11eyes-crossover](11eyes-crossover/) | 11eyes CrossOver | [ULJM05574](11eyes-crossover/ULJM05574.lua) | Story text and furigana |
 | [428-shibuya](428-shibuya/) | 428 ～封鎖された渋谷で～ (428: Shibuya Scramble) | [ULJS00219](428-shibuya/ULJS00219.lua) | Story text, furigana, TIPS, and choices |
+| [bullet-butlers](bullet-butlers/) | Bullet Butlers -銃弾の彼方- | [ULJM05941](bullet-butlers/ULJM05941.lua) | Narration, dialogue, speaker names and furigana |
 | [chaos-head-love-chu-chu](chaos-head-love-chu-chu/) | CHAOS;HEAD らぶChu☆Chu! (Chaos;Head Love Chu Chu!) | [ULJM05821](chaos-head-love-chu-chu/ULJM05821.lua) | Dialogue, narration, and furigana |
 | [corpse-party](corpse-party/) | コープスパーティー ブラッドカバー リピーティッドフィアー (Corpse Party: Blood Covered Repeated Fear) | [ULJM05704](corpse-party/ULJM05704.lua) | Dialogue, narration, speakers, and choices |
 | [corpse-party-book-of-shadows](corpse-party-book-of-shadows/) | コープスパーティー Book of Shadows (Corpse Party: Book of Shadows) | [ULJM05909](corpse-party-book-of-shadows/ULJM05909.lua) | Dialogue, narration, speakers, and choices |
@@ -18,6 +20,7 @@
 | [flowers](flowers/) | FLOWERS | [ULJM06390](flowers/ULJM06390.lua) | Dialogue, speakers, and choices |
 | [girlfriend-of-steel-special](girlfriend-of-steel-special/) | Koutetsu no Girlfriend Tokubetsu-hen Portable | [ULJM05456](girlfriend-of-steel-special/ULJM05456.lua) | Voiced subtitles and their speakers. Excludes movies, choices and unscripted speech. |
 | [grisaia-no-kajitsu](grisaia-no-kajitsu/) | グリザイアの果実 -LE FRUIT DE LA GRISAIA-, started from disc 1 | [ULJM06232](grisaia-no-kajitsu/ULJM06232.lua), [ULJM06233](grisaia-no-kajitsu/ULJM06233.lua) | Dialogue, speakers, and choices |
+| [meitantei-conan-kako-kara-no-prelude](meitantei-conan-kako-kara-no-prelude/) | 名探偵コナン 過去からの前奏曲 | [NPJH50565](meitantei-conan-kako-kara-no-prelude/NPJH50565.lua) | Story dialogue with furigana and known speakers |
 | [my-merry-may](my-merry-may/) | My Merry May with be | [ULJM05603](my-merry-may/ULJM05603.lua) | Dialogue, narration, speakers, and choices |
 | [persona](persona/) | ペルソナ (Persona) | [ULJM05422](persona/ULJM05422.lua) | Dialogue, speakers, narration in the message window and choices |
 | [persona-2-eternal-punishment](persona-2-eternal-punishment/) | ペルソナ２ 罰 (Persona 2: Eternal Punishment) | [ULJM06081](persona-2-eternal-punishment/ULJM06081.lua) | Story dialogue and speakers |

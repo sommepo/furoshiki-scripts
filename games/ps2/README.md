@@ -1,6 +1,6 @@
 # PlayStation 2
 
-59 games. Made by tools/build-lists.py from the scripts' header lines.
+61 games. Made by tools/build-lists.py from the scripts' header lines.
 
 | Folder | Title | ID | What is read |
 | --- | --- | --- | --- |
@@ -38,11 +38,13 @@
 | [kuon-no-kizuna](kuon-no-kizuna/) | Kuon no Kizuna Sairinshou | [SLPS-25136](kuon-no-kizuna/SLPS-25136.lua) | Story pages at the two button waits. Choices and other windows not covered. |
 | [little-busters](little-busters/) | リトルバスターズ！ Converted Edition (Little Busters! Converted Edition) | [SLPM-55203](little-busters/SLPM-55203.lua) | Dialogue, narration, speakers, and choices |
 | [littlewitch-romanesque](littlewitch-romanesque/) | 少女魔法学 リトルウィッチロマネスク ～アリアとカヤと黒の塔～ (Shoujo Mahou Gaku Littlewitch Romanesque) | [SLPM-66633](littlewitch-romanesque/SLPM-66633.lua) | Dialogue in balloons and message windows, narration, speakers, and furigana |
+| [meitantei-conan-daiei-teikoku-no-isan](meitantei-conan-daiei-teikoku-no-isan/) | 名探偵コナン 大英帝国の遺産 | [SLPS-25426](meitantei-conan-daiei-teikoku-no-isan/SLPS-25426.lua) | Story message box and speaker names |
 | [metal-gear-solid-2](metal-gear-solid-2/) | METAL GEAR SOLID 2 SUBSTANCE | [SLPM-67002](metal-gear-solid-2/SLPM-67002.lua) | Codec conversations, radio calls, and cutscene subtitles |
 | [metal-gear-solid-3](metal-gear-solid-3/) | METAL GEAR SOLID 3 SNAKE EATER | [SLPM-65790](metal-gear-solid-3/SLPM-65790.lua) | Codec conversations, radio calls, and cutscene subtitles |
 | [never7](never7/) | Never7 -the end of infinity- | [SLPS-25256](never7/SLPS-25256.lua) | Dialogue, narration, speakers, and choices |
 | [otome-wa-boku-ni-koishiteru](otome-wa-boku-ni-koishiteru/) | 乙女はお姉さまに恋してる (Otome wa Boku ni Koishiteru) | [SLPM-66165](otome-wa-boku-ni-koishiteru/SLPM-66165.lua) | Dialogue, narration, speakers, furigana, and choices |
 | [persona-3](persona-3/) | ペルソナ3 | [SLPM-66445](persona-3/SLPM-66445.lua) | Dialogue, narration, speakers, system messages, and choices |
+| [persona-3-fes](persona-3-fes/) | ペルソナ3フェス | [SLPM-66690](persona-3-fes/SLPM-66690.lua) | Dialogue, speakers, narration, system messages and choices |
 | [persona-4](persona-4/) | ペルソナ4 | [SLPM-66978](persona-4/SLPM-66978.lua) | Dialogue, narration, speakers, system messages, and choices |
 | [phantom-of-inferno](phantom-of-inferno/) | Phantom -PHANTOM OF INFERNO- (Phantom of Inferno) | [SLPM-65204](phantom-of-inferno/SLPM-65204.lua) | Dialogue, narration, speakers, and choices |
 | [planetarian](planetarian/) | planetarian ～ちいさなほしのゆめ～ (Planetarian: Chiisa na Hoshi no Yume) | [SLPM-66472](planetarian/SLPM-66472.lua) | Dialogue, narration, and speakers |

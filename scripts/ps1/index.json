@@ -320,6 +320,23 @@
       }
     },
     {
+      "id": "SLPS-01057",
+      "title": "ファイナルファンタジーVII インターナショナル (ディスク1)",
+      "reads": "Field dialogue with speakers, notices, and choices",
+      "version": "SLPS-01057 (boot program 57EB0D53)",
+      "api": 1,
+      "file": "SLPS-01057.lua",
+      "size": 10538,
+      "sha256": "eeb45796c191d058ee0e3484552f9bd27f051a4fc9a3b78cfa46a2266c7f35a7",
+      "data": [
+        {
+          "file": "SLPS-01057.charset",
+          "size": 10729,
+          "sha256": "9c8b56de544f6337e5477298607043d8a690003bec8e6c888f0ed9d91ea78a85"
+        }
+      ]
+    },
+    {
       "id": "SLPS-01645",
       "title": "弟切草 蘇生篇",
       "reads": "Story text and choices",
@@ -340,6 +357,16 @@
         "size": 3454,
         "sha256": "1ec44be58a1d32f5fd075f93b4afc5c3dfbd12440453181698ecd4cb04498af7"
       }
+    },
+    {
+      "id": "SLPS-01690",
+      "title": "名探偵コナン",
+      "reads": "Active upper or lower portrait dialogue and speakers",
+      "version": "SLPS-01690 (Japan)",
+      "api": 1,
+      "file": "SLPS-01690.lua",
+      "size": 2461,
+      "sha256": "6349e4ac564b44a93a90e743a742724d9cbb10ff142a9ef3056f5fd7fa590a66"
     },
     {
       "id": "SLPS-01794",
@@ -465,6 +492,16 @@
         "size": 5672,
         "sha256": "48a0888e2b8ad57f74f25832cb922316db114cf294f0b2bb4bc1c75dc8738ea4"
       }
+    },
+    {
+      "id": "SLPS-02804",
+      "title": "名探偵コナン ３人の名推理",
+      "reads": "Bottom story dialogue and speakers",
+      "version": "SLPS-02804 (Japan)",
+      "api": 1,
+      "file": "SLPS-02804.lua",
+      "size": 2476,
+      "sha256": "bff210bee7e0d1ec7fd7625de643673c9ac3319a94d965c8008032d152b56e34"
     }
   ]
 }

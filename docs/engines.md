@@ -39,7 +39,9 @@ List the files on the disc or in the installed game first. They tell you more th
 
 ## Atlus (Shin Megami Tensei, Persona)
 
-- **Reference scripts:** `games/ps2/shin-megami-tensei-nocturne/SLPM-65462.lua`, `games/ps2/digital-devil-saga/SLPM-65597.lua`, `games/ps2/persona-3/SLPM-66445.lua`, `games/ps2/persona-4/SLPM-66978.lua`, `games/3ds/shin-megami-tensei-iv/0004000000088A00.lua`
+- **Reference scripts:** `games/ps2/shin-megami-tensei-nocturne/SLPM-65462.lua`, `games/ps2/digital-devil-saga/SLPM-65597.lua`, `games/ps2/persona-3/SLPM-66445.lua`, `games/ps2/persona-3-fes/SLPM-66690.lua`, `games/ps2/persona-4/SLPM-66978.lua`, `games/3ds/shin-megami-tensei-iv/0004000000088A00.lua`
+- In Persona 3 FES the speaker's name is a separate row of laid-out glyphs in the message window.
+  Check the signed spacing byte on each row. Answers and dialogue use different spacing.
 - **Typical encoding:** Custom `.charset` tables on PS2 (`F2`/`F1` control opcodes, 16-bit glyph indices) or UTF-8/Shift-JIS on 3DS.
 - **What to look for:** Message boxes use Atlus BMD/BF bytecode with `0xF1`/`0xF2` control tags (line breaks, wait-for-input, speaker ID, player-name substitution). Check `games/ps2/persona-4/` and `games/ps2/shin-megami-tensei-nocturne/` for how Atlus control opcodes and `.charset` files are decoded.
 

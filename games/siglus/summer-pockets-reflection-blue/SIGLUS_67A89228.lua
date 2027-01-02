@@ -1,0 +1,10 @@
+-- reader: no hooks
+-- reader: console siglus
+-- reader: title Summer Pockets REFLECTION BLUE
+-- reader: reads Story text in the message window
+-- reader: version Japanese first-press disc (Windows, 2020-06-26)
+-- reader: uses siglus
+--
+-- Start SiglusEngine.exe beside Scene.pck and Gameexe.dat. The Siglus core
+-- supplies the text and character positions to engine-siglus.lua. The centered
+-- captions over the field before the first message window are not in that block.

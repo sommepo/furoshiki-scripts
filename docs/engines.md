@@ -117,9 +117,9 @@ List the files on the disc or in the installed game first. They tell you more th
 
 ## Siglus (PC)
 
-- **Reference scripts:** `engines/siglus/siglus/engine-siglus.lua`, which reads the game text, and `games/siglus/tsukikana/SIGLUS_A2CA8989.lua`, which only sets the game's title and selects the engine script.
+- **Reference scripts:** `engines/siglus/siglus/engine-siglus.lua`, which reads the game text. Both `games/siglus/tsukikana/SIGLUS_A2CA8989.lua` and `games/siglus/summer-pockets-reflection-blue/SIGLUS_67A89228.lua` select it by title.
 - **Typical encoding:** UTF-8, as provided by the core.
-- **What to look for:** Games run in Furoshiki's Siglus core, which has no processor to hook. The core exposes a block of memory containing the line, its speaker, each character's position, choices, phone messages, and the backlog, so a new game should only need a title script with `-- reader: uses siglus`. Only Tsuki no Kanata de Aimashou has been tested so far.
+- **What to look for:** Games run in Furoshiki's Siglus core, which has no processor to hook. The core exposes a block of memory containing the line, its speaker, each character's position, choices, phone messages, and the backlog, so a new game should only need a title script with `-- reader: uses siglus`. Some opening captions in Summer Pockets are absent from that block. Check again at the first message window.
 
 ## PC-98
 

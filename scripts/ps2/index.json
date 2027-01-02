@@ -542,7 +542,7 @@
         {
           "file": "SLPM-66445.charset",
           "size": 10322,
-          "sha256": "2b6c965993b1698e44d1c8344f696d07b9b274d7fbaa218ac38e25e3edfefae4"
+          "sha256": "fe5def5046abff9bbfbd61410435ff2fb270b1ae8f98cc7ad83527d2aff11e9e"
         }
       ],
       "names": {
@@ -746,7 +746,7 @@
         {
           "file": "SLPM-66978.charset",
           "size": 10516,
-          "sha256": "f150744136228b66b5388206ef58b779bb106e33b161ee6c9d5d28b1bd65e9d6"
+          "sha256": "d33bc4e605a0325c4db42a7cbbbd89a2c98a32a113b8ff287be44713e58cfb48"
         }
       ],
       "names": {
